@@ -1,0 +1,134 @@
+
+==================================================================================================
+LAYER I: ZERO-PARAMETER DIMENSIONLESS BCC GEOMETRY
+==================================================================================================
+ID    Status        Quantity                        Value Unit                        Ref     Err %
+--------------------------------------------------------------------------------------------------
+Z01   DERIVED       A_pi                  1.370363038e+02 1                             -         -
+      formula       : S_total / x^2 = 4*pi^3 + pi^2 + pi
+      intermediates : x_unit=1.00000000e+00, l_unit=3.14159265e+00, S_sphere=1.24025107e+02, S_cone=1.30111971e+01, S_total=1.37036304e+02
+      note          : Purely geometric core of inverse fine-structure constant.
+Z02   BCC_GEOMETRY  eta_BCC               6.801747616e-01 1                             -         -
+      formula       : sqrt(3) * pi / 8
+Z03   BCC_GEOMETRY  N_ideal               7.792727283e+02 1                             -         -
+      formula       : 8 * pi^4
+Z04   DERIVED       zeta                  6.033964371e-04 1                             -         -
+      formula       : (1 - eta_BCC) / (eta_BCC * N_ideal)
+      intermediates : 1 - eta_BCC=3.19825238e-01, eta_BCC * N_ideal=5.30041642e+02
+Z05   DERIVED       N_geom                7.788025179e+02 1                             -         -
+      formula       : N_ideal * (1 - zeta)
+      intermediates : N_ideal=7.79272728e+02, 1 - zeta=9.99396604e-01
+Z06   DERIVED       eps_M                 4.141169769e-05 1                             -         -
+      formula       : 1 / (N_geom * pi^3)
+      intermediates : N_geom=7.78802518e+02, pi^3=3.10062767e+01
+Z07   DERIVED       alpha_inv_geom        1.370362624e+02 1                  1.370360e+02   0.00019
+      formula       : A_pi - eps_M
+      intermediates : A_pi=1.37036304e+02, eps_M=4.14116977e-05
+Z08   DERIVED       alpha_geom            7.297338549e-03 1                  7.297353e-03   0.00019
+      formula       : 1 / (A_pi - eps_M)
+      intermediates : alpha_inv_geom=1.37036262e+02
+Z09   DERIVED       g_v                   9.835944447e-01 1                             -         -
+      formula       : root in (0, 1) of S_proj + e + (1 - g_v)*(sqrt(2)-1) = 2*e^2 / g_v
+      intermediates : S_proj=1.22995219e+01, S_exp=2.71828183e+00, discriminant=2.13661978e+02, root_plus=3.62725909e+01, root_minus=9.83594445e-01
+Z10   DERIVED       S_tot                 1.502459909e+01 1                             -         -
+      formula       : S_proj + e + (1 - g_v)*(sqrt(2) - 1)
+      intermediates : S_proj=1.22995219e+01, S_exp=2.71828183e+00, delta_imp=6.79540350e-03
+Z11   DERIVED       e_charge_natural      5.685639967e-05 1                             -         -
+      formula       : sqrt(alpha_geom) / (100 * S_tot)
+      intermediates : sqrt_alpha_geom=8.54244611e-02, 100*S_tot=1.50245991e+03
+      note          : Dimensionless amplitude ratio in natural units (r_e = 1, c = 1, m_e = 1).
+Z12   DERIVED       C_Unif                1.102011617e+00 1                             -         -
+      formula       : 1/K_WC + 1 + alpha_geom / (pi * L_p_geom)
+      intermediates : 1/K_WC=1.00000000e-01, alpha_geom/(pi*L_p)=2.01161680e-03, L_p_geom=1.15470054e+00
+Z13   DERIVED       X_eff                 5.275768324e+03 1                             -         -
+      formula       : A_pi * 3 * K_WC * sqrt(2) / C_Unif
+      intermediates : numerator=5.81395798e+03, C_Unif=1.10201162e+00
+
+==================================================================================================
+LAYER II: AMPLITUDE ANCHOR & STRUCTURAL SCALES
+==================================================================================================
+ID    Status        Quantity                        Value Unit                        Ref     Err %
+--------------------------------------------------------------------------------------------------
+S01   INPUT         e_charge              1.602176634e-19 m                             -         -
+      formula       : empirical amplitude anchor
+      note          : Sole empirical amplitude anchor setting absolute lattice length scale.
+S02   DERIVED       q_P                   1.875547839e-18 m                             -         -
+      formula       : e_charge / sqrt(alpha_geom)
+      intermediates : e_charge=1.60217663e-19, sqrt_alpha_geom=8.54244611e-02
+S03   DERIVED       r_nu                  2.817935436e-17 m                             -         -
+      formula       : q_P * S_tot
+      intermediates : q_P=1.87554784e-18, S_tot=1.50245991e+01
+S04   DERIVED       r_e_from_nu           2.817935436e-15 m                  2.817940e-15   0.00017
+      formula       : 100 * r_nu
+      intermediates : r_nu=2.81793544e-17, r_e_anchor=2.81794033e-15
+      note          : Structural 100:1 scaling relation compared against CODATA r_e.
+S05   DERIVED       lambda_l              1.616646407e-35 m                  1.616200e-35   0.02762
+      formula       : [r_e^2 * sqrt(X_eff) / (alpha_geom * A_pi^4 * N_geom^3 * K_WC * (r_nu/(2e))^(3/2))]^2
+      intermediates : r_e_anchor=2.81794033e-15, r_nu=2.81793544e-17, r_nu_factor=1.18007563e-26, bracket=4.02075417e-18
+      note          : Electron mass m_e cancels identically in hbar * G.
+S06   DERIVED       N_nu_statutory        3.295904040e+52 1                             -         -
+      formula       : (r_nu / (2 * lambda_l * e))^3
+      intermediates : r_nu=2.81793544e-17, 2*lambda_l*e=8.78900110e-35
+S07   DERIVED       N_nu_eff              6.247249382e+48 1                             -         -
+      formula       : N_nu_statutory / X_eff
+      intermediates : N_nu_statutory=3.29590404e+52, X_eff=5.27576832e+03
+S08   DERIVED       alpha_G_geom          1.752651177e-45 1                  1.751810e-45   0.04802
+      formula       : alpha_geom / (A_pi^4 * N_geom^3 * K_WC * sqrt(N_nu_eff))
+      intermediates : alpha_geom=7.29733855e-03, denom_geom=4.16360006e+42
+      note          : Dimensionless coupling; m_e and r_e cancel out.
+S09   DERIVED       alpha_G_pure_BCC      1.752651177e-45 1                  1.751810e-45   0.04802
+      formula       : 1 / (A_pi^5 * (1 - eps_M/A_pi) * N_geom^3 * K_WC * sqrt(N_nu_eff))
+      intermediates : A_pi^5=4.83257030e+10, 1 - eps_M/A_pi=9.99999698e-01, N_geom^3=4.72369709e+08, sqrt_N_nu_eff=2.49944982e+24
+      note          : Pure BCC lattice expression without alpha_geom, m_e, or r_e.
+
+==================================================================================================
+LAYER III: EXPLICIT SI METRIC CONVERSIONS & BENCHMARKS
+==================================================================================================
+ID    Status        Quantity                        Value Unit                        Ref     Err %
+--------------------------------------------------------------------------------------------------
+SI01  INPUT         c0                    2.997924580e+08 m/s                           -         -
+      formula       : space-time metric conversion
+SI02  INPUT         m_e                   9.109383702e-31 kg                            -         -
+      formula       : mass-scale metric conversion
+SI03  INPUT         k_B                   1.380649000e-23 J/K                           -         -
+      formula       : thermodynamic metric conversion
+SI04  DERIVED       hbar_geom             1.054573844e-34 J s                           -         -
+      formula       : (m_e * c0 * r_e) / alpha_geom
+      intermediates : m_e * c0 * r_e=7.69558236e-37, alpha_geom=7.29733855e-03
+      note          : Converts structural length r_e and alpha_geom into SI action units.
+SI05  DERIVED       G_Base                2.780252259e+32 m^3 kg^-1 s^-2                -         -
+      formula       : (c0^2 * r_e) / m_e
+      intermediates : c0^2=8.98755179e+16, r_e=2.81794033e-15, m_e=9.10938370e-31
+      note          : Base soliton scale in SI units via metric conversions c0 and m_e.
+SI06  DERIVED       G_EWT                 6.677519976e-11 m^3 kg^-1 s^-2     6.674305e-11   0.04817
+      formula       : G_Base * [A_pi^4 * N_geom^3 * K_WC * sqrt(N_nu_eff)]^-1
+      intermediates : G_Base=2.78025226e+32, geometric_suppression=2.40176766e-43
+      note          : SI Newton constant obtained by scaling G_Base by pure BCC suppression.
+SI07  DERIVED       alpha_G_SI_check      1.752651177e-45 1                  1.751810e-45   0.04802
+      formula       : (G_EWT * m_e^2) / (hbar_geom * c0)
+      intermediates : G_EWT * m_e^2=5.54106426e-71, hbar_geom * c0=3.16153285e-26
+      note          : Cross-check: SI conversions c0, m_e, and r_e cancel back to alpha_G_geom.
+SI08  DERIVED       R_inf                 1.097366832e+07 m^-1               1.097373e+07   0.00058
+      formula       : alpha_geom^3 / (4 * pi * r_e)
+      intermediates : alpha_geom^3=3.88591669e-07, 4*pi*r_e=3.54112825e-14
+SI09  DERIVED       a0                    5.291792443e-11 m                  5.291772e-11   0.00038
+      formula       : r_e / alpha_geom^2
+      intermediates : r_e=2.81794033e-15, alpha_geom^2=5.32511499e-05
+SI10  DERIVED       lambda_C              2.426314900e-12 m                  2.426310e-12   0.00019
+      formula       : (2 * pi * r_e) / alpha_geom
+      intermediates : 2*pi*r_e=1.77056413e-14, alpha_geom=7.29733855e-03
+SI11  DERIVED       T_P                   1.416443887e+32 K                             -         -
+      formula       : (1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT)
+      intermediates : 1/k_B=7.24297052e+22, hbar_geom * c0^5 / G_EWT=3.82441765e+18
+SI12  DERIVED       R_H                   1.382520863e+26 m                             -         -
+      formula       : lambda_l * (T_P / T_cmb)^2 / (32 * pi^2)
+      intermediates : lambda_l=1.61664641e-35, (T_P/T_cmb)^2=2.70088676e+63, 32*pi^2=3.15827341e+02
+SI13  DERIVED       H_0                   6.691131336e+01 km s^-1 Mpc^-1                -         -
+      formula       : (c0 / R_H) * Mpc_m / 1000
+      intermediates : H_0_si [1/s]=2.16844799e-18, R_H=1.38252086e+26
+SI14  DERIVED       S_horizon            2.297540510e+122 1                             -         -
+      formula       : pi * (R_H / lambda_l)^2
+      intermediates : R_H / lambda_l=8.55178261e+60
+SI15  DERIVED       Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
+      formula       : rho_gamma / rho_crit
+      intermediates : rho_gamma [J/m^3]=4.17477686e-14, rho_crit [J/m^3]=7.55449822e-10
