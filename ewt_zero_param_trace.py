@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 ewt_zero_param_trace.py
 
@@ -371,7 +371,7 @@ def run_anchor_scale_layer(
 
     # Analytic mass-cancelled fundamental EMC length lambda_l
     r_nu_factor = (r_nu / (2.0 * EULER)) ** 1.5
-    bracket = (r_e_anchor**2 * math.sqrt(x_eff)) / (
+    bracket = (r_e_struct**2 * math.sqrt(x_eff)) / (
         alpha_geom * (a_pi**4) * (n_geom**3) * BCC_WAVE_CENTRES * r_nu_factor
     )
     lambda_l = record(
@@ -500,8 +500,7 @@ def run_si_conversion_layer(
     alpha_geom = geom["alpha_geom"]
     a_pi = geom["A_pi"]
     n_geom = geom["N_geom"]
-    r_e = scales["r_e_anchor"]
-    lambda_l = scales["lambda_l"]
+    r_e = scales["r_e_from_nu"]
     n_nu_eff = scales["N_nu_eff"]
 
     record("SI01", "INPUT", "c0", "space-time metric conversion", c0, "m/s")
@@ -516,7 +515,7 @@ def run_si_conversion_layer(
         (m_e * c0 * r_e) / alpha_geom,
         "J s",
         intermediates={"m_e * c0 * r_e": m_e * c0 * r_e, "alpha_geom": alpha_geom},
-        note="Converts structural length r_e and alpha_geom into SI action units.",
+        note="Converts structural length r_e and alpha_geom into SI action units; scales linearly with m_e.",
     )
     g_base = record(
         "SI05",
@@ -526,7 +525,7 @@ def run_si_conversion_layer(
         (c0**2 * r_e) / m_e,
         "m^3 kg^-1 s^-2",
         intermediates={"c0^2": c0**2, "r_e": r_e, "m_e": m_e},
-        note="Base soliton scale in SI units via metric conversions c0 and m_e.",
+        note="Base soliton scale in SI units via metric conversions c0 and m_e (scales as 1/m_e).",
     )
     suppression = (1.0 / a_pi) * ((1.0 / (n_geom * a_pi)) ** 3) * (
         1.0 / (BCC_WAVE_CENTRES * math.sqrt(n_nu_eff))
@@ -540,7 +539,7 @@ def run_si_conversion_layer(
         "m^3 kg^-1 s^-2",
         intermediates={"G_Base": g_base, "geometric_suppression": suppression},
         ref=REF_G,
-        note="SI Newton constant obtained by scaling G_Base by pure BCC suppression.",
+        note="SI Newton constant obtained by scaling G_Base by geometric/L^(3/2) factor with X_eff^(-1/2) weight.",
     )
     alpha_g_si_check = record(
         "SI07",
@@ -553,9 +552,20 @@ def run_si_conversion_layer(
         ref=REF_ALPHA_G,
         note="Cross-check: SI conversions c0, m_e, and r_e cancel back to alpha_G_geom.",
     )
+    lambda_l_geom = record(
+        "SI08",
+        "DERIVED",
+        "lambda_l_geom",
+        "sqrt(hbar_geom * G_EWT / c0^3)",
+        math.sqrt((hbar_geom * g_ewt) / (c0**3)),
+        "m",
+        intermediates={"hbar_geom * G_EWT": hbar_geom * g_ewt, "c0^3": c0**3},
+        ref=REF_LAMBDA_L,
+        note="SI-derived fundamental length scale computed directly from hbar_geom, G_EWT, and c0 (m_e cancels).",
+    )
 
     r_inf = record(
-        "SI08",
+        "SI09",
         "DERIVED",
         "R_inf",
         "alpha_geom^3 / (4 * pi * r_e)",
@@ -563,9 +573,10 @@ def run_si_conversion_layer(
         "m^-1",
         intermediates={"alpha_geom^3": alpha_geom**3, "4*pi*r_e": 4.0 * PI * r_e},
         ref=REF_R_INF,
+        note="Standard atomic/QED scaling relation evaluated with alpha_geom and r_e (consistency check vs CODATA).",
     )
     a0 = record(
-        "SI09",
+        "SI10",
         "DERIVED",
         "a0",
         "r_e / alpha_geom^2",
@@ -573,9 +584,10 @@ def run_si_conversion_layer(
         "m",
         intermediates={"r_e": r_e, "alpha_geom^2": alpha_geom**2},
         ref=REF_A0,
+        note="Standard Bohr-radius scaling identity evaluated with r_e and alpha_geom (consistency check vs CODATA).",
     )
     lambda_c = record(
-        "SI10",
+        "SI11",
         "DERIVED",
         "lambda_C",
         "(2 * pi * r_e) / alpha_geom",
@@ -583,50 +595,69 @@ def run_si_conversion_layer(
         "m",
         intermediates={"2*pi*r_e": 2.0 * PI * r_e, "alpha_geom": alpha_geom},
         ref=REF_LAMBDA_C,
+        note="Standard Compton-wavelength identity evaluated with r_e and alpha_geom (consistency check vs CODATA).",
     )
 
+    t_p_rest_k = (m_e * (c0**2)) / k_b
+    t_p_geom_factor = (
+        math.sqrt(a_pi / alpha_geom)
+        * ((n_geom * a_pi) ** 1.5)
+        * math.sqrt(BCC_WAVE_CENTRES * math.sqrt(n_nu_eff))
+    )
     t_p = record(
-        "SI11",
+        "SI12",
         "DERIVED",
         "T_P",
         "(1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT)",
         (1.0 / k_b) * math.sqrt((hbar_geom * (c0**5)) / g_ewt),
         "K",
-        intermediates={"1/k_B": 1.0 / k_b, "hbar_geom * c0^5 / G_EWT": (hbar_geom * (c0**5)) / g_ewt},
+        intermediates={
+            "(m_e*c0^2)/k_B [K]": t_p_rest_k,
+            "geom_factor_eq13": t_p_geom_factor,
+            "T_P_from_eq13 [K]": t_p_rest_k * t_p_geom_factor,
+        },
+        note="Carries SI conversions (m_e, c0, k_B); matches explicit factored form in Eq. (Tp_geom).",
     )
     h_factor = 8.0 * ((2.0 * PI) ** 2)
     r_h = record(
-        "SI12",
+        "SI13",
         "DERIVED",
         "R_H",
-        "lambda_l * (T_P / T_cmb)^2 / (32 * pi^2)",
-        lambda_l * ((t_p / t_cmb) ** 2) / h_factor,
+        "lambda_l_geom * (T_P / T_cmb)^2 / (32 * pi^2)",
+        lambda_l_geom * ((t_p / t_cmb) ** 2) / h_factor,
         "m",
-        intermediates={"lambda_l": lambda_l, "(T_P/T_cmb)^2": (t_p / t_cmb) ** 2, "32*pi^2": h_factor},
+        intermediates={
+            "lambda_l_geom": lambda_l_geom,
+            "(T_P/T_cmb)^2": (t_p / t_cmb) ** 2,
+            "32*pi^2": h_factor,
+        },
+        note="Conditional horizon scale estimate anchored to T_CMB_ANCHOR and (T_P / T_cmb)^2 scaling.",
     )
     h_0_si = c0 / r_h
     h_0 = record(
-        "SI13",
+        "SI14",
         "DERIVED",
         "H_0",
         "(c0 / R_H) * Mpc_m / 1000",
         h_0_si * MPC_TO_M / 1000.0,
         "km s^-1 Mpc^-1",
         intermediates={"H_0_si [1/s]": h_0_si, "R_H": r_h},
+        note="Derived directly from R_H and c0; inherits conditional status of SI13.",
     )
     s_horizon = record(
-        "SI14",
+        "SI15",
         "DERIVED",
         "S_horizon",
-        "pi * (R_H / lambda_l)^2",
-        PI * ((r_h / lambda_l) ** 2),
+        "pi * (R_H / lambda_l_geom)^2",
+        PI * ((r_h / lambda_l_geom) ** 2),
         "1",
-        intermediates={"R_H / lambda_l": r_h / lambda_l},
+        intermediates={"R_H / lambda_l_geom": r_h / lambda_l_geom},
+        note="Horizon area-to-Planck-area ratio using SI-derived lambda_l_geom; inherits conditional status of SI13.",
     )
     rho_gamma = ((PI**2) * (k_b**4) / (15.0 * (hbar_geom**3) * (c0**3))) * (t_cmb**4)
     rho_crit = (3.0 * (h_0_si**2) * (c0**2)) / (8.0 * PI * g_ewt)
     omega_gamma = record(
-        "SI15",
+        "SI16",
         "DERIVED",
         "Omega_gamma",
         "rho_gamma / rho_crit",
@@ -634,6 +665,7 @@ def run_si_conversion_layer(
         "1",
         intermediates={"rho_gamma [J/m^3]": rho_gamma, "rho_crit [J/m^3]": rho_crit},
         ref=REF_OMEGA_GAMMA,
+        note="Standard radiation density ratio evaluated with T_CMB_ANCHOR, H_0, and G_EWT.",
     )
 
     state = {
@@ -641,6 +673,7 @@ def run_si_conversion_layer(
         "G_Base": g_base,
         "G_EWT": g_ewt,
         "alpha_G_SI_check": alpha_g_si_check,
+        "lambda_l_geom": lambda_l_geom,
         "R_inf": r_inf,
         "a0": a0,
         "lambda_C": lambda_c,
@@ -651,7 +684,6 @@ def run_si_conversion_layer(
         "Omega_gamma": omega_gamma,
     }
     return steps, state
-
 
 # =============================================================================
 # 5. EXECUTION, CONSOLE REPORT & OPTIONAL EXPORTS
@@ -706,8 +738,8 @@ def to_markdown(steps: list[DerivationStep]) -> str:
         "| :--- | :--- | :--- | :--- | :--- | ---: | :--- | ---: | ---: |",
     ]
     for s in steps:
-        ref_str = f"`{s.ref_value:.6e}`" if s.ref_value is not None else "—"
-        err_str = f"{s.rel_err_pct:.5f}%" if s.rel_err_pct is not None else "—"
+        ref_str = f"`{s.ref_value:.6e}`" if s.ref_value is not None else "-"
+        err_str = f"{s.rel_err_pct:.5f}%" if s.rel_err_pct is not None else "-"
         lines.append(
             f"| {s.step_id} | {s.layer} | {s.status} | `{s.name}` | `{s.formula}` | "
             f"`{s.value:.9e}` | {s.unit} | {ref_str} | {err_str} |"

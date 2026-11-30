@@ -10101,6 +10101,35 @@ caption={Console output from \texttt{ewt\_shapiro\_delay.py}.},
 label={lst:ewt_shapiro_delay_output}
 ]{ewt_shapiro_delay.txt}
 
+\subsubsection{Zero-Parameter Trace and SI Conversion}
+\label{app:ewt_zero_param_trace}
+
+\texttt{ewt\_zero\_param\_trace.py} is a standalone audit script that explicitly separates the model into three logical layers: (I) pure dimensionless BCC geometry, (II) the single empirical amplitude anchor ($e_{\text{charge}}$), and (III) the SI metric conversions ($c, m_e, k_B$). It traces every step of the derivation to demonstrate that the model contains zero continuous free parameters in natural units.
+
+\lstinputlisting[
+language=Python,
+caption={Zero-parameter derivation and SI conversion trace.},
+label={lst:ewt_zero_param_trace}
+]{ewt_zero_param_trace.py}
+
+\subsubsection{Zero-Parameter Trace Output}
+\label{app:ewt_zero_param_trace_output}
+
+The console output of \texttt{ewt\_zero\_param\_trace.py} is reproduced below. It lists each derivation step, its value, and the relative error against external CODATA benchmarks.
+
+\lstinputlisting[
+basicstyle=\scriptsize\ttfamily,
+breaklines=true,
+breakatwhitespace=false,
+frame=single,
+mathescape=false,
+texcl=false,
+escapechar={},
+literate={},
+caption={Console output from \texttt{ewt\_zero\_param\_trace.py}.},
+label={lst:ewt_zero_param_trace_output}
+]{ewt_zero_param_trace.txt}
+
 \clearpage
 
 \section*{Statements and Declarations}
