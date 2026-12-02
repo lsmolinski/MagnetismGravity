@@ -1413,16 +1413,16 @@ The statutory neutrino radius \(r_\nu\) sets the fundamental length scale of the
 \subsection{Planck Charge from Geometric Alpha}
 \label{sec:qP_from_alpha}
 
-The Planck charge in EWT is interpreted as the fundamental geometric amplitude. It is not introduced as a separate empirical constant; it follows from the relation between the elementary charge amplitude \(e\) and the geometric fine-structure constant:
+The Planck charge in EWT is interpreted as the fundamental geometric amplitude. It is not introduced as a separate empirical constant; it follows from the relation between the elementary charge amplitude \(e_{\text{charge}}\) and the geometric fine-structure constant:
 \begin{equation}
-	q_P = \frac{e}{\sqrt{\alpha_{\text{geom}}}},
+	q_P = \frac{e_{\text{charge}}}{\sqrt{\alpha_{\text{geom}}}},
 	\label{eq:qP_from_alpha}
 \end{equation}
-where \(e = 1.602176634 \times 10^{-19}\) m is the CODATA elementary charge amplitude, and \(\alpha_{\text{geom}}\) is the purely geometric fine-structure constant derived in Section~\ref{sec:alpha_geometric_deficit}.
+where \(e_{\text{charge}} = 1.602176634 \times 10^{-19}\) m is the CODATA elementary charge amplitude, and \(\alpha_{\text{geom}}\) is the purely geometric fine-structure constant derived in Section~\ref{sec:alpha_geometric_deficit}.
 
 The resulting ratio
 \begin{equation}
-	\frac{q_P}{e} = \frac{1}{\sqrt{\alpha_{\text{geom}}}} \approx 11.70624886
+	\frac{q_P}{e_{\text{charge}}} = \frac{1}{\sqrt{\alpha_{\text{geom}}}} \approx 11.70624886
 \end{equation}
 is therefore a geometric prediction, not a fitted input.
 
@@ -1439,7 +1439,7 @@ The dimensionless scaling factor \(S = r_\nu/q_P\) is obtained by combining thre
 	\end{equation}
 	
 	\item \textbf{Dynamic wave expansion.}
-	The natural exponential decay of the standing-wave amplitude from the centre outward introduces Euler's number \(e\)\footnote{Throughout this work, $e$ denotes Euler's number ($e = 2.71828\ldots$) when it appears in geometric expressions such as $S_{\text{exp}} = e$, $r_\nu = 2 q_P e^2/g_v$, or the $2e$ prefactor in Eq.~\eqref{eq:lambda_l_from_Nnu}. The elementary charge is written $e_{\text{geom}}$ or $e_{\text{charge}}$ wherever ambiguity could arise, and appears as such in $q_P = e/\sqrt{\alpha_{\text{geom}}}$ (Section~\ref{sec:qP_from_alpha}). See Appendix~\ref{app:inventory_status} for the full classification.} as an integrated factor:
+	The natural exponential decay of the standing-wave amplitude from the centre outward introduces Euler's number \(e\)\footnote{Throughout this work, $e$ denotes Euler's number ($e = 2.71828\ldots$) when it appears in geometric expressions such as $S_{\text{exp}} = e$, $r_\nu = 2 q_P e^2/g_v$, or the $2e$ prefactor in Eq.~\eqref{eq:lambda_l_from_Nnu}. The elementary charge is written $e_{\text{geom}}$ or $e_{\text{charge}}$ wherever ambiguity could arise, and appears as such in $q_P = e_{\text{charge}}/\sqrt{\alpha_{\text{geom}}}$ (Section~\ref{sec:qP_from_alpha}). See Appendix~\ref{app:inventory_status} for the full classification.} as an integrated factor:
 	\begin{equation}
 		S_{\text{exp}} = e.
 	\end{equation}
@@ -1627,7 +1627,7 @@ reduced to a geometric unit in Section~\ref{sec:mass_geometric_status}.
 \subsection{Charge as Spatial Wave Amplitude}
 \label{sec:charge_as_amplitude}
 
-In EWT, the elementary charge $e$ of a single electron represents the physical
+In EWT, the elementary charge $e_{\text{charge}}$ of a single electron represents the physical
 wave displacement amplitude of the lattice constituents at the first wavelength.
 Because displacement in a spatial lattice is fundamentally a geometric length,
 charge carries the dimension of length ($[Q] = [L]$).
@@ -1667,8 +1667,8 @@ as a derived unit of spatial displacement:
 			Transforming $e_{\text{geom}}$ to CGS spatial units simply corresponds to expressing
 			the displacement in centimetres ($1.602176634 \times 10^{-17}\ \text{cm}$), rather
 			than substituting the numerical value of the statcoulomb ($4.8032 \times 10^{-10}$).
-			The numerical equality $1\ \text{C} \to 1\ \text{m}$ is anchored specifically to the
-			SI convention, where spatial displacement is measured in metres.
+			Mapping $e_{\text{SI}}$ to $e_{\text{geom}}$ with the same numerical mantissa is anchored
+			specifically to the SI convention, where spatial displacement is measured in metres.
 			\vspace{5pt}
 		\end{minipage}
 	}
@@ -1767,12 +1767,12 @@ The lattice is characterised by two fundamental geometric scales:
 	\item \textbf{The temporal step:} the fundamental cycle time \(t_p\), which represents the characteristic oscillation period of an EMC in the lattice. In the spring-mass representation of the BCC medium, this period is determined by the effective elastic constant of the lattice and the Planck mass, both of which are themselves consequences of the lattice geometry (Sec.~\ref{sec:planck_paradigm}). The formal derivation of \(t_p\) from first principles is a natural direction for future research; for the present purposes, it suffices to note that \(t_p\) is a structural invariant of the lattice, defined by the discrete causal structure itself.
 \end{itemize}
 
-The Planck charge \(q_P\) is not an independent parameter but the fundamental amplitude scale of the BCC lattice. It is related to the elementary charge \(e\) through the fine-structure constant:
+The Planck charge \(q_P\) is not an independent parameter but the fundamental amplitude scale of the BCC lattice. It is related to the elementary charge \(e_{\text{charge}}\) through the fine-structure constant:
 \begin{equation}
-	e^2 = \alpha q_P^2.
+	e_{\text{charge}}^2 = \alpha q_P^2.
 	\label{eq:e_alpha_qP}
 \end{equation}
-This relation follows directly from the definitions of \(\alpha\) and \(q_P\), and it holds identically in both SI units (where \(q_P = \sqrt{4\pi\epsilon_0\hbar c}\)) and in the EWT amplitude representation (where both charges are measured in meters). It expresses the fact that the elementary charge is the lattice amplitude reduced by the coupling factor \(\alpha\).
+This relation follows directly from the definitions of \(\alpha\) and \(q_P\), and it holds identically in both SI units (where \(q_P = \sqrt{4\pi\epsilon_0\hbar c}\)) and in the EWT amplitude representation (where both charges are measured in metres). It expresses the fact that the elementary charge is the lattice amplitude reduced by the coupling factor \(\alpha\).
 
 \subsection{Axiom: The Maximum Propagation Speed}
 
