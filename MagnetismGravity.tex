@@ -1587,7 +1587,7 @@ This completes the emergence of the neutrino as a topological anchor of the BCC 
 \section{Planck Length and Reduced Planck Constant from Geometry}
 \label{sec:planck_from_geometry}
 
-The geometric fine-structure constant \(\alpha_{\text{geom}}\), the electron radius \(r_e\), and the electron mass \(m_e\) determine the reduced Planck constant without invoking \(\hbar\) as an independent input. The same geometric machinery then yields the Planck length \(\lambda_l\) as a derived quantity.
+The geometric fine-structure constant \(\alpha_{\text{geom}}\), the electron radius \(r_e\), and the electron mass \(m_e\) determine the reduced Planck constant without invoking \(\hbar\) as an independent input. The same geometric machinery then yields the Planck length \(\lambda_l\) as a derived quantity in section \ref{sec:lambda_l_geom}.
 
 \subsection{Reduced Planck Constant from Geometric Alpha}
 \label{sec:hbar_from_alpha}
@@ -2491,18 +2491,18 @@ The fact that \(\lambda_l\), \(q_P\), and \(\hbar_{\text{geom}}\) all emerge fro
 
 In SI units, the relation between charge, \(\hbar\), and \(\alpha\) is
 \begin{equation}
-	e^2 = 4\pi\epsilon_0 \hbar c \alpha .
+	e_{\text{charge}}^2 = 4\pi\epsilon_0 \hbar c \alpha .
 \end{equation}
 Substituting the geometric expression for \(\hbar\), Eq.~\eqref{eq:hbar_geom}, cancels \(\alpha_{\text{geom}}\) identically and yields
 \begin{equation}
-	e^2 = 4\pi\epsilon_0 m_e c^2 r_e .
+	e_{\text{charge}}^2 = 4\pi\epsilon_0 m_e c^2 r_e .
 	\label{eq:e2_mass_radius}
 \end{equation}
 In the natural units of the BCC lattice (\(c=1\); see
 Section~\ref{sec:c_as_metric}), the SI electromagnetic units are
 absorbed into a single dimensionful conversion factor \(x\),
 \begin{equation}
-	x\, e^2 = m_e r_e ,
+	x\, e_{\text{charge}}^2 = m_e r_e ,
 	\qquad
 	x \equiv 10^{-7}\ \text{m}^4 .
 	\label{eq:e2_geometric}
@@ -2510,8 +2510,8 @@ absorbed into a single dimensionful conversion factor \(x\),
 The factor \(x\) is a unit-conversion quantity, not an independent
 geometric parameter: its numerical value \(10^{-7}\ \text{m}^4\) is set
 by the SI definitions of the metre, second, and coulomb. Its structural
-form, \(x = \mu_0/(4\pi) = \alpha h/(2\pi e^2 c)\), is a combination of
-\(\alpha\), \(e\), \(h\), and \(c\), which in EWT are geometric. Thus
+form, \(x = \mu_0/(4\pi) = \alpha h/(2\pi e_{\text{charge}}^2 c)\), is a combination of
+\(\alpha\), \(e_{\text{charge}}\), \(h\), and \(c\), which in EWT are geometric. Thus
 \(x\) inherits whatever geometric content those constants carry, but
 its specific numerical value is a SI convention. In dimensionful EWT units it equals
 \begin{equation}
@@ -2527,7 +2527,7 @@ the \(c=1\) limit of the BCC lattice, where \(k_e = x\).
 
 The identity~\eqref{eq:e2_geometric} is dimensionally consistent,
 \begin{equation}
-	[x]\,\cdot\,[e^2]
+	[x]\,\cdot\,[e_{\text{geom}}^2]
 	=
 	[\text{m}^4]\cdot[\text{m}^2]
 	=
@@ -2539,11 +2539,12 @@ The identity~\eqref{eq:e2_geometric} is dimensionally consistent,
 \end{equation}
 and numerically both sides equal \(2.5670\times 10^{-45}\ \text{m}^6\).
 
-This is not an independent derivation of \(e\), since \(m_e\), \(r_e\),
-and \(x\) are inputs, but it is a powerful internal consistency test:
-it shows that the electromagnetic scale (\(e\)) is rigidly tied to the
-soliton's mass and radius through a single conversion factor \(x\),
-with no residual dependence on \(\hbar\) or \(\alpha\).
+This is not an independent derivation of \(e_{\text{charge}}\), since
+\(m_e\), \(r_e\), and \(x\) enter as given scales, but it serves as a
+direct dimensional and numerical consistency check: the amplitude scale
+\(e_{\text{geom}}\) is tied to the soliton's mass and radius scales
+through the conversion factor \(x\), with no residual dependence on
+\(\hbar\) or \(\alpha\).
 
 
 \subsubsection*{Remark on the Status of $\epsilon_0$}
@@ -7935,7 +7936,7 @@ simulation.
 \section{Predictive Power}
 \label{sec:predictive_power}
 
-The EWT model yields several precise, quantitative predictions that follow directly from the geometry of the Soliton and the BCC lattice. The results summarized in Table~\ref{tab:predictive_power_geom} demonstrate the internal consistency of the zero-calibration framework.
+The EWT model yields quantitative outputs from the geometry of the soliton and the BCC lattice. Table~\ref{tab:predictive_power_geom} preserves the core benchmark summary, while subsequent tables report the \(e_{\text{charge}}\)-anchored trace (\texttt{ewt\_zero\_param\_trace.py}, with \(r_e = 100\,r_\nu\)) and explicitly identify their script sources.
 
 \begin{table}[ht]
 	\centering
@@ -7955,6 +7956,47 @@ The EWT model yields several precise, quantitative predictions that follow direc
 	\end{tabularx}
 	\begin{flushleft}
 		\small \textit{Note: Values for \(a_e\), \(a_\mu\), and \(a_\tau\) are full anomalous magnetic moments. All predictions are obtained from the geometric Python implementation described in the Appendix. Error for \(a_\tau\) is compared with SM prediction.}
+	\end{flushleft}
+\end{table}
+
+Minor numerical differences at the \(10^{-4}\text{--}10^{-3}\%\) level between \texttt{ewt\_emergence\_engine.py} (using CODATA \(r_e\)) and \texttt{ewt\_zero\_param\_trace.py} (evaluating \(r_e = 100\,r_\nu\) from the \(e_{\text{charge}}\) anchor) stem from the \(0.000174\%\) difference in \(r_e\) and will be unified in a future update. Table~\ref{tab:pred_planck_closure} reports \(\alpha_G\) (with \(m_e\) cancelling) and the closed Planck-scale chain from \texttt{ewt\_zero\_param\_trace.py}.
+
+\begin{table}[H]
+	\centering
+	\caption{Gravitational Coupling and Planck-Scale Closure (\texttt{ewt\_zero\_param\_trace.py})}
+	\label{tab:pred_planck_closure}
+	\begin{tabularx}{\textwidth}{lXXX}
+		\toprule
+		\textbf{Physical Quantity} & \textbf{Trace Value} & \textbf{Reference} & \textbf{Relative Error} \\
+		\midrule
+		\(\alpha_G\) & \(1.752632928 \times 10^{-45}\) & \(1.751810 \times 10^{-45}\) & \(0.046980\%\) \\
+		\(r_e\ (100\,r_\nu)\) & \(2.817935436 \times 10^{-15}\ \text{m}\) & \(2.817940 \times 10^{-15}\ \text{m}\) & \(0.000174\%\) \\
+		\(\hbar_{\text{geom}}\) & \(1.054572014 \times 10^{-34}\ \text{J}\cdot\text{s}\) & \(1.054572 \times 10^{-34}\ \text{J}\cdot\text{s}\) & \(0.000020\%\) \\
+		\(\lambda_l\) & \(1.616635185 \times 10^{-35}\ \text{m}\) & \(1.616200 \times 10^{-35}\ \text{m}\) & \(0.026930\%\) \\
+		\bottomrule
+	\end{tabularx}
+	\begin{flushleft}
+		\small \textit{Note: Source: \texttt{ewt\_zero\_param\_trace.py} (\texttt{S04}, \texttt{S05}, \texttt{S08}/\texttt{S09}, \texttt{SI04}, \texttt{SI08}). \(\hbar_{\text{geom}}\), \(\lambda_l\), and \(G_{\text{geom}}\) form a closed self-consistency system with \(m_e\) cancelling in \(\lambda_l\) and \(\alpha_G\).}
+	\end{flushleft}
+\end{table}
+
+Once \(\alpha_{\text{geom}}\) and \(r_e = 100\,r_\nu\) are fixed within the geometric chain, standard atomic length and wavenumber relations yield the corresponding scales using only the adopted formula structures and the \(e_{\text{charge}}\) length scale, without invoking \(c\), \(m_e\), or \(k_B\) in those expressions (Table~\ref{tab:pred_atomic_scales}).
+
+\begin{table}[H]
+	\centering
+	\caption{Atomic Scales from Geometric \(\alpha_{\text{geom}}\) and \(r_e = 100\,r_\nu\) (\texttt{ewt\_zero\_param\_trace.py})}
+	\label{tab:pred_atomic_scales}
+	\begin{tabularx}{\textwidth}{lXXX}
+		\toprule
+		\textbf{Physical Quantity} & \textbf{Trace Value} & \textbf{Reference} & \textbf{Relative Error} \\
+		\midrule
+		\(R_\infty\) & \(10973687.36\ \text{m}^{-1}\) & \(10973732\ \text{m}^{-1}\) & \(0.000403\%\) \\
+		\(a_0\) & \(5.291783259 \times 10^{-11}\ \text{m}\) & \(5.291772 \times 10^{-11}\ \text{m}\) & \(0.000211\%\) \\
+		\(\lambda_C\) & \(2.426310690 \times 10^{-12}\ \text{m}\) & \(2.426310 \times 10^{-12}\ \text{m}\) & \(0.000019\%\) \\
+		\bottomrule
+	\end{tabularx}
+	\begin{flushleft}
+		\small \textit{Note: Source: \texttt{ewt\_zero\_param\_trace.py} (\texttt{SI09}--\texttt{SI11}). Evaluated from standard structural relations with \(\alpha_{\text{geom}}\) and \(r_e = 100\,r_\nu\) (anchored by \(e_{\text{charge}}\)), without \(c\), \(m_e\), or \(k_B\) entering those expressions.}
 	\end{flushleft}
 \end{table}
 
@@ -9463,45 +9505,76 @@ quantities, not assumed inputs.
 \subsection{Final Synthesis}
 \label{sec:final_synthesis}
 
-The Enhanced EWT model demonstrates that the fundamental constants are
-integrated resonances of a single BCC substrate. The geometric vacuum
-stiffness \(N_{\text{geom}}\), the magnetic deficit \(\epsilon_M\), and the
-geometric core \(A_\pi\) together determine the fine-structure constant,
-the gravitational constant, the lepton anomalous magnetic moments, and the
-principal atomic scales.
+The Enhanced EWT model demonstrates that core physical constants and
+characteristic scales are not arbitrary empirical inputs, but coherent
+structural outputs of a single Body-Centered Cubic (BCC) vacuum lattice.
+From the geometric vacuum stiffness \(N_{\text{geom}}\), the magnetic
+deficit \(\epsilon_M\), and the geometric core \(A_\pi\), the framework
+reproduces the fine-structure constant, the gravitational constant, the
+lepton anomalous magnetic moments across all three generations, Planck-scale
+closure relations, and principal atomic scales without parameter tuning.
 
-The model is not claimed to be absolutely parameter-free. It currently uses four experimental anchors:
+The model is not claimed to be absolutely parameter-free. Outside
+cosmology, its non-cosmological sector rests on a single physical scale
+anchor, the elementary charge \(e_{\text{charge}}\) (which sets the length
+scale through the geometric relation \(r_e = 100\,r_\nu\)), alongside
+exact metric and unit conversion factors:
 \begin{equation}
-	r_e,\quad m_e,\quad c,\quad e.
+	e_{\text{charge}},\quad c,\quad m_e
 \end{equation}
-These anchors are fixed by measurement and by the metric convention. They are not adjustable calibration parameters: if any one of them were changed independently while keeping the BCC geometry fixed, the entire set of geometric predictions would break. In addition to these four measured anchors, the model contains one discrete postulate: the muon Fibonacci label $L_\mu = F_5 = 5$, from which all higher shell labels follow by the four-step rule of Section~\ref{sec:discrete_resonance_labels}. Apart from this discrete postulate, the model contains no free calibration constants; it is zero-free-parameter in the operational sense.
+(with \(r_e = 100\,r_\nu\) fixed within the geometric chain rather than
+introduced as an independent calibration parameter). These inputs are
+determined by measurement and by the unit convention, not fitted to data:
+perturbing any of them independently while holding the BCC geometry fixed
+would disrupt the agreement of the geometric predictions. In addition to
+this anchor and the unit conversions, the framework uses one discrete
+structural postulate, the muon Fibonacci label \(L_\mu = F_5 = 5\), from
+which higher shell labels follow via the four-step rule of
+Section~\ref{sec:discrete_resonance_labels}. Aside from this discrete
+label, there are no continuously adjustable or free calibration parameters;
+the non-cosmological sector operates as a zero-free-parameter model.
 
-Of these anchors, \(c\) and \(m_e\) are a metric conversion factors rather than a dynamical parameters.  The true irreducible anchors are \(r_e\) and \(e\). 
+Within this accounting, \(c\) and \(m_e\) act as metric and mass-scale
+conversion factors rather than dynamical parameters, while the length
+scale \(r_e = 100\,r_\nu\) is tied to the irreducible charge anchor
+\(e_{\text{charge}}\).
 
-The speed of light \(c\) is a metric conversion between space and time (as established in Section~\ref{sec:c_as_metric}).
+The speed of light \(c\) serves as the space--time metric conversion
+factor (as established in Section~\ref{sec:c_as_metric}).
 
-The electron mass \(m_e\) acts as a mass-scale conversion. That mass is a purely derived geometric unit is explicitly demonstrated by the \(r^5\) scaling law and the dimensional reduction of the kilogram (Section~\ref{sec:mass_geometric_status}). Its status as a mere metric is then definitively proven by three independent geometric facts: it cancels identically in the algebraic derivation of the Planck length (Section~\ref{sec:planck_mass_cancellation}), it is entirely absent from the computation of the lepton anomalous magnetic moments (Section~\ref{sec:amm_mass_independence}), and it cancels completely in the dimensionless gravitational coupling constant (Section~\ref{sec:gravitational_coupling}). See G remainder factor in eq. \ref{eq:G_remainder} and $G_{base}$ in eq. \ref{eq:G_base_v2}. 
-See also inventory section \ref{app:inventory_status}. 
+The electron mass \(m_e\) acts as a mass-scale conversion factor. Its
+status as a derived geometric unit is reflected in the \(r^5\) scaling
+law and the dimensional reduction of the kilogram
+(Section~\ref{sec:mass_geometric_status}), and is reinforced across three
+independent structural results: it cancels identically in the algebraic
+derivation of the Planck length
+(Section~\ref{sec:planck_mass_cancellation}), it does not enter the
+computation of the lepton anomalous magnetic moments
+(Section~\ref{sec:amm_mass_independence}), and it cancels completely in
+the dimensionless gravitational coupling constant
+(Section~\ref{sec:gravitational_coupling}). See the gravitational
+remainder factor in Eq.~\eqref{eq:G_remainder} and \(G_{\text{base}}\) in
+Eq.~\eqref{eq:G_base_v2}, as well as the inventory summary in
+Section~\ref{app:inventory_status}.
 
-The cosmological sector extends this accounting by one further
+The cosmological sector extends this accounting by one additional
 empirical anchor, the present CMB temperature \(T_{\rm cmb,0}\)
-(COBE/FIRAS~\cite{Fixsen2009}), and by one further exact
-unit-conversion constant, the Boltzmann constant \(k_B\), which,
-like \(c\) and \(m_e\), carries no dynamical information. With these two
-additions the same BCC geometry identifies the thermodynamic horizon
-relation of Haug and predicts the Hubble constant and the de Sitter
-value of the cosmological constant. The horizon factor
-\(H = 8(2\pi)^2\) that closes the recovered relation is a model
-construct, not a first-principles derivation. The observed
-cosmological constant is obtained by combining the de Sitter value
-with a geometric mechanism for the effective vacuum fraction,
-\(\Omega_{\rm vac} = \eta_{\rm BCC} C_{\rm gap}\); the composition
-rule of this mechanism is a model assumption, stated explicitly in
-Section~\ref{sec:summary_vacuum_fraction}. No continuously
-adjustable parameter is introduced in the cosmological sector: the
-only new inputs are \(T_{\rm cmb,0}\) and the exact constant
-\(k_B\), and the only new assumption is the composition rule for
-\(\Omega_{\rm vac}\).
+(COBE/FIRAS~\cite{Fixsen2009}), and by one additional exact
+unit-conversion constant, the Boltzmann constant \(k_B\), which, like
+\(c\) and \(m_e\), carries no dynamical information. With these two
+additions, the same BCC geometry recovers the thermodynamic horizon
+relation of Haug and yields predictions for the Hubble constant and the de
+Sitter value of the cosmological constant. The horizon factor
+\(H = 8(2\pi)^2\) closing the recovered relation is a model construct
+rather than a first-principles derivation, while the observed
+cosmological constant follows by combining the de Sitter value with a
+geometric mechanism for the effective vacuum fraction,
+\(\Omega_{\rm vac} = \eta_{\rm BCC} C_{\rm gap}\), whose composition rule
+is an explicit model assumption stated in
+Section~\ref{sec:summary_vacuum_fraction}. No continuously adjustable
+parameter is introduced in the cosmological sector: the only new inputs
+are \(T_{\rm cmb,0}\) and the exact constant \(k_B\), and the only new
+assumption is the composition rule for \(\Omega_{\rm vac}\).
 
 \clearpage
 
@@ -9578,8 +9651,7 @@ enters and what role it plays.
 		\midrule
 		\multicolumn{4}{l}{\textit{I.A Primary empirical anchors (measured, CODATA 2022 / observational)}} \\
 		\midrule
-		$r_e$ & \ref{sec:geometric_identity} & Anchor & Classical electron radius, fixes $G_{\text{Base}}$ \\
-		$e$    & \ref{sec:coulomb_derived_unit} & Anchor & Elementary charge amplitude $e = 1.602176634 \times 10^{-19}$~m (SI numerical value, dimension length); fixes $q_P = e/\sqrt{\alpha_{\text{geom}}}$ and $r_\nu$. \textbf{Notation warning:} the symbol $e$ also denotes Euler's number ($e = 2.71828\ldots$) in $S_{\text{tot}} = \alpha/(8+\pi) + e + (1-g_v)(\sqrt{2}-1)$ and in $r_\nu = 2 q_P e^2/g_v$. The two uses are distinguished by context: elementary charge appears in the anchor and in $q_P$; Euler's number appears in the additive decay term of $S_{\text{tot}}$ and in the neutrino-radius prefactor. In the executable implementation the two are separate constants (\texttt{E\_CHARGE\_CODATA} vs \texttt{EULER}). \\
+		$e_{\text{charge}}$ & \ref{sec:coulomb_derived_unit} & Anchor & Elementary charge amplitude $e_{\text{charge}} = 1.602176634 \times 10^{-19}$~m (SI numerical value, dimension length); fixes $q_P = e_{\text{charge}}/\sqrt{\alpha_{\text{geom}}}$ and $r_\nu$. \\
 		$T_{\text{cmb},0}$ & \ref{sec:cosmo_summary} & Anchor (cosmological) & Present CMB temperature $2.7255 \pm 0.0006$~K (COBE/FIRAS~\cite{Fixsen2009}); single cosmological anchor of the framework \\
 		\midrule
 		\midrule
@@ -9613,7 +9685,8 @@ enters and what role it plays.
 		$X_{\text{eff}}$ & \ref{sec:unified_coupling} & Functional form & Dilution factor $A_\pi \cdot 3 K_{WC} \sqrt{2}/C_{\text{unif}}$ \\
 		$S_{\text{tot}}$ & \ref{sec:S_decomposition} & Geometric ansatz & $\alpha/(8+\pi) + e + (1-g_v)(\sqrt{2}-1)$; validated by $g_v$ agreement and $r_e/r_\nu = 100$ \\
 		$g_v$ & \ref{sec:gv_fixed_point} & Derived fixed point & Unique root of the $S_{\text{tot}}$ quadratic equation; $g_v \approx 0.983594$; determines $r_\nu = q_P S_{\text{tot}}$; no independent parameter \\
-		$r_\nu$ & \ref{sec:r_nu_result} & Derived quantity & Neutrino radius $r_\nu = q_P S_{\text{tot}} \approx 2.8179 \times 10^{-17}$~m; derived from $q_P$ (class~I anchor $e$ and $\alpha_{\text{geom}}$) and $S_{\text{tot}}$ (class~IV, depends on $g_v$); enters $N_{\nu,\text{stat}}$, $N_{\nu,\text{eff}}$, $X_{\text{eff}}$, and the Planck-length derivation (Section~\ref{sec:lambda_l_geom}); no independent parameter \\
+		$r_\nu$ & \ref{sec:r_nu_result} & Derived quantity & Neutrino radius $r_\nu = q_P S_{\text{tot}} \approx 2.8179 \times 10^{-17}$~m; derived from $q_P$ (class~I anchor $e_{\text{charge}}$ and $\alpha_{\text{geom}}$) and $S_{\text{tot}}$ (class~IV, depends on $g_v$); enters $N_{\nu,\text{stat}}$, $N_{\nu,\text{eff}}$, $X_{\text{eff}}$, and the Planck-length derivation (Section~\ref{sec:lambda_l_geom}); no independent parameter \\
+		$r_e$ & \ref{sec:geometric_identity}, \ref{sec:decadic_test} & Derived quantity & Classical electron radius linked through $r_e = 100\,r_\nu$ (and fixes $G_{\text{Base}}$); tied to the $e_{\text{charge}}$ geometric chain rather than standing as an independent empirical anchor \\
 		$C_{\text{gap}}$ & \ref{sec:dimensional_hierarchy} & Functional form & $1 + \pi^6 C_{\text{local}}$; applies to pure neutral vertices ($Z$--$Z$, $Z$--$H$) \\
 		$C_{\text{gap}}^{\text{mixed}}$ & \ref{sec:mixed_wz_vertex} & Methodologically motivated ansatz & $1 + O_{\text{mixed}} C_{\text{local}}$, where $O_{\text{mixed}} = \pi^6\pi^7/(\pi^6+\pi^7)$ is the parallel-impedance combination of the neutral and charged weak rungs; unique simple form with correct single-rung limits; derivation from BCC dynamics is open \\
 		$\epsilon_{\text{flavor}}$ & \ref{sec:dimensional_hierarchy} & Functional form & $1/(8\pi^5(1-\zeta))$; flavor deficit at the $\pi^5$ rung, analogous to $\epsilon_M = 1/(8\pi^7(1-\zeta))$ at the charged weak rung \\
@@ -9621,7 +9694,7 @@ enters and what role it plays.
 		$\Delta K_k$ & \ref{sec:discrete_resonance_labels} & Functional form & Shell-rounding operator $\mathrm{round}(10^k \cdot 2\pi^2)$; $K_n = 10, 207, 2181$ follow deterministically \\
 		$\gamma$ & \ref{sec:nonlinear_stability} & Functional form & Nonlinear coefficient $1/\epsilon_M$ in the $\gamma \Psi^3$ term \\
 		$n_\gamma$ & \ref{sec:n_from_energy_density} & Postulate & Null-probe refractive index $(1 - r_s/r)^{-1}$; full derivation open \\
-		$q_P$ & \ref{sec:qP_from_alpha} & Derived quantity & Planck charge $q_P = e/\sqrt{\alpha_{\rm geom}} \approx 1.8755 \times 10^{-18}$~m. Parameter-free combination of the anchor $e$ (class~I) and the geometric $\alpha_{\rm geom}$ defined in Section~\ref{sec:alpha_geometric_deficit}. Inherits the same relative deviation as $\alpha_{\rm geom}$ vs.\ $\alpha_{\rm CODATA}$ ($\sim 1$~ppm in $q_P$). Not an independent prediction; sets the amplitude scale for $r_\nu$. \\
+		$q_P$ & \ref{sec:qP_from_alpha} & Derived quantity & Planck charge $q_P = e_{\text{charge}}/\sqrt{\alpha_{\rm geom}} \approx 1.8755 \times 10^{-18}$~m. Parameter-free combination of the anchor $e_{\text{charge}}$ (class~I) and the geometric $\alpha_{\rm geom}$ defined in Section~\ref{sec:alpha_geometric_deficit}. Inherits the same relative deviation as $\alpha_{\rm geom}$ vs.\ $\alpha_{\rm CODATA}$ ($\sim 1$~ppm in $q_P$). Not an independent prediction; sets the amplitude scale for $r_\nu$. \\
 		\midrule
 		\multicolumn{4}{l}{\textit{IV.B Cosmological chain}} \\
 		\midrule
