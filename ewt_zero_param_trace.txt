@@ -44,10 +44,15 @@ Z10   DERIVED       S_tot                 1.502459909e+01 1                     
       role          : derived_geometry
       formula       : S_proj + e + (1 - g_v)*(sqrt(2) - 1)
       intermediates : S_proj=1.22995219e+01, S_exp=2.71828183e+00, delta_imp=6.79540350e-03
+Z10b  DERIVED       r_e_over_r_nu         1.000000000e+02 1                             -         -
+      role          : identified
+      formula       : 10^2
+      intermediates : r_nu_over_r_e=1.00000000e-02
+      note          : Decadic scale ratio r_e / r_nu = 10^2 (r_nu / r_e = 10^-2); see manuscript section 'Discrete Resonance Labels of the BCC Lattice'.
 Z11   DERIVED       e_charge_natural      5.685639967e-05 1                             -         -
       role          : derived_geometry
-      formula       : sqrt(alpha_geom) / (100 * S_tot)
-      intermediates : sqrt_alpha_geom=8.54244611e-02, 100*S_tot=1.50245991e+03
+      formula       : sqrt(alpha_geom) * (r_nu / r_e) / S_tot
+      intermediates : sqrt_alpha_geom=8.54244611e-02, r_nu_over_r_e=1.00000000e-02, S_tot=1.50245991e+01
       note          : Dimensionless amplitude ratio in natural units (r_e = 1, c = 1, m_e = 1).
 Z12   DERIVED       C_Unif                1.102011617e+00 1                             -         -
       role          : derived_geometry
@@ -77,9 +82,9 @@ S03   DERIVED       r_nu                  2.817935436e-17 m                     
       intermediates : q_P=1.87554784e-18, S_tot=1.50245991e+01
 S04   DERIVED       r_e_from_nu           2.817935436e-15 m                  2.817940e-15   0.00017
       role          : derived_from_anchor
-      formula       : 100 * r_nu
-      intermediates : r_nu=2.81793544e-17, r_e_anchor=2.81794033e-15
-      note          : Derived from r_nu via 100:1 scaling (not a metric input); compared against CODATA r_e.
+      formula       : r_nu / (r_nu / r_e)
+      intermediates : r_nu=2.81793544e-17, r_nu_over_r_e=1.00000000e-02, r_e_over_r_nu=1.00000000e+02, r_e_anchor=2.81794033e-15
+      note          : Derived from r_nu via decadic scale step 10^-2 (10^2 upward); compared against CODATA r_e.
 S05   DERIVED       lambda_l              1.616635185e-35 m                  1.616200e-35   0.02693
       role          : mass_cancelled_scale
       formula       : [r_e^2 * sqrt(X_eff) / (alpha_geom * A_pi^4 * N_geom^3 * K_WC * (r_nu/(2e))^(3/2))]^2

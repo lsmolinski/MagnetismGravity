@@ -34,6 +34,7 @@ BCC_NEIGHBOURS: int = 8
 BCC_WAVE_CENTRES: int = 10
 BCC_PACKING_FRACTION: float = (SQRT3 * PI) / 8.0
 BCC_IDEAL_PROJECTION_LP: float = 2.0 / SQRT3
+NEUTRINO_TO_ELECTRON_EXPONENT: int = -2   # r_nu / r_e = 10^-2 (r_e / r_nu = 10^2)
 
 # SI metric unit conversions & empirical anchors (CODATA 2022 / COBE)
 C0: float = 299_792_458.0                 # [m/s] space-time metric conversion
@@ -82,6 +83,18 @@ def _rel_err_pct(value: float, ref: float | None) -> float | None:
     if ref is None or ref == 0.0:
         return None
     return abs(value - ref) / abs(ref) * 100.0
+
+
+def compute_neutrino_electron_scale() -> float:
+    """
+    Returns the decadic scale ratio r_e / r_nu = 10^2 = 100.0 between the
+    electron core scale and the neutrino baseline scale.
+
+    Grounded in the decadic hierarchy of the manuscript, section
+    'Discrete Resonance Labels of the BCC Lattice' (\\ref{sec:discrete_resonance_labels}),
+    where powers of ten govern the discrete shell-scale progression.
+    """
+    return 10.0**2
 
 
 # =============================================================================
@@ -255,15 +268,35 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         intermediates={"S_proj": s_proj, "S_exp": s_exp, "delta_imp": delta_imp},
     )
 
+    # Step 4b: Decadic scale factor 10^2 between electron core and neutrino baseline
+    r_e_over_r_nu = record(
+        "Z10b",
+        "DERIVED",
+        "identified",
+        "r_e_over_r_nu",
+        "10^2",
+        compute_neutrino_electron_scale(),
+        intermediates={"r_nu_over_r_e": 1.0 / compute_neutrino_electron_scale()},
+        note=(
+            "Decadic scale ratio r_e / r_nu = 10^2 (r_nu / r_e = 10^-2); "
+            "see manuscript section 'Discrete Resonance Labels of the BCC Lattice'."
+        ),
+    )
+    r_nu_over_r_e = 1.0 / r_e_over_r_nu
+
     # Step 5: Natural-unit charge amplitude ratio & unified dilution X_eff
     e_nat = record(
         "Z11",
         "DERIVED",
         "derived_geometry",
         "e_charge_natural",
-        "sqrt(alpha_geom) / (100 * S_tot)",
-        math.sqrt(alpha_geom) / (100.0 * s_tot),
-        intermediates={"sqrt_alpha_geom": math.sqrt(alpha_geom), "100*S_tot": 100.0 * s_tot},
+        "sqrt(alpha_geom) * (r_nu / r_e) / S_tot",
+        (math.sqrt(alpha_geom) * r_nu_over_r_e) / s_tot,
+        intermediates={
+            "sqrt_alpha_geom": math.sqrt(alpha_geom),
+            "r_nu_over_r_e": r_nu_over_r_e,
+            "S_tot": s_tot,
+        },
         note="Dimensionless amplitude ratio in natural units (r_e = 1, c = 1, m_e = 1).",
     )
     c_unif = record(
@@ -300,6 +333,8 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         "alpha_geom": alpha_geom,
         "g_v": g_v,
         "S_tot": s_tot,
+        "r_nu_over_r_e": r_nu_over_r_e,
+        "r_e_over_r_nu": r_e_over_r_nu,
         "e_charge_natural": e_nat,
         "C_Unif": c_unif,
         "X_eff": x_eff,
@@ -351,6 +386,8 @@ def run_anchor_scale_layer(
 
     alpha_geom = geom["alpha_geom"]
     s_tot = geom["S_tot"]
+    r_nu_over_r_e = geom["r_nu_over_r_e"]
+    r_e_over_r_nu = geom["r_e_over_r_nu"]
     a_pi = geom["A_pi"]
     n_geom = geom["N_geom"]
     x_eff = geom["X_eff"]
@@ -391,12 +428,17 @@ def run_anchor_scale_layer(
         "DERIVED",
         "derived_from_anchor",
         "r_e_from_nu",
-        "100 * r_nu",
-        100.0 * r_nu,
+        "r_nu / (r_nu / r_e)",
+        r_nu / r_nu_over_r_e,
         "m",
-        intermediates={"r_nu": r_nu, "r_e_anchor": r_e_anchor},
+        intermediates={
+            "r_nu": r_nu,
+            "r_nu_over_r_e": r_nu_over_r_e,
+            "r_e_over_r_nu": r_e_over_r_nu,
+            "r_e_anchor": r_e_anchor,
+        },
         ref=r_e_anchor,
-        note="Derived from r_nu via 100:1 scaling (not a metric input); compared against CODATA r_e.",
+        note="Derived from r_nu via decadic scale step 10^-2 (10^2 upward); compared against CODATA r_e.",
     )
 
     # Analytic mass-cancelled fundamental EMC length lambda_l
@@ -586,6 +628,7 @@ def run_si_conversion_layer(
     )
 
     alpha_geom = geom["alpha_geom"]
+    r_nu_over_r_e = geom["r_nu_over_r_e"]
     r_e = anchor["r_e_from_nu"]
     n_geom = geom["N_geom"]
     a_pi = geom["A_pi"]
@@ -714,7 +757,7 @@ def run_si_conversion_layer(
         note="Reduced Compton wavelength of the electron in SI units (hbar / (m_e * c0)).",
     )
     t_p_rest_k = (m_e * (c0**2)) / k_b
-    t_p_geom_factor = math.sqrt((alpha_geom / anchor["alpha_g_anchor"]) * (anchor["r_nu_over_lambda_l"] / 100.0))
+    t_p_geom_factor = math.sqrt((alpha_geom / anchor["alpha_g_anchor"]) * (anchor["r_nu_over_lambda_l"] * r_nu_over_r_e))
     t_p = record(
         "SI12",
         "DERIVED",
