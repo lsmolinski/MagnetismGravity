@@ -19,6 +19,8 @@ import math
 import sys
 from typing import Any
 
+from ewt_emergence_engine import derive_r_e_geometric
+
 
 # =============================================================================
 # 1. MATHEMATICAL CONSTANTS, BCC LATTICE GEOMETRY & SI CONVERSIONS
@@ -423,13 +425,14 @@ def run_anchor_scale_layer(
         "m",
         intermediates={"q_P": q_p, "S_tot": s_tot},
     )
+    r_e_geom_val = derive_r_e_geometric(e_charge=e_charge)
     r_e_struct = record(
         "S04",
         "DERIVED",
         "derived_from_anchor",
         "r_e_from_nu",
-        "r_nu / (r_nu / r_e)",
-        r_nu / r_nu_over_r_e,
+        "derive_r_e_geometric(e_charge=e_charge)",
+        r_e_geom_val,
         "m",
         intermediates={
             "r_nu": r_nu,
@@ -438,7 +441,7 @@ def run_anchor_scale_layer(
             "r_e_anchor": r_e_anchor,
         },
         ref=r_e_anchor,
-        note="Derived from r_nu via decadic scale step 10^-2 (10^2 upward); compared against CODATA r_e.",
+        note="Derived via derive_r_e_geometric(e_charge=e_charge) (decadic scale step 10^-2); compared against CODATA r_e.",
     )
 
     # Analytic mass-cancelled fundamental EMC length lambda_l

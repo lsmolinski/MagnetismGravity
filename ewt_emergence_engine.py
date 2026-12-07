@@ -37,8 +37,7 @@ C0                = 299792458.0               # speed of light [m/s] (exact SI)
 K_B               = 1.380649e-23              # Boltzmann constant [J/K] (exact SI)
 
 M_E               = 9.1093837015e-31          # electron mass [kg]
-R_E               = 2.8179403262e-15          # classical electron radius [m]
-R_E_ANCHOR        = R_E                       # classical electron radius anchor [m]
+R_E_CODATA        = 2.8179403262e-15          # classical electron radius CODATA benchmark [m]
 ALPHA_INV_CODATA  = 137.035999084              # inverse fine-structure constant
 A_E_CODATA        = 0.0011596521816            # electron AMM (g-2)/2
 
@@ -571,6 +570,7 @@ def compute_neutrino_electron_scale() -> float:
     """
     return 10.0**2
 
+
 def derive_planck_charge_from_e(alpha_geom: float, e_charge: float) -> float:
     """
     Derive Planck charge (fundamental geometric amplitude) from 
@@ -699,6 +699,51 @@ def derive_neutrino_radius(alpha_geom: float, q_P: float) -> dict:
     }
 
 
+def derive_r_e_geometric(
+    N_input: float = 8.0 * PI**4,
+    e_charge: float = E_CHARGE_CODATA,
+    return_details: bool = False,
+) -> float | dict:
+    """
+    Single-source-of-truth derivation of the geometric electron radius r_e_geom
+    from pure BCC lattice geometry, the geometric fine-structure constant,
+    the Planck charge amplitude, and the neutrino fixed-point radius:
+
+        r_e_geom = compute_neutrino_electron_scale() * r_nu
+
+    Parameters
+    ----------
+    N_input : float
+        Ideal BCC geometric stiffness modulus (default 8*pi^4).
+    e_charge : float
+        Elementary charge amplitude [m] (default E_CHARGE_CODATA).
+    return_details : bool
+        If True, return a dictionary with intermediate geometric quantities
+        (`bcc`, `alpha_inv_geom`, `alpha_geom`, `q_P_geom`, `nu_result`,
+        `scale`, `r_nu`, `r_e_geom`). Otherwise return `r_e_geom` [m].
+    """
+    bcc_derived = derive_eps_M_from_BCC(N_input)
+    alpha_inv_geom = compute_alpha_geometric(bcc_derived["eps_M"])
+    alpha_geom = 1.0 / alpha_inv_geom
+    q_P_geom = derive_planck_charge_from_e(alpha_geom, e_charge)
+    nu_result = derive_neutrino_radius(alpha_geom, q_P_geom)
+    scale = compute_neutrino_electron_scale()
+    r_e_geom = scale * nu_result["r_nu"]
+
+    if return_details:
+        return {
+            "bcc": bcc_derived,
+            "alpha_inv_geom": alpha_inv_geom,
+            "alpha_geom": alpha_geom,
+            "q_P_geom": q_P_geom,
+            "nu_result": nu_result,
+            "scale": scale,
+            "r_nu": nu_result["r_nu"],
+            "r_e_geom": r_e_geom,
+        }
+    return r_e_geom
+
+
 def test_decadic_resonance(r_e: float, r_nu: float) -> dict:
     """
     Test the 1:100 radial resonance between electron and neutrino.
@@ -718,12 +763,13 @@ def test_decadic_resonance(r_e: float, r_nu: float) -> dict:
         rel_err    : relative error in percent
         K_implied  : ratio^5
     """
+    expected = compute_neutrino_electron_scale()
     ratio = r_e / r_nu
-    rel_err = abs(ratio - 100.0) / 100.0 * 100.0
+    rel_err = abs(ratio - expected) / expected * 100.0
     K_implied = ratio**5
     return {
         "ratio": ratio,
-        "expected": 100.0,
+        "expected": expected,
         "rel_err": rel_err,
         "K_implied": K_implied,
     }
@@ -1047,13 +1093,13 @@ def rigidity_test(
 
     print("=" * 78)
 
-def input_rigidity_test(base_alpha_geom, base_r_nu, base_N_geom, base_Lp):
+def input_rigidity_test(base_alpha_geom, base_r_e, base_r_nu, base_N_geom, base_Lp):
     print("\n[4] Vary fundamental inputs r_e and m_e")
     print("-" * 78)
     print(f"{'factor':>8} {'r_e [m]':>16} {'m_e [kg]':>16} {'lambda_l [m]':>18} {'G_err %':>10}")
 
     for factor in [0.998, 0.999, 1.0, 1.001, 1.002]:
-        r_e_test = R_E_ANCHOR * factor
+        r_e_test = base_r_e * factor
         m_e_test = M_E * factor
 
         lambda_test = derive_lambda_l_geometric(
@@ -1458,7 +1504,8 @@ def main():
     A_pi = compute_alpha_core()
     print(f"\nAlpha core A_pi = 4*pi^3 + pi^2 + pi = {A_pi:.15f}")
 
-    bcc_derived = derive_eps_M_from_BCC(8.0 * PI**4)
+    base_state = derive_r_e_geometric(return_details=True)
+    bcc_derived = base_state["bcc"]
     eps_M_bcc = bcc_derived["eps_M"]
 
     print("\nDerived eps_M from BCC packing:")
@@ -1468,8 +1515,8 @@ def main():
     print(f"  N_geom   = {bcc_derived['N_geom']:.10f}")
     print(f"  eps_M    = {bcc_derived['eps_M']:.15e}")
 
-    alpha_inv_bcc = compute_alpha_geometric(eps_M_bcc)
-    alpha_geom = 1.0 / alpha_inv_bcc
+    alpha_inv_bcc = base_state["alpha_inv_geom"]
+    alpha_geom = base_state["alpha_geom"]
 
     res_alpha_bcc = test_alpha_sector(alpha_inv_bcc)
 
@@ -1477,8 +1524,7 @@ def main():
     print(f"  Pure BCC geometry  : pred = {res_alpha_bcc['alpha_inv_pred']:.12f} | rel_err = {res_alpha_bcc['rel_err']:.6f} %")
     print(f"  CODATA 2022        : {ALPHA_INV_CODATA:.12f}")
 
-    hbar_geom = derive_hbar(alpha_geom, R_E_ANCHOR, M_E, C0)
-    q_P_geom = derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
+    q_P_geom = base_state["q_P_geom"]
 
     print(f"Derived q_P         : {q_P_geom:.15e}")
 
@@ -1490,25 +1536,29 @@ def main():
     print(f"  expected 1/sqrt(alpha_geom) = {ratio_qP_e_expected:.10f}")
     print(f"  difference              = {abs(ratio_qP_e_derived - ratio_qP_e_expected):.6e}")
 
+    nu_result = base_state["nu_result"]
+    r_e_geom = base_state["r_e_geom"]
+
+    print(f"\nNeutrino radius r_nu : {nu_result['r_nu']:.15e} m")
+    print(f"g_v fixed point      : {nu_result['gv_pred']:.15f}")
+    print(f"Derived r_e (10^2)   : {r_e_geom:.15e} m  (CODATA: {R_E_CODATA:.15e} m)")
+
+    hbar_geom = derive_hbar(alpha_geom, r_e_geom, M_E, C0)
     lambda_unc = derive_lambda_uncorr(q_P_geom)
 
     print(f"\nDerived hbar        : {hbar_geom:.15e}")
     print(f"Using q_P input     : {q_P_geom:.15e}")
     print(f"lambda_uncorr       : {lambda_unc:.15e}")
 
-    nu_result = derive_neutrino_radius(alpha_geom, q_P_geom)
-    print(f"\nNeutrino radius r_nu : {nu_result['r_nu']:.15e} m")
-    print(f"g_v fixed point      : {nu_result['gv_pred']:.15f}")
-
-    res_nu = test_decadic_resonance(R_E_ANCHOR, nu_result['r_nu'])
-    print(f"\nElectron/neutrino ratio : {res_nu['ratio']:.12f}")
+    res_nu = test_decadic_resonance(R_E_CODATA, nu_result['r_nu'])
+    print(f"\nCODATA r_e / r_nu ratio : {res_nu['ratio']:.12f}")
     print(f"Expected                : {res_nu['expected']}")
-    print(f"Relative error         : {res_nu['rel_err']:.6f} %")
-    print(f"K_implied (r^5)        : {res_nu['K_implied']:.12e}")
+    print(f"Relative error          : {res_nu['rel_err']:.6f} %")
+    print(f"K_implied (r^5)         : {res_nu['K_implied']:.12e}")
 
     lambda_l_geom = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E_ANCHOR,
+        r_e=r_e_geom,
         r_nu=nu_result["r_nu"],
         N_geom=bcc_derived["N_geom"],
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
@@ -1527,17 +1577,17 @@ def main():
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
         K_WC=10,
         lambda_l=lambda_l_geom,
-        r_e=R_E_ANCHOR,
+        r_e=r_e_geom,
         m_e=M_E,
         c0=C0,
     )
     report_gravity(gravity_res)
 
-    input_rigidity_test(alpha_geom, nu_result["r_nu"], bcc_derived["N_geom"], BCC_IDEAL_PROJECTION_LP)
+    input_rigidity_test(alpha_geom, r_e_geom, nu_result["r_nu"], bcc_derived["N_geom"], BCC_IDEAL_PROJECTION_LP)
 
     rigidity_test(
         alpha_geom=alpha_geom,
-        r_e=R_E_ANCHOR,
+        r_e=r_e_geom,
         r_nu=nu_result["r_nu"],
         N_geom=bcc_derived["N_geom"],
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
@@ -1557,13 +1607,8 @@ def main():
     report_lepton_amms(amm_results)
     amm_rigidity_test(alpha_geom, eps_M_bcc)
 
-    nu_electron_scale = compute_neutrino_electron_scale()
-    r_e_geom = nu_electron_scale * nu_result["r_nu"]
     atomic_res = compute_atomic_scales(alpha_geom, r_e_geom)
     report_atomic_scales(atomic_res)
-
-    alpha_G_ewt = derive_gravitational_coupling(alpha_geom, gravity_res['G_EWT'], gravity_res['G_Base'])
-    rel_err = abs(alpha_G_ewt - ALPHA_G_CODATA) / ALPHA_G_CODATA * 100.0
 
     # ----------------------------------------------------------------
     # Alpha_G (Gravitational Coupling) - Three Equivalent Paths
@@ -1599,7 +1644,7 @@ def main():
     # ----------------------------------------------------------------
     # Planck length mass-cancellation check
     # ----------------------------------------------------------------
-    lambda_l_cancelled = derive_lambda_l_cancelled_form(R_E_ANCHOR, alpha_geom, A_pi, bcc_derived["N_geom"], 10, N_eff)
+    lambda_l_cancelled = derive_lambda_l_cancelled_form(r_e_geom, alpha_geom, A_pi, bcc_derived["N_geom"], 10, N_eff)
     
     print("\n" + "=" * 78)
     print("PLANCK LENGTH MASS CANCELLATION")
@@ -1637,8 +1682,6 @@ def main():
     print("\n" + "=" * 78)
     print("END OF TEST")
     print("=" * 78)
-
-
 
 
 if __name__ == "__main__":

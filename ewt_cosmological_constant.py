@@ -72,13 +72,14 @@ import math
 
 try:
     from ewt_emergence_engine import (
-        PI, C0, M_E, R_E, E_CHARGE_CODATA, G_CODATA,
+        PI, C0, M_E, E_CHARGE_CODATA, G_CODATA,
         BCC_IDEAL_PROJECTION_LP,
         compute_alpha_core,
         compute_alpha_geometric,
         derive_eps_M_from_BCC,
         derive_planck_charge_from_e,
         derive_neutrino_radius,
+        derive_r_e_geometric,
         derive_hbar,
         derive_lambda_l_geometric,
         gravity_sector,
@@ -337,19 +338,20 @@ def derive_ewt_trinity():
     q_P    = derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
     nu_res = derive_neutrino_radius(alpha_geom, q_P)
     r_nu   = nu_res["r_nu"]
+    r_e_geom = derive_r_e_geometric()
 
     lambda_l = derive_lambda_l_geometric(
-        alpha_geom=alpha_geom, r_e=R_E, r_nu=r_nu,
+        alpha_geom=alpha_geom, r_e=r_e_geom, r_nu=r_nu,
         N_geom=N_geom, L_p_geom=BCC_IDEAL_PROJECTION_LP, K_WC=K_WC,
     )
 
     res_gravity = gravity_sector(
         alpha_geom=alpha_geom, r_nu=r_nu, N_geom=N_geom,
         L_p_geom=BCC_IDEAL_PROJECTION_LP, K_WC=K_WC,
-        lambda_l=lambda_l, r_e=R_E, m_e=M_E, c0=C0,
+        lambda_l=lambda_l, r_e=r_e_geom, m_e=M_E, c0=C0,
     )
 
-    hbar_geom = derive_hbar(alpha_geom, R_E, M_E, C0)
+    hbar_geom = derive_hbar(alpha_geom, r_e_geom, M_E, C0)
     G_geom    = res_gravity["G_EWT"]
     T_p = derive_planck_temperature(hbar_geom, G_geom)
 
@@ -362,6 +364,7 @@ def derive_ewt_trinity():
         "zeta":         zeta,
         "N_geom":       N_geom,
         "r_nu":         r_nu,
+        "r_e_geom":     r_e_geom,
         "lambda_l":     lambda_l,
         "hbar_geom":    hbar_geom,
         "G_geom":       G_geom,

@@ -55,6 +55,7 @@ import json
 from pathlib import Path
 
 try:
+    import ewt_emergence_engine as _ewt_engine
     from ewt_emergence_engine import (
         PI, SQRT2, SQRT3, EULER,
         G_CODATA, ALPHA_INV_CODATA, A_E_CODATA,
@@ -62,7 +63,7 @@ try:
         SIN2_THETA_W, SIN_THETA_C_PDG,
         M_Z_CODATA, M_W_PDG,
         M_D_PDG, M_S_PDG,
-        C0, M_E, R_E, E_CHARGE_CODATA,
+        C0, M_E, E_CHARGE_CODATA,
         BCC_IDEAL_PROJECTION_LP,
         compute_alpha_geometric,
         derive_eps_M_from_BCC,
@@ -78,6 +79,30 @@ except ImportError:
     raise ImportError(
         "This module requires m4_7_ewt_emergence_engine.py in the same directory."
     )
+
+
+def _resolve_r_e_geometric(n_geom: float, r_nu: float, e_charge: float = E_CHARGE_CODATA) -> float:
+    fn = getattr(_ewt_engine, "derive_r_e_geometric", None)
+    if callable(fn):
+        for kwargs in (
+            {"N_geom": n_geom, "r_nu": r_nu, "e_charge": e_charge},
+            {"N_input": n_geom, "r_nu": r_nu, "e_charge": e_charge},
+            {"N_geom": n_geom, "r_nu": r_nu},
+            {"r_nu": r_nu},
+        ):
+            try:
+                res = fn(**kwargs)
+                return float(res["r_e_geom"] if isinstance(res, dict) else res)
+            except TypeError:
+                continue
+        try:
+            res = fn(n_geom)
+            return float(res["r_e_geom"] if isinstance(res, dict) else res)
+        except TypeError:
+            pass
+    scale_fn = getattr(_ewt_engine, "compute_neutrino_electron_scale", None)
+    scale = float(scale_fn()) if callable(scale_fn) else 100.0
+    return r_nu * scale
 
 
 # ----------------------------------------------------------------------
@@ -108,10 +133,11 @@ def G_value(N: float) -> float:
     q_P = derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
     nu_res = derive_neutrino_radius(alpha_geom, q_P)
     r_nu = nu_res["r_nu"]
+    r_e_geom = _resolve_r_e_geometric(N, r_nu, E_CHARGE_CODATA)
 
     lambda_l = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E,
+        r_e=r_e_geom,
         r_nu=r_nu,
         N_geom=N,
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
@@ -125,7 +151,7 @@ def G_value(N: float) -> float:
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
         K_WC=10,
         lambda_l=lambda_l,
-        r_e=R_E,
+        r_e=r_e_geom,
         m_e=M_E,
         c0=C0,
     )
@@ -202,10 +228,11 @@ def Lambda_vac_value(N: float) -> float:
 
     q_P = derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
     r_nu = derive_neutrino_radius(alpha_geom, q_P)["r_nu"]
+    r_e_geom = _resolve_r_e_geometric(N, r_nu, E_CHARGE_CODATA)
 
     lambda_l = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E,
+        r_e=r_e_geom,
         r_nu=r_nu,
         N_geom=N,
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
@@ -219,13 +246,13 @@ def Lambda_vac_value(N: float) -> float:
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
         K_WC=10,
         lambda_l=lambda_l,
-        r_e=R_E,
+        r_e=r_e_geom,
         m_e=M_E,
         c0=C0,
     )
     G_EWT = gravity_res["G_EWT"]
 
-    hbar_geom = derive_hbar(alpha_geom, R_E, M_E, C0)
+    hbar_geom = derive_hbar(alpha_geom, r_e_geom, M_E, C0)
     T_p = (1.0 / K_B) * math.sqrt(hbar_geom * C0**5 / G_EWT)
 
     H_factor = 8.0 * (2.0 * PI)**2

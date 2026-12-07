@@ -82,9 +82,9 @@ S03   DERIVED       r_nu                  2.817935436e-17 m                     
       intermediates : q_P=1.87554784e-18, S_tot=1.50245991e+01
 S04   DERIVED       r_e_from_nu           2.817935436e-15 m                  2.817940e-15   0.00017
       role          : derived_from_anchor
-      formula       : r_nu / (r_nu / r_e)
+      formula       : derive_r_e_geometric(e_charge=e_charge)
       intermediates : r_nu=2.81793544e-17, r_nu_over_r_e=1.00000000e-02, r_e_over_r_nu=1.00000000e+02, r_e_anchor=2.81794033e-15
-      note          : Derived from r_nu via decadic scale step 10^-2 (10^2 upward); compared against CODATA r_e.
+      note          : Derived via derive_r_e_geometric(e_charge=e_charge) (decadic scale step 10^-2); compared against CODATA r_e.
 S05   DERIVED       lambda_l              1.616635185e-35 m                  1.616200e-35   0.02693
       role          : mass_cancelled_scale
       formula       : [r_e^2 * sqrt(X_eff) / (alpha_geom * A_pi^4 * N_geom^3 * K_WC * (r_nu/(2e))^(3/2))]^2

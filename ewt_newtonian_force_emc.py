@@ -43,7 +43,6 @@ try:
         PI,
         C0,
         M_E,
-        R_E,
         E_CHARGE_CODATA,
         G_CODATA,
         BCC_IDEAL_PROJECTION_LP,
@@ -51,6 +50,7 @@ try:
         derive_eps_M_from_BCC,
         derive_planck_charge_from_e,
         derive_neutrino_radius,
+        derive_r_e_geometric,
         derive_lambda_l_geometric,
         gravity_sector,
     )
@@ -75,6 +75,7 @@ def derive_G_geom():
         lambda_l      : derived EMC lattice spacing [m]
         alpha_geom    : geometric fine-structure constant
         r_nu          : neutrino radius [m]
+        r_e_geom      : geometric electron radius scale [m]
         N_geom        : effective geometric stiffness
         rel_err_vs_CODATA        : relative residual vs CODATA value
         rel_err_over_uncertainty : residual as a multiple of CODATA uncertainty
@@ -90,10 +91,11 @@ def derive_G_geom():
     q_P = derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
     nu_res = derive_neutrino_radius(alpha_geom, q_P)
     r_nu = nu_res["r_nu"]
+    r_e_geom = derive_r_e_geometric()
 
     lambda_l = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E,
+        r_e=r_e_geom,
         r_nu=r_nu,
         N_geom=N_geom,
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
@@ -107,7 +109,7 @@ def derive_G_geom():
         L_p_geom=BCC_IDEAL_PROJECTION_LP,
         K_WC=10,
         lambda_l=lambda_l,
-        r_e=R_E,
+        r_e=r_e_geom,
         m_e=M_E,
         c0=C0,
     )
@@ -122,6 +124,7 @@ def derive_G_geom():
         "lambda_l": lambda_l,
         "alpha_geom": alpha_geom,
         "r_nu": r_nu,
+        "r_e_geom": r_e_geom,
         "N_geom": N_geom,
         "rel_err_vs_CODATA": rel_err,
         "rel_err_over_uncertainty": rel_err_over_uncertainty,
@@ -174,6 +177,7 @@ def main():
     print(f"    lambda_l (derived) = {geom['lambda_l']:.15e} m")
     print(f"    alpha_geom         = {geom['alpha_geom']:.15f}")
     print(f"    r_nu               = {geom['r_nu']:.15e} m")
+    print(f"    r_e_geom           = {geom['r_e_geom']:.15e} m")
     print(f"    N_geom             = {geom['N_geom']:.10f}")
 
     print("\n[2/5] Accuracy statement (strength clause, accuracy half)...")
@@ -225,3 +229,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(0 if main() else 1)
+    

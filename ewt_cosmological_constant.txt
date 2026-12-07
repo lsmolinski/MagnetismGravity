@@ -91,9 +91,9 @@ PART 6: EWT trinity -- alpha, hbar, G, lambda_l
   The four geometric constants that enter the cosmology:
 
   alpha_geom^-1 = 137.036262364181
-  hbar_geom     = 1.054574e-34 J*s
-  G_geom        = 6.677520e-11 m^3/kg/s^2
-  lambda_l      = 1.616646e-35 m
+  hbar_geom     = 1.054572e-34 J*s
+  G_geom        = 6.677439e-11 m^3/kg/s^2
+  lambda_l      = 1.616635e-35 m
 
   These are the closed Planck trinity of the EWT framework.
   The residual against CODATA is 0.048% for G and 0.028%
@@ -111,7 +111,7 @@ PART 7: Planck temperature from the EWT trinity
 
   T_p = (1/k_B) * sqrt(hbar_geom * c^5 / G_geom)
 
-  T_p = 1.416444e+32 K
+  T_p = 1.416451e+32 K
 
   Note: k_B is an exact SI unit-conversion constant, not
   a dynamical input. c is the EWT metric conversion factor.
@@ -126,11 +126,11 @@ PART 8: Horizon radius from T_cmb and the horizon factor
   BCC horizon factor:   H = 8*(2*pi)^2 = 32*pi^2
   Corrected:            R_H = R_H_naive / H
 
-  lambda_l  = 1.616646e-35 m
-  T_p       = 1.416444e+32 K
+  lambda_l  = 1.616635e-35 m
+  T_p       = 1.416451e+32 K
   T_cmb     = 2.7255 K
-  R_H_naive = 4.366379e+28 m
-  R_H       = 1.382521e+26 m
+  R_H_naive = 4.366394e+28 m
+  R_H       = 1.382526e+26 m
 
   This is the Haug and Tatum relation, with its factor
   32*pi^2 read as 8*(2*pi)^2:
@@ -153,14 +153,14 @@ PART 9: Hubble constant H_0 and tension analysis
 
   H_0 = c / R_H
 
-  H_0 = 66.911313 km/s/Mpc
+  H_0 = 66.911081 km/s/Mpc
 
   Tension analysis:
   Reference                   H_0    sigma        tension
   ----------------------------------------------------------
   Planck 2018 base          67.36     0.54         -0.83 sigma
   Planck 2018 +BAO          67.66     0.42         -1.78 sigma
-  DESI 2024                 68.52     0.62         -2.59 sigma
+  DESI 2024                 68.52     0.62         -2.60 sigma
   SH0ES 2022                73.04     1.04         -5.89 sigma
 
   H_0 = 66.91 is on the Planck side of the Hubble tension.
@@ -168,7 +168,7 @@ PART 9: Hubble constant H_0 and tension analysis
   quantity, gives H_0 = 66.8954 km/s/Mpc, so the
   0.83-sigma agreement is that of the Haug and Tatum
   relation. The lattice adds the reading of 32*pi^2 as
-  8*(2*pi)^2 and the +0.0238% carried by the
+  8*(2*pi)^2 and the +0.0234% carried by the
   trinity. T_cmb is external to the lattice.
 
 ==============================================================================
@@ -191,11 +191,11 @@ PART 5: Lattice discrimination under the phase-unit ansatz
 
     N lattice          H_0 [km/s/Mpc]        tension
   ----------------------------------------------------
-    4 tetrahedron             33.4557        -62.79 sigma
-    6 simple cubic            50.1835        -31.81 sigma
-    8 BCC                     66.9113         -0.83 sigma  <-- MATCH
-   12 FCC                    100.3670        +61.12 sigma
-   16 hypercubic             133.8226       +123.08 sigma
+    4 tetrahedron             33.4555        -62.79 sigma
+    6 simple cubic            50.1833        -31.81 sigma
+    8 BCC                     66.9111         -0.83 sigma  <-- MATCH
+   12 FCC                    100.3666        +61.12 sigma
+   16 hypercubic             133.8222       +123.08 sigma
 
   Under the ansatz, only N=8 (BCC) is consistent with
   Planck. Other lattice types are excluded at many sigma.
@@ -206,7 +206,7 @@ PART 5: Lattice discrimination under the phase-unit ansatz
   The unit X = (2*pi)^2 is part of the phase-unit ansatz; the
   test is conditional on it. It discriminates the product
   N*X = 32*pi^2, not N alone: N = 16 with unit 2*pi^2 gives
-  the same H_0 = 66.9113.
+  the same H_0 = 66.9111.
 
 ==============================================================================
 PART 10: De Sitter cosmological constant
@@ -214,9 +214,9 @@ PART 10: De Sitter cosmological constant
 
   Lambda_dS = 3*H_0^2 / c^2
 
-  Lambda_dS     = 1.569560e-52 m^-2
+  Lambda_dS     = 1.569549e-52 m^-2
   Lambda_Planck = 1.089139e-52 m^-2
-  Ratio         = 1.441102
+  Ratio         = 1.441092
   (Lambda_Planck = 3*Omega_Lambda*H_0^2/c^2 on the Planck
    2018 base set; Planck does not publish it separately)
 
@@ -318,10 +318,10 @@ PART 12: Observed cosmological constant Lambda_vac
 
   Lambda_vac = Omega_vac * Lambda_dS
 
-  Lambda_vac    = 1.082602e-52 m^-2
+  Lambda_vac    = 1.082595e-52 m^-2
   Lambda_Planck = 1.089139e-52 m^-2
-  Ratio         = 0.993998
-  Rel diff      = -0.600%
+  Ratio         = 0.993991
+  Rel diff      = -0.601%
 
   One Planck 2018 set at a time:
   set              H_0     Omega_vac  Lambda_vac
@@ -357,14 +357,14 @@ PART 13: FULL CHAIN -- from eps_M to Lambda_vac
   Step 5: Lattice test (under phase-unit ansatz)
           -> only N=8 (BCC) matches Planck
 
-  Step 6: T_p = 1.416444e+32 K
+  Step 6: T_p = 1.416451e+32 K
 
   Step 7: R_H = lambda_l*(T_p/T_cmb)^2/H
-          R_H = 1.382521e+26 m
+          R_H = 1.382526e+26 m
 
-  Step 8: H_0 = c/R_H = 66.9113 km/s/Mpc
+  Step 8: H_0 = c/R_H = 66.9111 km/s/Mpc
 
-  Step 9: Lambda_dS = 3*H_0^2/c^2 = 1.5696e-52 m^-2
+  Step 9: Lambda_dS = 3*H_0^2/c^2 = 1.5695e-52 m^-2
 
   Step 10: Omega_vac = eta_BCC*C_gap = 0.689749
 

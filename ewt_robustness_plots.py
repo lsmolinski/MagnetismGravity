@@ -26,7 +26,7 @@ from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
 try:
     from ewt_emergence_engine import (
         PI, SQRT2, SQRT3, EULER,
-        C0, M_E, R_E, G_CODATA,
+        C0, M_E, G_CODATA,
         ALPHA_INV_CODATA, A_E_CODATA,
         M_Z_CODATA, M_W_PDG, M_W_CDFII, M_H_CODATA,
         SIN2_THETA_W, SIN_THETA_C_PDG,
@@ -41,6 +41,7 @@ try:
         derive_planck_charge_from_e,
         derive_lambda_uncorr,
         derive_neutrino_radius,
+        derive_r_e_geometric,
         test_decadic_resonance,
         compute_C_unif,
         compute_X_eff,
@@ -84,7 +85,12 @@ def module1_g_surface_transition():
     bcc = derive_eps_M_from_BCC(8.0 * PI**4)
     N_geom = bcc["N_geom"]
     A_pi = compute_alpha_core()
-    G_Base = (C0**2 * R_E) / M_E
+    alpha_geom = 1.0 / compute_alpha_geometric(bcc["eps_M"])
+    r_nu = derive_neutrino_radius(
+        alpha_geom, derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
+    )["r_nu"]
+    r_e_geom = derive_r_e_geometric()
+    G_Base = (C0**2 * r_e_geom) / M_E
     K_WC = 10
 
     # Scan over N_nu (volume deficit)
@@ -93,13 +99,9 @@ def module1_g_surface_transition():
                 (1.0 / (K_WC * np.sqrt(N_test_range)))
 
     # Get geometric N_nu_eff for the reference point
-    alpha_geom = 1.0 / compute_alpha_geometric(bcc["eps_M"])
-    r_nu = derive_neutrino_radius(
-        alpha_geom, derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
-    )["r_nu"]
     lambda_l = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E,
+        r_e=r_e_geom,
         r_nu=r_nu,
         N_geom=N_geom,
         L_p_geom=2.0 / SQRT3,
@@ -112,7 +114,7 @@ def module1_g_surface_transition():
         L_p_geom=2.0 / SQRT3,
         K_WC=10,
         lambda_l=lambda_l,
-        r_e=R_E,
+        r_e=r_e_geom,
         m_e=M_E,
         c0=C0,
     )
@@ -209,9 +211,10 @@ def module4_unification_trajectory():
     r_nu = derive_neutrino_radius(
         alpha_geom, derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
     )["r_nu"]
+    r_e_geom = derive_r_e_geometric()
     lambda_l = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E,
+        r_e=r_e_geom,
         r_nu=r_nu,
         N_geom=N_geom,
         L_p_geom=2.0 / SQRT3,
@@ -224,14 +227,14 @@ def module4_unification_trajectory():
         L_p_geom=2.0 / SQRT3,
         K_WC=10,
         lambda_l=lambda_l,
-        r_e=R_E,
+        r_e=r_e_geom,
         m_e=M_E,
         c0=C0,
     )
     N_nu_eff = res_gravity["N_nu_eff"]
 
     N_unify_range = np.linspace(500, 2000, 3000)
-    G_Base = (C0**2 * R_E) / M_E
+    G_Base = (C0**2 * r_e_geom) / M_E
     A_pi = compute_alpha_core()
     A_pi_base_inv = A_PI
 
@@ -353,9 +356,10 @@ def module7_statutory_robustness():
     r_nu = derive_neutrino_radius(
         alpha_geom, derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
     )["r_nu"]
+    r_e_geom = derive_r_e_geometric()
     lambda_l = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E,
+        r_e=r_e_geom,
         r_nu=r_nu,
         N_geom=bcc["N_geom"],
         L_p_geom=2.0 / SQRT3,
@@ -407,9 +411,10 @@ def module8_stiffness_equilibrium():
     r_nu = derive_neutrino_radius(
         alpha_geom, derive_planck_charge_from_e(alpha_geom, E_CHARGE_CODATA)
     )["r_nu"]
+    r_e_geom = derive_r_e_geometric()
     lambda_l = derive_lambda_l_geometric(
         alpha_geom=alpha_geom,
-        r_e=R_E,
+        r_e=r_e_geom,
         r_nu=r_nu,
         N_geom=N_geom,
         L_p_geom=2.0 / SQRT3,
@@ -422,7 +427,7 @@ def module8_stiffness_equilibrium():
         L_p_geom=2.0 / SQRT3,
         K_WC=10,
         lambda_l=lambda_l,
-        r_e=R_E,
+        r_e=r_e_geom,
         m_e=M_E,
         c0=C0,
     )
