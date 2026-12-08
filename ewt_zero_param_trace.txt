@@ -44,12 +44,12 @@ Z10   DERIVED       S_tot                 1.502459909e+01 1                     
       role          : derived_geometry
       formula       : S_proj + e + (1 - g_v)*(sqrt(2) - 1)
       intermediates : S_proj=1.22995219e+01, S_exp=2.71828183e+00, delta_imp=6.79540350e-03
-Z10b  DERIVED       r_e_over_r_nu         1.000000000e+02 1                             -         -
+Z10b  PARTIAL_DERIVED r_e_over_r_nu         1.000000000e+02 1                             -         -
       role          : identified
       formula       : 10^2
       intermediates : r_nu_over_r_e=1.00000000e-02
       note          : Decadic scale ratio r_e / r_nu = 10^2 (r_nu / r_e = 10^-2); see manuscript section 'Discrete Resonance Labels of the BCC Lattice'.
-Z11   DERIVED       e_charge_natural      5.685639967e-05 1                             -         -
+Z11   PARTIAL_DERIVED e_charge_natural      5.685639967e-05 1                             -         -
       role          : derived_geometry
       formula       : sqrt(alpha_geom) * (r_nu / r_e) / S_tot
       intermediates : sqrt_alpha_geom=8.54244611e-02, r_nu_over_r_e=1.00000000e-02, S_tot=1.50245991e+01
@@ -80,7 +80,7 @@ S03   DERIVED       r_nu                  2.817935436e-17 m                     
       role          : derived_from_anchor
       formula       : q_P * S_tot
       intermediates : q_P=1.87554784e-18, S_tot=1.50245991e+01
-S04   DERIVED       r_e_from_nu           2.817935436e-15 m                  2.817940e-15   0.00017
+S04   PARTIAL_DERIVED r_e_from_nu           2.817935436e-15 m                  2.817940e-15   0.00017
       role          : derived_from_anchor
       formula       : derive_r_e_geometric(e_charge=e_charge)
       intermediates : r_nu=2.81793544e-17, r_nu_over_r_e=1.00000000e-02, r_e_over_r_nu=1.00000000e+02, r_e_anchor=2.81794033e-15
@@ -177,42 +177,42 @@ SI12  DERIVED       T_P                   1.416451261e+32 K                     
       formula       : (1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT)
       intermediates : (m_e*c0^2)/k_B [K]=5.92989658e+09, geom_factor_eq13=2.69399180e+29, T_P_from_eq13 [K]=1.59750928e+39
       note          : Planck temperature from closed trinity and exact SI unit conversion k_B.
-SI12b DERIVED       H_horizon_factor      3.158273408e+02 1                             -         -
+SI12b PARTIAL_DERIVED H_horizon_factor      3.158273408e+02 1                             -         -
       role          : identified
       formula       : 8 * (2 * pi)^2 = 32 * pi^2
       intermediates : 2*pi=6.28318531e+00, N_bcc=8
       note          : Identified horizon factor from 8 BCC directions x (2*pi)^2 phase unit (phase-unit ansatz).
-SI13  DERIVED       R_H                   1.382525661e+26 m                             -         -
+SI13  DERIVED_WITH_IMPORT_INHERIT R_H                   1.382525661e+26 m                             -         -
       role          : derived_from_anchor
       formula       : lambda_l_geom * (T_P / T_cmb)^2 / H_horizon_factor
       intermediates : R_H_naive [m]=4.36639403e+28, lambda_l_geom=1.61663518e-35, (T_P/T_cmb)^2=2.70091488e+63, H_horizon_factor=3.15827341e+02
       note          : Derived from T_CMB_ANCHOR, T_P, lambda_l_geom, and horizon factor H_horizon_factor.
-SI12c DERIVED       T_cmb_Haug_Tatum_identity    2.725500000e+00 K                  2.725500e+00   0.00000
+SI12c DERIVED_WITH_IMPORT_INHERIT T_cmb_Haug_Tatum_identity    2.725500000e+00 K                  2.725500e+00   0.00000
       role          : imported_haug_tatum
       formula       : (T_P / (8 * pi)) * sqrt(2 * lambda_l_geom / R_H)
       intermediates : T_P=1.41645126e+32, R_H=1.38252566e+26, T_CMB_ANCHOR=2.72550000e+00
       note          : Imported Haug & Tatum relation with 32*pi^2 = 8*(2*pi)^2; algebraically an identity for T_CMB_ANCHOR.
-SI14  DERIVED       H_0                   6.691108113e+01 km s^-1 Mpc^-1                -         -
+SI14  DERIVED_WITH_IMPORT_INHERIT H_0                   6.691108113e+01 km s^-1 Mpc^-1                -         -
       role          : derived_from_anchor
       formula       : (c0 / R_H) * Mpc_m / 1000
       intermediates : H_0_si [1/s]=2.16844046e-18, R_H=1.38252566e+26
       note          : Derived from R_H and c0.
-SI15  DERIVED       S_horizon            2.297588356e+122 1                             -         -
+SI15  DERIVED_WITH_IMPORT_INHERIT S_horizon            2.297588356e+122 1                             -         -
       role          : derived_from_anchor
       formula       : pi * (R_H / lambda_l_geom)^2
       intermediates : R_H / lambda_l_geom=8.55187165e+60
       note          : Bekenstein-Hawking horizon entropy ratio derived from R_H and lambda_l_geom.
-SI16  DERIVED       Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
+SI16  DERIVED_WITH_IMPORT_INHERIT Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
       role          : derived_from_anchor
       formula       : rho_gamma / rho_crit
       intermediates : rho_gamma [J/m^3]=4.17479859e-14, rho_crit [J/m^3]=7.55453755e-10
       note          : Derived radiation density ratio using T_CMB_ANCHOR, H_0, and G_EWT.
-SI17  DERIVED       Omega_vac             6.897488579e-01 1                             -         -
+SI17  PARTIAL_DERIVED Omega_vac             6.897488579e-01 1                             -         -
       role          : identified
       formula       : eta_BCC * (1 + pi^6 * (eps_M / (2*sqrt(2))))
       intermediates : eta_BCC=6.80174762e-01, C_local=1.46412461e-05, C_gap=1.01407594e+00
       note          : Identified vacuum fraction: product composition rule and neutral pi^6 gap operator are model identifications.
-SI18  DERIVED       Lambda_vac            1.082594566e-52 m^-2                          -         -
+SI18  DERIVED_WITH_IMPORT_INHERIT Lambda_vac            1.082594566e-52 m^-2                          -         -
       role          : derived_from_anchor
       formula       : Omega_vac * (3 * H_0_si^2 / c0^2)
       intermediates : Omega_vac=6.89748858e-01, Lambda_dS [m^-2]=1.56954891e-52

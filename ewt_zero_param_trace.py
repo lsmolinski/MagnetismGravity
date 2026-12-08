@@ -70,7 +70,7 @@ REF_T_CMB: float = T_CMB_ANCHOR           # [K] (COBE/FIRAS)
 class DerivationStep:
     step_id: str
     layer: str          # "zero_param_geom" | "anchor_scale" | "si_conversion"
-    status: str         # "BCC_GEOMETRY" | "INPUT" | "DERIVED"
+    status: str         # "BCC_GEOMETRY" | "INPUT" | "DERIVED" | "PARTIAL_DERIVED" | "DERIVED_WITH_IMPORT_INHERIT"
     role: str           # epistemic / structural role in the trace
     name: str
     formula: str
@@ -94,7 +94,7 @@ def compute_neutrino_electron_scale() -> float:
     electron core scale and the neutrino baseline scale.
 
     Grounded in the decadic hierarchy of the manuscript, section
-    'Discrete Resonance Labels of the BCC Lattice' (\\ref{sec:discrete_resonance_labels}),
+    'Discrete Resonance Labels of the BCC Lattice' (\ref{sec:discrete_resonance_labels}),
     where powers of ten govern the discrete shell-scale progression.
     """
     return 10.0**2
@@ -274,7 +274,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
     # Step 4b: Decadic scale factor 10^2 between electron core and neutrino baseline
     r_e_over_r_nu = record(
         "Z10b",
-        "DERIVED",
+        "PARTIAL_DERIVED",
         "identified",
         "r_e_over_r_nu",
         "10^2",
@@ -290,7 +290,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
     # Step 5: Natural-unit charge amplitude ratio & unified dilution X_eff
     e_nat = record(
         "Z11",
-        "DERIVED",
+        "PARTIAL_DERIVED",
         "derived_geometry",
         "e_charge_natural",
         "sqrt(alpha_geom) * (r_nu / r_e) / S_tot",
@@ -429,7 +429,7 @@ def run_anchor_scale_layer(
     r_e_geom_val = derive_r_e_geometric(e_charge=e_charge)
     r_e_struct = record(
         "S04",
-        "DERIVED",
+        "PARTIAL_DERIVED",
         "derived_from_anchor",
         "r_e_from_nu",
         "derive_r_e_geometric(e_charge=e_charge)",
@@ -780,7 +780,7 @@ def run_si_conversion_layer(
 
     h_horizon = record(
         "SI12b",
-        "DERIVED",
+        "PARTIAL_DERIVED",
         "identified",
         "H_horizon_factor",
         "8 * (2 * pi)^2 = 32 * pi^2",
@@ -792,7 +792,7 @@ def run_si_conversion_layer(
     r_h_naive = lambda_l_geom * ((t_p / t_cmb) ** 2)
     r_h = record(
         "SI13",
-        "DERIVED",
+        "DERIVED_WITH_IMPORT_INHERIT",
         "derived_from_anchor",
         "R_H",
         "lambda_l_geom * (T_P / T_cmb)^2 / H_horizon_factor",
@@ -808,7 +808,7 @@ def run_si_conversion_layer(
     )
     t_cmb_haug_check = record(
         "SI12c",
-        "DERIVED",
+        "DERIVED_WITH_IMPORT_INHERIT",
         "imported_haug_tatum",
         "T_cmb_Haug_Tatum_identity",
         "(T_P / (8 * pi)) * sqrt(2 * lambda_l_geom / R_H)",
@@ -821,7 +821,7 @@ def run_si_conversion_layer(
     h_0_si = c0 / r_h
     h_0 = record(
         "SI14",
-        "DERIVED",
+        "DERIVED_WITH_IMPORT_INHERIT",
         "derived_from_anchor",
         "H_0",
         "(c0 / R_H) * Mpc_m / 1000",
@@ -832,7 +832,7 @@ def run_si_conversion_layer(
     )
     s_horizon = record(
         "SI15",
-        "DERIVED",
+        "DERIVED_WITH_IMPORT_INHERIT",
         "derived_from_anchor",
         "S_horizon",
         "pi * (R_H / lambda_l_geom)^2",
@@ -845,7 +845,7 @@ def run_si_conversion_layer(
     rho_crit = (3.0 * (h_0_si**2) * (c0**2)) / (8.0 * PI * g_ewt)
     omega_gamma = record(
         "SI16",
-        "DERIVED",
+        "DERIVED_WITH_IMPORT_INHERIT",
         "derived_from_anchor",
         "Omega_gamma",
         "rho_gamma / rho_crit",
@@ -860,7 +860,7 @@ def run_si_conversion_layer(
     c_gap = 1.0 + ((PI**6) * c_local)
     omega_vac = record(
         "SI17",
-        "DERIVED",
+        "PARTIAL_DERIVED",
         "identified",
         "Omega_vac",
         "eta_BCC * (1 + pi^6 * (eps_M / (2*sqrt(2))))",
@@ -876,7 +876,7 @@ def run_si_conversion_layer(
     lambda_ds = (3.0 * (h_0_si**2)) / (c0**2)
     lambda_vac = record(
         "SI18",
-        "DERIVED",
+        "DERIVED_WITH_IMPORT_INHERIT",
         "derived_from_anchor",
         "Lambda_vac",
         "Omega_vac * (3 * H_0_si^2 / c0^2)",
