@@ -1552,6 +1552,175 @@ def export_G_model_comparison(
         fmt=fmt,
     )
 
+def _fmt_rel_pct_cell(pred: float, ref: float, fmt: str = "tex", decimals: int = 6) -> str:
+    rel_pct = abs(pred - ref) / ref * 100.0
+    if fmt == "tex":
+        return rf"\({rel_pct:.{decimals}f}\%\)"
+    return f"{rel_pct:.{decimals}f}%"
+
+
+def _fmt_sci_cell(val: float, fmt: str = "tex", decimals: int = 10) -> str:
+    s = f"{val:.{decimals}e}"
+    mantissa, exp = s.split("e")
+    exp_int = int(exp)
+    if fmt == "tex":
+        return rf"\({mantissa} \times 10^{{{exp_int}}}\)"
+    return f"{mantissa}e{exp_int}"
+
+
+def _fmt_rydberg_val_cell(val: float, fmt: str = "tex") -> str:
+    int_part, frac_part = f"{val:.6f}".split(".")
+    groups = []
+    for end in range(len(int_part), 0, -3):
+        start = max(0, end - 3)
+        groups.append(int_part[start:end])
+    grouped_int = "".join(reversed(groups))
+
+    if fmt == "tex":
+        sep = r"\,"
+        int_tex = sep.join(
+            int_part[max(0, end - 3) : end]
+            for end in range(len(int_part), 0, -3)
+        )
+        # Iterate left-to-right cleanly:
+        idx = len(int_part) % 3
+        parts = []
+        if idx:
+            parts.append(int_part[:idx])
+        for i in range(idx, len(int_part), 3):
+            parts.append(int_part[i : i + 3])
+        int_tex = r"\,".join(parts)
+        frac_tex = rf"{frac_part[:3]}\,{frac_part[3:]}" if len(frac_part) == 6 else frac_part
+        return rf"\({int_tex}.{frac_tex}\)"
+
+    idx = len(int_part) % 3
+    parts = []
+    if idx:
+        parts.append(int_part[:idx])
+    for i in range(idx, len(int_part), 3):
+        parts.append(int_part[i : i + 3])
+    return f"{' '.join(parts)}.{frac_part}"
+
+
+def export_rydberg_verification(
+    res: dict,
+    r_inf_codata: float,
+    fmt: str = "tex",
+) -> str:
+    r_inf = res["R_inf"]
+    pred_cell = _fmt_rydberg_val_cell(r_inf, fmt=fmt)
+    codata_cell = _fmt_rydberg_val_cell(r_inf_codata, fmt=fmt)
+    err_cell = _fmt_rel_pct_cell(r_inf, r_inf_codata, fmt=fmt, decimals=6)
+
+    if fmt == "tex":
+        unit_hdr = r"\(\text{m}^{-1}\)"
+        dash = "---"
+        return (
+            "\\begin{table}[h]\n"
+            "\t\\centering\n"
+            "\t\\caption{Numerical Verification of the Rydberg Constant}\n"
+            "\t\\label{tab:rydberg_verification}\n"
+            "\t\\begin{tabular}{lcc}\n"
+            "\t\t\\toprule\n"
+            f"\t\t\\textbf{{Source}} & \\textbf{{Value}} ({unit_hdr}) & \\textbf{{Relative Error}} \\\\\n"
+            "\t\t\\midrule\n"
+            f"\t\tEWT Prediction & {pred_cell} & {dash} \\\\\n"
+            f"\t\tCODATA 2022 & {codata_cell} & {err_cell} \\\\\n"
+            "\t\t\\bottomrule\n"
+            "\t\\end{tabular}\n"
+            "\\end{table}"
+        )
+
+    return "\n".join(
+        [
+            "**Numerical Verification of the Rydberg Constant**",
+            "",
+            "| Source | Value (m^-1) | Relative Error |",
+            "| --- | --- | --- |",
+            f"| EWT Prediction | {pred_cell} | - |",
+            f"| CODATA 2022 | {codata_cell} | {err_cell} |",
+        ]
+    )
+
+
+def export_atomic_scales_summary(
+    res: dict,
+    r_inf_codata: float,
+    a0_codata: float,
+    lambda_c_codata: float,
+    fmt: str = "tex",
+) -> str:
+    r_inf = res["R_inf"]
+    a0 = res["a0"]
+    lam_c = res["lambda_C"]
+
+    if fmt == "tex":
+        rows = [
+            [
+                r"\(R_\infty\) (\(\text{m}^{-1}\))",
+                _fmt_rydberg_val_cell(r_inf, fmt="tex"),
+                _fmt_rydberg_val_cell(r_inf_codata, fmt="tex"),
+                _fmt_rel_pct_cell(r_inf, r_inf_codata, fmt="tex", decimals=6),
+            ],
+            [
+                r"\(a_0\) (\(\text{m}\))",
+                _fmt_sci_cell(a0, fmt="tex", decimals=10),
+                _fmt_sci_cell(a0_codata, fmt="tex", decimals=10),
+                _fmt_rel_pct_cell(a0, a0_codata, fmt="tex", decimals=6),
+            ],
+            [
+                r"\(\lambda_C\) (\(\text{m}\))",
+                _fmt_sci_cell(lam_c, fmt="tex", decimals=10),
+                _fmt_sci_cell(lambda_c_codata, fmt="tex", decimals=10),
+                _fmt_rel_pct_cell(lam_c, lambda_c_codata, fmt="tex", decimals=6),
+            ],
+        ]
+        body = "\n".join("\t\t" + " & ".join(r) + r" \\" for r in rows)
+        return (
+            "\\begin{table}[h!]\n"
+            "\t\\centering\n"
+            "\t\\caption{Summary of Atomic Scales Derived from Pure Geometry}\n"
+            "\t\\label{tab:atomic_scales_summary}\n"
+            "\t\\begin{tabular}{lccc}\n"
+            "\t\t\\toprule\n"
+            "\t\t\\textbf{Constant} & \\textbf{EWT Prediction} & \\textbf{CODATA 2022} & \\textbf{Error (\\%)} \\\\\n"
+            "\t\t\\midrule\n"
+            f"{body}\n"
+            "\t\t\\bottomrule\n"
+            "\t\\end{tabular}\n"
+            "\\end{table}"
+        )
+
+    rows_md = [
+        [
+            "R_inf (m^-1)",
+            _fmt_rydberg_val_cell(r_inf, fmt="md"),
+            _fmt_rydberg_val_cell(r_inf_codata, fmt="md"),
+            _fmt_rel_pct_cell(r_inf, r_inf_codata, fmt="md", decimals=6),
+        ],
+        [
+            "a0 (m)",
+            _fmt_sci_cell(a0, fmt="md", decimals=10),
+            _fmt_sci_cell(a0_codata, fmt="md", decimals=10),
+            _fmt_rel_pct_cell(a0, a0_codata, fmt="md", decimals=6),
+        ],
+        [
+            "lambda_C (m)",
+            _fmt_sci_cell(lam_c, fmt="md", decimals=10),
+            _fmt_sci_cell(lambda_c_codata, fmt="md", decimals=10),
+            _fmt_rel_pct_cell(lam_c, lambda_c_codata, fmt="md", decimals=6),
+        ],
+    ]
+    lines = [
+        "**Summary of Atomic Scales Derived from Pure Geometry**",
+        "",
+        "| Constant | EWT Prediction | CODATA 2022 | Error (%) |",
+        "| --- | --- | --- | --- |",
+    ]
+    for r in rows_md:
+        lines.append("| " + " | ".join(r) + " |")
+    return "\n".join(lines)
+
 def main():
     print("ENHANCED EWT - EMERGENCE ENGINE (PROTOTYPE)")
 
@@ -1722,6 +1891,7 @@ def main():
     H_0 = H_0_si * MPC_M / 1000.0  # H_0 w km/s/Mpc
 
     entropy = derive_hubble_entropy(R_H, lambda_l_geom)
+    print(f"Planck Temperature T_p = {T_p:.6e} K")
     print(f"Hubble Radius R_H = {R_H:.6e} m")
     print(f"Hubble Entropy S   = {entropy:.6e}")
 
@@ -1753,7 +1923,18 @@ def main():
                 fmt=fmt,
             )
         )
-        return
+        print()
+        print(export_rydberg_verification(atomic_res, R_INF_CODATA, fmt=fmt))
+        print()
+        print(
+            export_atomic_scales_summary(
+                atomic_res,
+                R_INF_CODATA,
+                A0_CODATA,
+                LAMBDA_C_CODATA,
+                fmt=fmt,
+            )
+    )
 
 if __name__ == "__main__":
     main()
