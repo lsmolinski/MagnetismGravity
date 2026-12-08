@@ -8054,11 +8054,11 @@ into four categories, summarised in Table~\ref{tab:cosmo_predictions}.
 		& \textbf{Identified}
 		& From naive equipartition corrected by $H = 8(2\pi)^2$; phase-unit ansatz is a model assumption \\
 		$H_0^{\text{EWT}}$
-		& $66.9113$~km\,s$^{-1}$\,Mpc$^{-1}$
+		& $66.9111$~km\,s$^{-1}$\,Mpc$^{-1}$
 		& \textbf{Predicted}
 		& BCC chain $+$ one anchor $T_{\rm cmb,0}$; $-0.83\sigma$ vs Planck 2018 \\
 		$\Lambda_{\rm dS}$
-		& $1.5696\times 10^{-52}$~m$^{-2}$
+		& $1.5695\times 10^{-52}$~m$^{-2}$
 		& \textbf{Predicted}
 		& $3H_0^2/c^2$; $1.441\times$ the observed $\Lambda$ \\
 		$\Omega_{\rm vac}$
@@ -8068,7 +8068,7 @@ into four categories, summarised in Table~\ref{tab:cosmo_predictions}.
 		$\Lambda_{\rm vac}$
 		& $1.0826\times 10^{-52}$~m$^{-2}$
 		& \textbf{Consequence}
-		& $\Omega_{\rm vac}\Lambda_{\rm dS}$; $-0.59\%$ vs Planck; inherits the assumption on $\Omega_{\rm vac}$ \\
+		& $\Omega_{\rm vac}\Lambda_{\rm dS}$; $-0.60\%$ vs Planck; inherits the assumption on $\Omega_{\rm vac}$ \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -8513,7 +8513,7 @@ $\sin\theta_C$ to within $0.002\%$. The remaining discrepancy with
 EWT-derived quark masses originates from the mass prediction sector,
 not from the mixing geometry itself.
 
-\subsection{Lock-In Test: Independent Determination of $N_{\text{geom}}$}
+\section{Lock-In Test: Independent Determination of $N_{\text{geom}}$}
 \label{sec:lock_in_test}
 
 The robustness analysis presented so far demonstrates that the model is stable
@@ -8524,9 +8524,9 @@ single observable. The results of such a test are reported below.
 
 \subsubsection{Method}
 
-For each of seven physical sectors --- $\alpha^{-1}$, $G$, $a_e$, $a_\mu$,
-$a_\tau$, $\sin^2\theta_W$, and $\sin\theta_C$ --- the following quantities
-are computed:
+For each of nine physical sectors --- $\alpha^{-1}$, $G$, $a_e$, $a_\mu$,
+$a_\tau$, $\sin^2\theta_W$, $\sin\theta_C$, $\Lambda_{\text{vac}}$, and
+$\Omega_{\text{vac}}$ --- the following quantities are computed:
 \begin{enumerate}
 	\item the value of the sector at $N_{\text{geom}} = 778.8025$;
 	\item the \emph{drift} of that value when $N$ is changed by $\pm 10$;
@@ -8579,14 +8579,14 @@ $N_{\text{geom}} = 778.8025$.
 		\toprule
 		\textbf{Quantity} & \textbf{Value} \\
 		\midrule
-		$\alpha^{-1}$                & $137.036262364$ \\
-		$G$                          & $6.677519975508 \times 10^{-11}$ \\
+		$\alpha^{-1}$                & $137.0362623642$ \\
+		$G$                          & $6.677438848475 \times 10^{-11}$ \\
 		$a_e$                        & $1.159916228104 \times 10^{-3}$ \\
 		$a_\mu$                      & $1.166212608460 \times 10^{-3}$ \\
 		$a_\tau$                     & $1.176838130442 \times 10^{-3}$ \\
 		$\sin^2\theta_W$             & $0.2338363612028$ \\
 		$\sin\theta_C$               & $0.2242955156684$ \\
-		$\Lambda_{\text{vac}}$       & $1.082602080379 \times 10^{-52}$ \\
+		$\Lambda_{\text{vac}}$       & $1.082594564456 \times 10^{-52}$ \\
 		$\Omega_{\text{vac}}$        & $6.897488578712 \times 10^{-1}$ \\
 		\bottomrule
 	\end{tabular}
@@ -8650,29 +8650,29 @@ from the resolution column.
 		\textbf{Sector} & $\beta = d\ln O / d\ln N$ & \textbf{Resolution} & $N_{\text{opt}}$ \\
 		\midrule
 		\multicolumn{4}{l}{\textit{PRIMARY (resolves $N$, $< 1\%$)}} \\
-		$G$              & $-12.000002$              & $4.0 \times 10^{-5}$ & 778.83 \\
-		$a_\tau$         & $+0.220297$               & $1.4 \times 10^{-3}$ & 779.92 \\
-		$\Lambda_{\text{vac}}$ & $-12.01$            & $4.9 \times 10^{-4}$ & 778.42 \\
+		$G$                  & $-12.000$                 & $3.91 \times 10^{-5}$ & 778.83 \\
+		$a_\tau$             & $+0.2203$                 & $1.43 \times 10^{-3}$ & 779.92 \\
+		$\Lambda_{\text{vac}}$ & $-12.01$                  & $4.90 \times 10^{-4}$ & 778.42 \\
 		\midrule
 		\multicolumn{4}{l}{\textit{WEAK (consistent, $1\%$--$100\%$)}} \\
-		$\sin\theta_C$   & $-4.086 \times 10^{-4}$   & $4.9 \times 10^{-2}$ & 742.47 \\
-		$\Omega_{\text{vac}}$ & $-1.388 \times 10^{-2}$ & $8.9 \times 10^{-2}$ & 854.57 \\
-		$\sin^2\theta_W$ & $-4.548 \times 10^{-2}$   & $2.5 \times 10^{-1}$ & 1031.78 \\
-		$a_e$            & $+0.001285$               & $1.8 \times 10^{-1}$ & 661.63 \\
-		$a_\mu$          & $+0.001415$               & $1.8 \times 10^{-1}$ & 661.69 \\
+		$\sin\theta_C$       & $-4.086 \times 10^{-4}$   & $4.89 \times 10^{-2}$ & 742.47 \\
+		$\Omega_{\text{vac}}$  & $-1.388 \times 10^{-2}$   & $8.88 \times 10^{-2}$ & 854.57 \\
+		$\sin^2\theta_W$     & $-4.548 \times 10^{-2}$   & $2.49 \times 10^{-1}$ & 1031.78 \\
+		$a_e$                & $+1.285 \times 10^{-3}$   & $1.77 \times 10^{-1}$ & 661.63 \\
+		$a_\mu$              & $+1.415 \times 10^{-3}$   & $1.77 \times 10^{-1}$ & 661.69 \\
 		\midrule
 		\multicolumn{4}{l}{\textit{NO CONSTRAINT ($> 100\%$)}} \\
-		$\alpha^{-1}$    & $+3.0 \times 10^{-7}$     & $6.4 \times 10^{0}$  & 105.85 \\
+		$\alpha^{-1}$        & $+3.024 \times 10^{-7}$   & $6.35 \times 10^{0}$  & 105.85 \\
 		\bottomrule
 	\end{tabular}
 \end{table}
 
-The exponent for $G$ is exactly $-12$, not $-3$. This is a consequence of the
+The exponent for $G$ is $-12$ ($\beta = -12.000$). This is a consequence of the
 self-consistent derivation of $\lambda_l$ in the chain:
 $\lambda_l \propto N^{-6}$, and $G$ inherits an additional $N^{-9}$
 dependence through $N_{\nu,\text{eff}}$, compounding with the explicit
 $N^{-3}$ factor. The cosmological row $\Lambda_{\text{vac}}$ inherits this
-$\beta = -12$ from $G$ through the full chain (see the interpretation
+$\beta \approx -12$ ($\beta = -12.01$) from $G$ through the full chain (see the interpretation
 below).
 
 \subsubsection{Grouping}
@@ -8701,9 +8701,9 @@ caveats discussed in the next paragraph.
 \end{table}
 
 The script's top-2 primary agreement line reports $G$ vs
-$\Lambda_{\text{vac}}$ at \textbf{0.0530\%} ($N_{\text{opt}} = 778.8338$
-vs $778.4206$). This is \emph{not an independent agreement}:
-$\Lambda_{\text{vac}}$ inherits $\beta = -12$ from $G$ through the chain
+$\Lambda_{\text{vac}}$ at \textbf{0.0530\%} ($N_{\text{opt}} = 778.8330$
+vs $778.4202$). This is \emph{not an independent agreement}:
+$\Lambda_{\text{vac}}$ inherits $\beta = -12.01$ from $G$ through the chain
 $N \to \varepsilon_M \to \alpha \to \{\hbar, \lambda_l\} \to G \to T_p \to
 R_H \to H_0 \to \Lambda_{\text{dS}} \to \Omega_{\text{vac}} \to
 \Lambda_{\text{vac}}$, so its $N_{\text{opt}}$ tracks $G$'s by
@@ -8714,11 +8714,11 @@ $N_{\text{geom}}$ as $G$.
 The independent primary agreement remains $G$ vs $a_\tau$:
 \begin{equation}
 	G \text{ vs } a_\tau: \quad
-	N_{\text{opt}} = 778.8338 \text{ vs } 779.9210, \qquad
+	N_{\text{opt}} = 778.8330 \text{ vs } 779.9210, \qquad
 	\Delta = 0.1396\% \text{ of } N_{\text{geom}}.
 \end{equation}
 This is the central quantitative result: $G$ and $a_\tau$ independently
-locate $N$ with resolutions of $0.004\%$ and $0.14\%$, and they agree to
+locate $N$ with resolutions of $3.91 \times 10^{-5}$ ($0.0039\%$) and $1.43 \times 10^{-3}$ ($0.14\%$), and they agree to
 $0.14\%$. The cosmological chain adds a third PRIMARY row
 ($\Lambda_{\text{vac}}$), but it is a consequence of $G$ rather than an
 independent signal. The independent cosmological signal is
@@ -8744,7 +8744,7 @@ can take.
 		\midrule
 		$G$ & \texttt{G\_CODATA} $= 6.674305 \times 10^{-11}$
 		& Measured. CODATA relative uncertainty $2.2 \times 10^{-5}$,
-		so the model's $4.8 \times 10^{-4}$ residual is about
+		so the model's $4.70 \times 10^{-4}$ residual is about
 		$21$ times the experimental uncertainty. \\
 		$a_\tau$ & \texttt{A\_TAU\_EXP} $= 1.177210 \times 10^{-3}$
 		& The \textbf{Standard Model prediction},
@@ -8758,7 +8758,7 @@ can take.
 		& The CDF~II 2022 value ($80.4335$~GeV) is treated as a
 		$5.8\sigma$ outlier by ATLAS/CMS 2024 and is no longer
 		used as the anchor. The PDG-average anchor gives
-		resolution $24.9\%$ and $N_{\text{opt}} = 1031.8$. The
+		resolution $24.9\%$ and $N_{\text{opt}} = 1031.78$. The
 		sector stays WEAK. The row is computed with the pure
 		$\pi^6$ operator $C_{\text{gap}}$, while the engine's
 		$W$ prediction uses $C_{\text{gap,mixed}}$; with the
@@ -8772,10 +8772,10 @@ can take.
 		& Planck 2018 base set, $3\,\Omega_\Lambda H_0^2/c^2$
 		rounded to four digits (Planck does not publish it;
 		unrounded it is $1.0891 \times 10^{-52}$, against which
-		the cosmological chain reads $-0.600\%$ where this row
-		reads $0.5875\%$). $\Lambda_{\text{vac}}$ inherits
-		$\beta = -12$ from $G$, so its resolution of
-		$4.89 \times 10^{-4}$ is not an independent constraint
+		the cosmological chain reads $-0.601\%$ where this row
+		reads $0.588\%$). $\Lambda_{\text{vac}}$ inherits
+		$\beta = -12.01$ from $G$, so its resolution of
+		$4.90 \times 10^{-4}$ is not an independent constraint
 		on $N$. \\
 		$\Omega_{\text{vac}}$ & \texttt{OMEGA\_L\_BAO} $= 0.6889$
 		& Planck+BAO. Independent of $G$ (tests only
@@ -8799,8 +8799,8 @@ about $7.4$ times the uncertainty on the SM value it is compared against.
 Three sectors resolve $N$ at the sub-percent level. Two of them are
 independent; the third inherits its sensitivity from $G$.
 
-The two strongest are the gravitational constant $G$ ($0.004\%$) and the
-tau anomalous magnetic moment $a_\tau$ ($0.14\%$). Their separately
+The two strongest are the gravitational constant $G$ ($3.91 \times 10^{-5}$, or $0.0039\%$) and the
+tau anomalous magnetic moment $a_\tau$ ($1.43 \times 10^{-3}$, or $0.14\%$). Their separately
 optimal values are
 \begin{equation}
 	N_{\text{opt}}(G) = 778.83, \qquad
@@ -8826,7 +8826,7 @@ with the explicit $N^{-3}$ factor. This makes gravity by far the most
 sensitive probe of the lattice stiffness.
 
 The third PRIMARY row, $\Lambda_{\text{vac}}$, enters with a resolution of
-$4.9 \times 10^{-4}$ and $N_{\text{opt}} = 778.42$. Because the full
+$4.90 \times 10^{-4}$ and $N_{\text{opt}} = 778.42$. Because the full
 cosmological chain contains $G(N) \propto N^{-12}$ multiplicatively, the
 exponent $\beta_{\Lambda} = -12.01$ is dominated by the same $-12$ that
 enters $G$. Its $N_{\text{opt}}$ therefore tracks $G$'s by construction:
@@ -8838,7 +8838,7 @@ an independent constraint on the lattice stiffness.
 	$\sin^2\theta_W$, and $\Omega_{\text{vac}}$}
 
 Five sectors are consistent with $N_{\text{geom}}$ but cannot discriminate
-it from neighbouring values. Their resolutions span $5\%$--$25\%$ and
+it from neighbouring values. Their resolutions span $4.9\%$--$24.9\%$ and
 reflect different suppression mechanisms.
 
 For the electron anomalous magnetic moment $a_e$, the sensitivity to $N$
@@ -8870,7 +8870,7 @@ the Weinberg leg cannot yet carry independent weight.
 
 For the effective vacuum fraction $\Omega_{\text{vac}}$, the logarithmic
 derivative is small ($\beta \approx -0.014$) and the resolution is
-$8.9 \times 10^{-2}$. The sector is independent of $G$ and $\lambda_l$
+$8.88 \times 10^{-2}$. The sector is independent of $G$ and $\lambda_l$
 --- it depends on $N$ only through $\varepsilon_M(N)$, which enters via
 the neutral gap operator $C_{\text{gap}}$ in
 $\Omega_{\text{vac}} = \eta_{\text{BCC}} \cdot C_{\text{gap}}$. It is the
@@ -8880,7 +8880,7 @@ enters WEAK rather than PRIMARY because the $N$-dependence is weak.
 \subsubsection{NO CONSTRAINT: $\alpha^{-1}$}
 
 The inverse fine-structure constant provides no constraint on $N$. Its
-logarithmic derivative is $\beta \approx 3 \times 10^{-7}$, giving a
+logarithmic derivative is $\beta \approx 3.02 \times 10^{-7}$, giving a
 resolution of $635\%$. This is expected and consistent with the model
 structure: $\alpha^{-1}$ is dominated by the geometric core $A_\pi$, and
 the $\epsilon_M$ correction is tiny. $\alpha$ therefore confirms the
@@ -8892,13 +8892,13 @@ constraint is itself a prediction of the model's structure.
 
 \begin{enumerate}
 	\item \textbf{Gravity is the primary leg of the lock-in.}
-	The drift of $G$ at $N_{\text{geom}} \pm 10$ exceeds $10\%$, and its
-	resolution is $4 \times 10^{-5}$. The very high exponent $N^{-12}$
+	The drift of $G$ at $N_{\text{geom}} \pm 10$ exceeds $14\%$, and its
+	resolution is $3.91 \times 10^{-5}$. The very high exponent $N^{-12}$
 	makes gravity by far the most sensitive probe of the lattice
 	stiffness.
 	
 	\item \textbf{The tau AMM is the only other sector that resolves $N$.}
-	With $\beta_{a_\tau} = 0.22$, $a_\tau$ locates $N$ to $0.14\%$.
+	With $\beta_{a_\tau} = 0.2203$, $a_\tau$ locates $N$ to $1.43 \times 10^{-3}$ ($0.14\%$).
 	Crucially, its construction is completely different from $G$: it comes
 	from the recursive lepton shell damping, not from the gravitational
 	chain. The agreement between $G$ and $a_\tau$ at the $0.14\%$ level is
@@ -8908,19 +8908,19 @@ constraint is itself a prediction of the model's structure.
 	Their projection $\mathcal{O}_\mu = 1/(4\pi^2)$ suppresses the
 	sensitivity of the muon shell, and the electron AMM is dominated by
 	the nearly $N$-independent Schwinger term. Their resolutions of
-	$\sim 18\%$ mean they are consistent with $N_{\text{geom}}$ but cannot
+	$\sim 17.7\%$ mean they are consistent with $N_{\text{geom}}$ but cannot
 	discriminate it from neighbouring values.
 	
 	\item \textbf{The Cabibbo angle is a weak constraint.}
-	$\sin\theta_C$ lands in the WEAK group with a resolution of $4.9\%$.
+	$\sin\theta_C$ lands in the WEAK group with a resolution of $4.89\%$.
 	The value itself reproduces the PDG 2024 target to $0.002\%$, but the
 	sector cannot discriminate $N$: the linear flavor deficit
 	$\varepsilon_{\text{flavor}} = 1/(\pi N)$ has a logarithmic derivative
-	of only $\beta \approx -4 \times 10^{-4}$, so changing $N$ by $\pm 10$
+	of only $\beta \approx -4.09 \times 10^{-4}$, so changing $N$ by $\pm 10$
 	moves $\sin\theta_C$ by less than $6 \times 10^{-6}$.
 	
 	\item \textbf{The Weinberg angle is weak and scheme-sensitive.}
-	The logarithmic derivative is small ($-0.045$), giving a resolution
+	The logarithmic derivative is small ($-0.04548$), giving a resolution
 	of $24.9\%$. Moreover, the comparison between the model's
 	$\sin^2\theta_W = 0.23384$ (anchored on \texttt{M\_W\_PDG}
 	$= 80.377$~GeV) and the PDG value uses the MS-bar scheme, while the
@@ -8930,7 +8930,7 @@ constraint is itself a prediction of the model's structure.
 	carry independent weight.
 	
 	\item \textbf{Alpha provides no constraint on $N$.}
-	With $\beta \approx 3 \times 10^{-7}$ and a resolution of $635\%$,
+	With $\beta \approx 3.02 \times 10^{-7}$ and a resolution of $635\%$,
 	$\alpha$ cannot serve as a lock-in test. This is expected: $A_\pi$
 	dominates $\alpha^{-1}$, and the $\varepsilon_M$ correction is tiny.
 	
@@ -8946,7 +8946,7 @@ constraint is itself a prediction of the model's structure.
 	Two cosmological rows are reported. $\Lambda_{\text{vac}}$ (the full
 	chain to the observed cosmological constant) inherits the
 	$G \propto N^{-12}$ sensitivity and enters PRIMARY at resolution
-	$4.89 \times 10^{-4}$; its $N_{\text{opt}}$ tracks $G$'s because the
+	$4.90 \times 10^{-4}$; its $N_{\text{opt}}$ tracks $G$'s because the
 	chain preserves the exponent. It is a consistency test, not an
 	independent constraint. $\Omega_{\text{vac}}$ (the effective vacuum
 	fraction) depends on $N$ only through $\varepsilon_M$ via
