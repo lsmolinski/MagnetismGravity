@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""M4/EWT - Newtonian Force from EMC Push-Out with Fully Geometric G
+"""
+From manuscript version: 5.5.1 or later
+M4/EWT - Newtonian Force from EMC Push-Out with Fully Geometric G
 
 OpenWave criterion:
     Gravity: Newton limit (GEM)

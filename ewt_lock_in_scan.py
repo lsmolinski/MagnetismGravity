@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-From manuscript version: 5.3.2 or later
+From manuscript version: 5.5.1 or later
 M4/EWT - N as the internal lock-in point: drift, resolution, grouping.
 
 OpenWave criterion:

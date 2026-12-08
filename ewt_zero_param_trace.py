@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """
+From manuscript version: 5.5.1 or later
 ewt_zero_param_trace.py
 
 Standalone audit script for Enhanced Energy Wave Theory (EWT).

@@ -1,4 +1,4 @@
-﻿# From manuscript version: 5.4.0 or later
+﻿# From manuscript version: 5.5.1 or later
 # =============================================================================
 # SECTION 1: GLOBAL INPUTS & CONSTANTS
 # -----------------------------------------------------------------------------

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+
 """
-From manuscript version: 5.3.2 or later
+From manuscript version: 5.5.1 or later
 Nodal shell hierarchy and Fibonacci latch generator for the EWT lepton model.
 
 Generates:
