@@ -1550,7 +1550,7 @@ The corresponding fifth power
 	\approx
 	1.0000087 \times 10^{10}
 \end{equation}
-reproduces the \(10^{10}\) scaling expected from the difference between the electron wave-centre count \(K_{WC}=10\) and the neutrino count \(K_{WC}=1\). This is a direct consequence of the geometric mass-to-radius identity, Eq.~\eqref{eq:mass_to_radius_id}, discussed in Section~\ref{sec:geometric_mass_to_radius}. It provides a non-trivial consistency test linking the geometric radius to the \(r^5\) energy scaling used throughout the model.
+reproduces the \(10^{10}\) scaling expected from the step between the neutrino baseline \(K_{WC}=1\) and the electron wave-centre count \(K_{WC}=10\) (note that \(K_{WC}\) is a distinct metric from the shell node count \(K_n\) listed in Table~\ref{tab:shell_parameters_verified}). This is a direct consequence of the geometric mass-to-radius identity, Eq.~\eqref{eq:mass_to_radius_id}, discussed in Section~\ref{sec:geometric_mass_to_radius}. It provides a non-trivial consistency test linking the geometric radius to the \(r^5\) energy scaling used throughout the model.
 
 \subsection{Physical Interpretation: \(\epsilon_M\) as a Global Lattice Parameter}
 \label{sec:neutrino_epsilonM}
@@ -4149,7 +4149,7 @@ The hierarchy is defined by a recursive addition of nested shells. The nodal inc
 
 In the EWT framework, these shells are parametrized by specific Fibonacci labels ($L_n$), which serve as classification indices for the magnetic anomaly.
 
-\subsection{Discrete Resonance Labels of the BCC Lattice}
+\subsection{Discrete Resonance Labels and Scale Hierarchy on the BCC Lattice}
 \label{sec:discrete_resonance_labels}
 
 The hierarchy of lepton generations is defined by the recursive addition
@@ -4177,24 +4177,37 @@ standard physical quantities, but EWT-internal classification indices:
 
 \begin{table}[ht]
 	\centering
-	\caption{Nodal Shell Parameters and Fibonacci Labels}
+	\caption{Resonance Scale Factors, Nodal Counts, and Fibonacci Labels on the BCC Lattice}
 	\label{tab:shell_parameters_verified}
-	\begin{tabular}{lcccc}
-		\toprule
-		\textbf{Lepton Shell} & \textbf{Operator} & \textbf{Nodal $\Delta K$} & \textbf{Total $K_n$} & \textbf{Fibonacci label $L_n$} \\
-		\midrule
-		Core (Electron) & $10^0 \cdot \pi^2$              & 10    & 10    & 1 \\
-		Shell 1 (Muon)  & $10^1 \cdot 2\pi^2$ & 197   & 207   & 5 \\
-		Shell 2 (Tau)   & $10^2 \cdot 2\pi^2$ & 1974  & 2181  & 34 \\
-		\midrule
-		Shell 3 (4th gen.)$^\ast$ & $10^3 \cdot 2\pi^2$ & 19739 & 21920 & 233 \\
-		\bottomrule
-	\end{tabular}
+	{\footnotesize
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{lcccccc}
+			\toprule
+			\shortstack[l]{\textbf{Lepton}\\\textbf{Shell}} &
+			\shortstack{\textbf{Decadic}\\\textbf{$10^k$}} &
+			\shortstack{\textbf{Angular}\\\textbf{Factor}} &
+			\shortstack{\textbf{Nodal}\\\textbf{$\Delta K$}} &
+			\shortstack{\textbf{Total}\\\textbf{$K_n$}} &
+			\shortstack{\textbf{Fib. label}\\\textbf{$L_n$}} \\
+			\midrule
+			Neutrino (base) & $10^{-2}$ & $\pi^2$  & ---   & ---  & --- \\
+			Core (Electron) & $10^0$    & $\pi^2$  & 10    & 10    & 1 \\
+			Shell 1 (Muon)  & $10^1$    & $2\pi^2$ & 197   & 207   & 5 \\
+			Shell 2 (Tau)   & $10^2$    & $2\pi^2$ & 1974  & 2181  & 34 \\
+			\midrule
+			Shell 3 (4th gen.)$^\ast$ & $10^3$ & $2\pi^2$ & 19739 & 21920 & 233 \\
+			\bottomrule
+	\end{tabular}}
 	
 	\vspace{4pt}
 	\raggedright\footnotesize
 	Here $n = k + 1$ is the cumulative generation index and $k$ is the
-	shell index used in Eq.~\eqref{eq:delta_K_operator}.
+	shell index used in Eq.~\eqref{eq:delta_K_operator}. The electron
+	core ($k=0$, $10^0$) acts as the reference baseline scale, while the
+	neutrino row marks the $10^{-2}$ scale below it ($r_e / r_\nu = 10^2$)
+	rather than a closed lepton shell. The split between $10^k$ and the
+	$\pi^2$ / $2\pi^2$ factor reflects the operator decomposition in this
+	table rather than an independent radial scale for higher shells.
 	
 	\vspace{2pt}
 	$^\ast$ Formally generated candidate. A fourth shell is not observed;
@@ -4212,17 +4225,20 @@ postulated discrete operator
 \begin{equation}
 	\Delta K_k =
 	\begin{cases}
+		\mathrm{round}(10^{-2} \cdot \pi^2), & k = -2 \text{ (neutrino)}, \\[2pt]
 		\mathrm{round}(10^0 \cdot \pi^2), & k = 0, \\[2pt]
 		\mathrm{round}(10^k \cdot 2\pi^2), & k \geq 1,
 	\end{cases}
 	\label{eq:delta_K_operator}
 \end{equation}
-where $k$ is the shell index. The factor $\pi^2$ in the core term is
-interpreted phenomenologically as a measure of an assumed
-two-dimensional angular closure, and the additional factor of two in
-the shell terms is motivated by the double-sided character of a shell
-interface. This gives the partial sums
+where $k$ is the shell index ($k = -2$ corresponds to the $10^{-2}$
+neutrino baseline scale relative to the $k = 0$ electron core). The
+factor $\pi^2$ in the core term is interpreted phenomenologically as a
+measure of an assumed two-dimensional angular closure, and the additional
+factor of two in the shell terms is motivated by the double-sided character
+of a shell interface. This gives the partial sums
 \begin{align}
+	K_{-2}^{(\nu)} &= \mathrm{round}(10^{-2} \cdot \pi^2) = 0, \\
 	K_1 &= \mathrm{round}(10^0 \cdot \pi^2) = 10, \\
 	K_2 &= K_1 + \mathrm{round}(10^1 \cdot 2\pi^2) = 207, \\
 	K_3 &= K_2 + \mathrm{round}(10^2 \cdot 2\pi^2) = 2181, \\

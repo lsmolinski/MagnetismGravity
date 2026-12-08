@@ -1,10 +1,11 @@
 
-Lepton Shell             Operator              Delta K  Total K_n  L_dim
-----------------------------------------------------------------------------
-Core (Electron)          10^0 * pi^2                10         10      1
-Shell 1 (Muon)           10^1 * 2pi^2              197        207      5
-Shell 2 (Tau)            10^2 * 2pi^2             1974       2181     34
-Shell 3 (4th gen.)*      10^3 * 2pi^2            19739      21920    233
+Lepton Shell             Decadic 10^k   Angular     Delta K  Total K_n Fib. label L_n
+----------------------------------------------------------------------------------------
+Neutrino (base)          10^-2          pi^2            ---        ---            ---
+Core (Electron)          10^0           pi^2             10         10              1
+Shell 1 (Muon)           10^1           2*pi^2          197        207              5
+Shell 2 (Tau)            10^2           2*pi^2         1974       2181             34
+Shell 3 (4th gen.)*      10^3           2*pi^2        19739      21920            233
 
 * Hypothetical.
 

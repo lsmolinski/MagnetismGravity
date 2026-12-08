@@ -80,23 +80,35 @@ GENERATIONS = {
 def print_hierarchy_table():
     """Print the nodal shell parameters (tab:shell_parameters_verified)."""
     print()
-    print(f"{'Lepton Shell':<24} {'Operator':<20} "
-          f"{'Delta K':>8} {'Total K_n':>10} {'L_dim':>6}")
-    print("-" * 76)
+    print(
+        f"{'Lepton Shell':<24} {'Decadic 10^k':<14} {'Angular':<10} "
+        f"{'Delta K':>8} {'Total K_n':>10} {'Fib. label L_n':>14}"
+    )
+    print("-" * 88)
+
+    # Neutrino row marks the 10^-2 reference scale below the electron core (k=0),
+    # rather than a closed lepton shell in the K_n / L_n sequence.
+    print(
+        f"{'Neutrino (base)':<24} {'10^-2':<14} {'pi^2':<10} "
+        f"{'---':>8} {'---':>10} {'---':>14}"
+    )
 
     rows = [
-        (1, "Core (Electron)",     "10^0 * pi^2"),
-        (2, "Shell 1 (Muon)",      "10^1 * 2pi^2"),
-        (3, "Shell 2 (Tau)",       "10^2 * 2pi^2"),
-        (4, "Shell 3 (4th gen.)*", "10^3 * 2pi^2"),
+        (1, "Core (Electron)",     "10^0", "pi^2"),
+        (2, "Shell 1 (Muon)",      "10^1", "2*pi^2"),
+        (3, "Shell 2 (Tau)",       "10^2", "2*pi^2"),
+        (4, "Shell 3 (4th gen.)*", "10^3", "2*pi^2"),
     ]
 
-    for n, label, op in rows:
+    for n, label, decadic, angular in rows:
         k = n - 1
         dK = get_delta_K(k)
         K = get_AMMi_K(n)
         L = get_L_invariant(n)
-        print(f"{label:<24} {op:<20} {dK:>8} {K:>10} {L:>6}")
+        print(
+            f"{label:<24} {decadic:<14} {angular:<10} "
+            f"{dK:>8} {K:>10} {L:>14}"
+        )
 
     print()
     print("* Hypothetical.")
