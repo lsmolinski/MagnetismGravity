@@ -7938,7 +7938,7 @@ simulation.
 \section{Predictive Power}
 \label{sec:predictive_power}
 
-The EWT model yields quantitative outputs from the geometry of the soliton and the BCC lattice. Table~\ref{tab:predictive_power_geom} preserves the core benchmark summary, while subsequent tables report the \(e_{\text{charge}}\)-anchored trace (\texttt{ewt\_zero\_param\_trace.py}, with \(r_e = 100\,r_\nu\)) and explicitly identify their script sources.
+The EWT model yields quantitative outputs from the geometry of the soliton and the BCC lattice. Table~\ref{tab:predictive_power_geom} preserves the core benchmark summary, while subsequent tables report the \(e_{\text{charge}}\)-anchored trace (with \(r_{e,\text{geom}} = 100\,r_\nu\)) from \texttt{ewt\_emergence\_engine.py}.
 
 \begin{table}[ht]
 	\centering
@@ -7948,7 +7948,7 @@ The EWT model yields quantitative outputs from the geometry of the soliton and t
 		\toprule
 		\textbf{Physical Quantity} & \textbf{Geometric Prediction} & \textbf{Target} & \textbf{Relative Error} \\
 		\midrule
-		$G_{\text{geom}}$ & $6.6775199755 \times 10^{-11}$ & $6.674305 \times 10^{-11}$ & $0.048169\%$ \\
+		$G_{\text{geom}}$ & $6.677438860 \times 10^{-11}$ & $6.674305 \times 10^{-11}$ & $0.046954\%$ \\
 		$\alpha_{\text{geom}}^{-1}$ & $137.036262364$ & $137.035999084$ & $0.000192\%$ \\
 		\midrule
 		$a_e^{\text{EWT}}$ & $1159.916228\ \text{ppm}$ & $1159.652182\ \text{ppm}$ & $0.022769\%$ \\
@@ -7961,32 +7961,32 @@ The EWT model yields quantitative outputs from the geometry of the soliton and t
 	\end{flushleft}
 \end{table}
 
-Minor numerical differences at the \(10^{-4}\text{--}10^{-3}\%\) level between \texttt{ewt\_emergence\_engine.py} (using CODATA \(r_e\)) and \texttt{ewt\_zero\_param\_trace.py} (evaluating \(r_e = 100\,r_\nu\) from the \(e_{\text{charge}}\) anchor) stem from the \(0.000174\%\) difference in \(r_e\) and will be unified in a future update. Table~\ref{tab:pred_planck_closure} reports \(\alpha_G\) (with \(m_e\) cancelling) and the closed Planck-scale chain from \texttt{ewt\_zero\_param\_trace.py}.
+Table~\ref{tab:pred_planck_closure} reports \(\alpha_G\) (with \(m_e\) cancelling) and the closed Planck-scale chain with \(r_{e,\text{geom}} = 100\,r_\nu\) anchored by \(e_{\text{charge}}\).
 
 \begin{table}[H]
 	\centering
-	\caption{Gravitational Coupling and Planck-Scale Closure (\texttt{ewt\_zero\_param\_trace.py})}
+	\caption{Gravitational Coupling and Planck-Scale Closure}
 	\label{tab:pred_planck_closure}
 	\begin{tabularx}{\textwidth}{lXXX}
 		\toprule
 		\textbf{Physical Quantity} & \textbf{Trace Value} & \textbf{Reference} & \textbf{Relative Error} \\
 		\midrule
-		\(\alpha_G\) & \(1.752632928 \times 10^{-45}\) & \(1.751810 \times 10^{-45}\) & \(0.046980\%\) \\
-		\(r_e\ (100\,r_\nu)\) & \(2.817935436 \times 10^{-15}\ \text{m}\) & \(2.817940 \times 10^{-15}\ \text{m}\) & \(0.000174\%\) \\
+		\(\alpha_G\) & \(1.752633 \times 10^{-45}\) & \(1.751810 \times 10^{-45}\) & \(0.046976\%\) \\
+		\(r_{e,\text{geom}}\ (100\,r_\nu)\) & \(2.817935436 \times 10^{-15}\ \text{m}\) & \(2.817940326 \times 10^{-15}\ \text{m}\) & \(0.000174\%\) \\
 		\(\hbar_{\text{geom}}\) & \(1.054572014 \times 10^{-34}\ \text{J}\cdot\text{s}\) & \(1.054572 \times 10^{-34}\ \text{J}\cdot\text{s}\) & \(0.000020\%\) \\
-		\(\lambda_l\) & \(1.616635185 \times 10^{-35}\ \text{m}\) & \(1.616200 \times 10^{-35}\ \text{m}\) & \(0.026930\%\) \\
+		\(\lambda_{l,\text{geom}}\) & \(1.616635185 \times 10^{-35}\ \text{m}\) & \(1.616200 \times 10^{-35}\ \text{m}\) & \(0.026926\%\) \\
 		\bottomrule
 	\end{tabularx}
 	\begin{flushleft}
-		\small \textit{Note: Source: \texttt{ewt\_zero\_param\_trace.py} (\texttt{S04}, \texttt{S05}, \texttt{S08}/\texttt{S09}, \texttt{SI04}, \texttt{SI08}). \(\hbar_{\text{geom}}\), \(\lambda_l\), and \(G_{\text{geom}}\) form a closed self-consistency system with \(m_e\) cancelling in \(\lambda_l\) and \(\alpha_G\).}
+		\small \textit{Note: Evaluated with \(r_{e,\text{geom}} = 100\,r_\nu\) anchored by \(e_{\text{charge}}\). \(\hbar_{\text{geom}}\), \(\lambda_{l,\text{geom}}\), and \(G_{\text{geom}}\) form a closed self-consistency system with \(m_e\) cancelling in \(\lambda_{l,\text{geom}}\) and \(\alpha_G\).}
 	\end{flushleft}
 \end{table}
 
-Once \(\alpha_{\text{geom}}\) and \(r_e = 100\,r_\nu\) are fixed within the geometric chain, standard atomic length and wavenumber relations yield the corresponding scales using only the adopted formula structures and the \(e_{\text{charge}}\) length scale, without invoking \(c\), \(m_e\), or \(k_B\) in those expressions (Table~\ref{tab:pred_atomic_scales}).
+Once \(\alpha_{\text{geom}}\) and \(r_{e,\text{geom}} = 100\,r_\nu\) are fixed within the geometric chain, standard atomic length and wavenumber relations yield the corresponding scales using only the adopted formula structures and the \(e_{\text{charge}}\) length scale, without invoking \(c\), \(m_e\), or \(k_B\) in those expressions (Table~\ref{tab:pred_atomic_scales}).
 
 \begin{table}[H]
 	\centering
-	\caption{Atomic Scales from Geometric \(\alpha_{\text{geom}}\) and \(r_e = 100\,r_\nu\) (\texttt{ewt\_zero\_param\_trace.py})}
+	\caption{Atomic Scales from Geometric \(\alpha_{\text{geom}}\) and \(r_{e,\text{geom}} = 100\,r_\nu\)}
 	\label{tab:pred_atomic_scales}
 	\begin{tabularx}{\textwidth}{lXXX}
 		\toprule
@@ -7998,7 +7998,7 @@ Once \(\alpha_{\text{geom}}\) and \(r_e = 100\,r_\nu\) are fixed within the geom
 		\bottomrule
 	\end{tabularx}
 	\begin{flushleft}
-		\small \textit{Note: Source: \texttt{ewt\_zero\_param\_trace.py} (\texttt{SI09}--\texttt{SI11}). Evaluated from standard structural relations with \(\alpha_{\text{geom}}\) and \(r_e = 100\,r_\nu\) (anchored by \(e_{\text{charge}}\)), without \(c\), \(m_e\), or \(k_B\) entering those expressions.}
+	\small \textit{Note: Evaluated from standard structural relations with \(\alpha_{\text{geom}}\) and \(r_{e,\text{geom}} \), without \(c\), \(m_e\), or \(k_B\) entering those expressions.}
 	\end{flushleft}
 \end{table}
 
@@ -8009,7 +8009,7 @@ The model predicts the value of \(G\) as a direct function of microscopic geomet
 \begin{equation}
 	G_{\text{geom}}
 	\;\approx\;
-	6.6775199755 \times 10^{-11}
+	6.6774388599 \times 10^{-11}
 	\;\mathrm{m^3\,kg^{-1}\,s^{-2}}.
 \end{equation}
 Precise experimental measurements of \(G\) (e.g., torsion balance, atom interferometry) directly test this prediction.
