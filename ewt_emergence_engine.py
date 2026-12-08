@@ -1531,17 +1531,12 @@ def export_G_model_comparison(
             r"\(G_{\text{Base}} = \frac{c^2 r_{e,\text{geom}}}{m_e}\). Fundamental Soliton base.",
         ],
         [
-            r"\textbf{II. Raw Geometry Value}",
-            f_num(G_raw, 10),
-            rf"\(G_{{\text{{EWT, raw}}}}\). Baseline \(C_{{\text{{Raw}}}} = 1 + 1/K_{{\text{{WC}}}}\) without coupling correction; error \({rel_err_raw:.5f}\%\) relative to CODATA.",
-        ],
-        [
-            r"\textbf{III. Geometric Result}",
+            r"\textbf{II. Geometric Result}",
             f_num(G_geom, 10),
             rf"Zero-calibration geometric \(G\). Uses \(L_p^{{\text{{geom}}}}\) and \(N_{{\text{{geom}}}}\); error \({rel_err:.5f}\%\).",
         ],
         [
-            r"\textbf{IV. CODATA Target}",
+            r"\textbf{III. CODATA Target}",
             f_num(G_codata, 10),
             r"Experimental reference value (CODATA 2022).",
         ],
