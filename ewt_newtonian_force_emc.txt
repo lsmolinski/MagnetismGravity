@@ -28,4 +28,7 @@
     |F_EMC| (numerical) = 3.544162499697e+22 N
     |F_Newton|          = 3.544162926084e+22 N
     Rel. diff.          = 1.203068666030e-05%
+    Mutation [Angular factor]: rel. diff = 25.000000% -> FAIL
+    Mutation [Monopole amplitude]: rel. diff = 75.000003% -> FAIL
+    Mutation [Coupling denominator]: rel. diff = 99.999976% -> FAIL
     RESULT: PASS (normalization of A, K_emc and 4pi consistent; G_geom cancels)
