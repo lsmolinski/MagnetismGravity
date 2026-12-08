@@ -72,7 +72,7 @@
 
 \begin{center}
 \today \\
-Version: 5.5.1	
+Version: 5.5.2	
 \end{center}
 
 % For convenience during refereeing: line numbers
@@ -1583,6 +1583,23 @@ shows that the neutrino radius is fixed by three simultaneous geometric constrai
 No free parameter is introduced. All quantities are determined by \(\pi\), \(e\), \(\sqrt{2}\), the BCC coordination number, and the geometric fine-structure constant.
 
 This completes the emergence of the neutrino as a topological anchor of the BCC lattice. No fitted parameter is introduced in this derivation.
+
+\subsection{Geometric Electron Radius \texorpdfstring{$r_{e,\mathrm{geom}}$}{r\_e,geom} from the \texorpdfstring{$10^2$}{10\textasciicircum 2} Lattice Lepton Scale Hierarchy}
+\label{subsubsec:re_geom_scale_hierarchy}
+
+At the present stage, the decadic factor $10^2$ is taken from the lepton scale hierarchy on the BCC lattice established in Section~\ref{sec:discrete_resonance_labels} (see also \texttt{ewt\_emergence\_engine.py} and \texttt{ewt\_zero\_param\_trace.py}). Applying this $10^2$ scale step to the neutrino fixed-point radius $r_\nu$ yields the geometric electron radius:
+\begin{equation}
+	r_{e,\mathrm{geom}} = 10^2 \, r_\nu = 2.817935436016829 \times 10^{-15}\,\text{m}
+\end{equation}
+for $r_\nu = 2.817935436016830 \times 10^{-17}\,\text{m}$ (compared with the CODATA reference value $2.817940326200000 \times 10^{-15}\,\text{m}$).
+
+As a consistency check against the fifth-power scaling diagnostic $K_{\mathrm{imp}} = (r_e / r_\nu)^5 \approx 1.0000087 \times 10^{10}$ reported in \texttt{ewt\_emergence\_engine.txt}, inverting the fifth power recovers the radius relation in the form:
+\begin{equation}
+	r_e = r_\nu \left[\left(\frac{r_e}{r_\nu}\right)^5\right]^{1/5}
+	= r_\nu \, K_{\mathrm{imp}}^{1/5}
+	\approx 10^2 \, r_\nu \cdot 1.00000174,
+\end{equation}
+where $K_{\mathrm{imp}}^{1/5} \approx 100.0001735$ reflects the ratio $r_e / r_\nu$ evaluated with the CODATA electron radius rather than an independent derivation of $r_{e,\mathrm{geom}}$.
 
 \section{Planck Length and Reduced Planck Constant from Geometry}
 \label{sec:planck_from_geometry}
@@ -9689,7 +9706,7 @@ enters and what role it plays.
 		$S_{\text{tot}}$ & \ref{sec:S_decomposition} & Geometric ansatz & $\alpha/(8+\pi) + e + (1-g_v)(\sqrt{2}-1)$; validated by $g_v$ agreement and $r_e/r_\nu = 100$ \\
 		$g_v$ & \ref{sec:gv_fixed_point} & Derived fixed point & Unique root of the $S_{\text{tot}}$ quadratic equation; $g_v \approx 0.983594$; determines $r_\nu = q_P S_{\text{tot}}$; no independent parameter \\
 		$r_\nu$ & \ref{sec:r_nu_result} & Derived quantity & Neutrino radius $r_\nu = q_P S_{\text{tot}} \approx 2.8179 \times 10^{-17}$~m; derived from $q_P$ (class~I anchor $e_{\text{charge}}$ and $\alpha_{\text{geom}}$) and $S_{\text{tot}}$ (class~IV, depends on $g_v$); enters $N_{\nu,\text{stat}}$, $N_{\nu,\text{eff}}$, $X_{\text{eff}}$, and the Planck-length derivation (Section~\ref{sec:lambda_l_geom}); no independent parameter \\
-		$r_e$ & \ref{sec:geometric_identity}, \ref{sec:decadic_test} & Derived quantity & Classical electron radius linked through $r_e = 100\,r_\nu$ (and fixes $G_{\text{Base}}$); tied to the $e_{\text{charge}}$ geometric chain rather than standing as an independent empirical anchor \\
+		$r_e$ & \ref{sec:geometric_identity}, \ref{sec:decadic_test}, \ref{subsubsec:re_geom_scale_hierarchy} & Partially derived & Geometric electron radius scale $r_{e,\mathrm{geom}} = 10^2\,r_\nu$ conditioned on the decadic lattice scale hierarchy (Section~\ref{sec:discrete_resonance_labels}) and the $r_\nu$ chain; tied to the $e_{\text{charge}}$ chain rather than an independent empirical anchor, with full energetic/resonance derivation open \\
 		$C_{\text{gap}}$ & \ref{sec:dimensional_hierarchy} & Functional form & $1 + \pi^6 C_{\text{local}}$; applies to pure neutral vertices ($Z$--$Z$, $Z$--$H$) \\
 		$C_{\text{gap}}^{\text{mixed}}$ & \ref{sec:mixed_wz_vertex} & Methodologically motivated ansatz & $1 + O_{\text{mixed}} C_{\text{local}}$, where $O_{\text{mixed}} = \pi^6\pi^7/(\pi^6+\pi^7)$ is the parallel-impedance combination of the neutral and charged weak rungs; unique simple form with correct single-rung limits; derivation from BCC dynamics is open \\
 		$\epsilon_{\text{flavor}}$ & \ref{sec:dimensional_hierarchy} & Functional form & $1/(8\pi^5(1-\zeta))$; flavor deficit at the $\pi^5$ rung, analogous to $\epsilon_M = 1/(8\pi^7(1-\zeta))$ at the charged weak rung \\
