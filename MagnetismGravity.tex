@@ -1592,28 +1592,22 @@ The geometric fine-structure constant \(\alpha_{\text{geom}}\), the electron rad
 \subsection{Reduced Planck Constant from Geometric Alpha}
 \label{sec:hbar_from_alpha}
 
-In EWT, the classical electron radius is not defined through \(\hbar\) but is treated as a geometric scale fixed by the electron soliton. The reduced Planck constant follows from the relation
+In EWT, the reduced Planck constant follows from the geometric relation
 \begin{equation}
 	\hbar_{\text{geom}}
 	=
-	\frac{m_e c r_e}{\alpha_{\text{geom}}},
+	\frac{m_e c r_{e,\text{geom}}}{\alpha_{\text{geom}}},
 	\label{eq:hbar_geom}
 \end{equation}
-where \(c\) is the metric conversion factor defined in Section~\ref{sec:c_as_metric}.
+where \(c\) is the metric conversion factor (Section~\ref{sec:c_as_metric}), \(m_e\) acts as the mass-scale conversion factor, and \(r_{e,\text{geom}}\) follows from the geometric chain anchored by \(e_{\text{charge}}\) rather than serving as an independent empirical input.
 
-Using the CODATA values
-\begin{equation}
-	m_e = 9.1093837015 \times 10^{-31}\ \text{kg},
-	\qquad
-	r_e = 2.8179403262 \times 10^{-15}\ \text{m},
-\end{equation}
-and the geometric fine-structure constant \(\alpha_{\text{geom}}\), Eq.~\eqref{eq:hbar_geom} gives
+Evaluating Eq.~\eqref{eq:hbar_geom} with \(\alpha_{\text{geom}}\) and \(r_{e,\text{geom}}\) (and comparing against CODATA reference values \(m_e = 9.1093837015 \times 10^{-31}\ \text{kg}\) and \(r_e = 2.8179403262 \times 10^{-15}\ \text{m}\)) yields
 \begin{equation}
 	\hbar_{\text{geom}}
 	\approx
 	1.0545738 \times 10^{-34}\ \text{kg}\,\text{m}^{2}\,\text{s}^{-1},
 \end{equation}
-in agreement with the CODATA value at the level of the underlying experimental inputs. No new free parameter is introduced.
+consistent with the CODATA value at the level of the underlying inputs, without introducing any new free parameter.
 
 \section{The Physical Origin of Charge as Wave Amplitude}
 \label{sec:coulomb_derived_unit}
@@ -2013,40 +2007,36 @@ The core hypothesis of the Energy Wave Theory (EWT) is that the gravitational co
 
 \subsection{Derivation of $G$ from Electron Scaling (The $\hbar$-Independent Base)}
 
-Traditional definitions of $\mathbf{G}$ rely on Planck units, which inherently contain the reduced Planck constant ($\hbar$). EWT posits that the gravitational constant is derived from the scaling of the electron's properties ($\mathbf{m_e}, \mathbf{r_e}$), which are geometric wave-based quantities.
+Traditional definitions of $\mathbf{G}$ rely on Planck units, which inherently contain the reduced Planck constant ($\hbar$). EWT posits that the gravitational constant is derived from the scaling of the electron's properties ($\mathbf{m_e}, \mathbf{r_{e,\text{geom}}}$), which are geometric wave-based quantities.
 
 \subsubsection*{The Base Gravitational Scaling ($\mathbf{G}_{\text{Base}}$)}
 
-The fundamental scaling constant for gravity is established by the ratio of energy density to mass, using the speed of light ($c$), the classical electron radius ($\mathbf{r_e}$), and the electron mass ($\mathbf{m_e}$):
+The fundamental scaling constant for gravity is established by the ratio of energy density to mass, using the speed of light ($c$), the geometric electron radius ($\mathbf{r_{e,\text{geom}}}$), and the electron mass ($\mathbf{m_e}$):
 \begin{equation}
-	\mathbf{G}_{\text{Base}} = \frac{c^2 \mathbf{r_e}}{\mathbf{m_e}} \approx 2.780252 \times 10^{32} \text{ m}^3\text{kg}^{-1}\text{s}^{-2}
+	\mathbf{G}_{\text{Base}} = \frac{c^2 \mathbf{r_{e,\text{geom}}}}{\mathbf{m_e}} \approx 2.780252 \times 10^{32} \text{ m}^3\text{kg}^{-1}\text{s}^{-2}
 	\label{eq:G_base_scaling}
 \end{equation}
 
 This term is the sole source of the required physical units for the gravitational constant:
 \begin{equation}
-	\left[ \frac{c^2 \mathbf{r_e}}{\mathbf{m_e}} \right] = \frac{\left(\text{m} \cdot \text{s}^{-1}\right)^2 \cdot \text{m}}{\text{kg}} = \text{m}^3 \cdot \text{kg}^{-1} \cdot \text{s}^{-2}
+	\left[ \frac{c^2 \mathbf{r_{e,\text{geom}}}}{\mathbf{m_e}} \right] = \frac{\left(\text{m} \cdot \text{s}^{-1}\right)^2 \cdot \text{m}}{\text{kg}} = \text{m}^3 \cdot \text{kg}^{-1} \cdot \text{s}^{-2}
 \end{equation}
 All subsequent geometric factors in the final identity for $\mathbf{G}$ are therefore dimensionless.
 
 \subsubsection*{The $\hbar$-Independence of $\mathbf{G}_{\text{Base}}$}
 
-The form of $\mathbf{G}_{\text{Base}}$ is inherently independent of $\hbar$. This is demonstrated by substituting the standard definition of the classical electron radius ($\mathbf{r_e} = \alpha \frac{\hbar}{\mathbf{m_e} c}$) into the conventional expression for the gravitational constant based on particle properties ($\mathbf{G}_{\text{Base}} = \alpha \frac{\hbar c}{\mathbf{m_e}^2}$):
+The form of $\mathbf{G}_{\text{Base}}$ is inherently independent of $\hbar_{\text{geom}}$. This is demonstrated by substituting the geometric radius relation ($\mathbf{r_{e,\text{geom}}} = \alpha_{\text{geom}} \frac{\hbar_{\text{geom}}}{\mathbf{m_e} c}$) into the expression for the base gravitational scaling ($\mathbf{G}_{\text{Base}} = \alpha_{\text{geom}} \frac{\hbar_{\text{geom}} c}{\mathbf{m_e}^2}$):
 \begin{equation}
-	\mathbf{G}_{\text{Base}} = \alpha \frac{\hbar c}{\mathbf{m_e}^2} = \alpha \frac{\left( \frac{\mathbf{r_e} \mathbf{m_e} c}{\alpha} \right) c}{\mathbf{m_e}^2} = \frac{\mathbf{r_e} \mathbf{m_e} c^2}{\mathbf{m_e}^2} = \frac{c^2 \mathbf{r_e}}{\mathbf{m_e}}
+	\mathbf{G}_{\text{Base}} = \alpha_{\text{geom}} \frac{\hbar_{\text{geom}} c}{\mathbf{m_e}^2} = \alpha_{\text{geom}} \frac{\left( \frac{\mathbf{r_{e,\text{geom}}} \mathbf{m_e} c}{\alpha_{\text{geom}}} \right) c}{\mathbf{m_e}^2} = \frac{\mathbf{r_{e,\text{geom}}} \mathbf{m_e} c^2}{\mathbf{m_e}^2} = \frac{c^2 \mathbf{r_{e,\text{geom}}}}{\mathbf{m_e}}
 \end{equation}
 
-The cancellation of $\hbar$ confirms that the base gravitational scale is a classical geometric property of the electron soliton ($\mathbf{m_e}, \mathbf{r_e}, c$), rather than a purely quantum effect.
+The cancellation of $\hbar_{\text{geom}}$ confirms that the base gravitational scale is a geometric property of the electron soliton ($\mathbf{m_e}, \mathbf{r_{e,\text{geom}}}, c$), rather than a purely quantum effect.
 
-\subsubsection*{Status of \(m_e\) and \(r_e\) in the Present Work}
+\subsubsection*{Status of \(m_e\) and \(r_{e,\text{geom}}\) in the Present Work}
 
-In the current formulation, \(m_e\), \(r_e\), and \(c\) are the metric and structural inputs used to anchor the electron soliton. The radius \(r_e\) is related to the geometric neutrino anchor by
-\begin{equation}
-	r_e = 100\,r_\nu ,
-\end{equation}
-while \(m_e\) is constrained by the \(E \propto r^5\) scaling law discussed in Section~\ref{sec:geometric_mass_to_radius}. 
+In the current formulation, \(m_e\), \(r_{e,\text{geom}}\), and \(c\) are the metric and structural quantities used to anchor the electron soliton. The radius \(r_{e,\text{geom}}\) is linked to the geometric neutrino scale along the chain anchored by \(e_{\text{charge}}\), while \(m_e\) acts as the mass-scale conversion factor constrained by the \(E \propto r^5\) scaling law discussed in Section~\ref{sec:geometric_mass_to_radius}.
 
-The subsequent derivation of \(G\) therefore contains no free dimensional parameters: the only inputs are \(r_e\), \(m_e\), \(c\), and the elementary charge amplitude \(e\). In natural units (\(c=1\), \(m_e\)), the number of independent inputs reduces further, and the gravitational constant becomes a purely geometric prediction.
+The subsequent derivation of \(G\) therefore contains no free dimensional parameters: the amplitude scale is anchored by \(e_{\text{charge}}\), while \(c\) and \(m_e\) serve as metric and mass-scale conversions. In natural units (\(c=1\), \(m_e\)), the gravitational constant becomes a purely geometric prediction.
 
 \subsubsection*{The Final Geometric Identity for $G$}
 
@@ -2234,11 +2224,11 @@ the G implementation result showed in table \ref{tab:G_model_comparison}.
 		\toprule
 		\textbf{Parameter / Result} & \textbf{Numerical Value} & \textbf{Source and Physical Context} \\
 		\midrule
-		\textbf{I. Base Soliton Identity} & \(2.7802522591 \times 10^{32}\) & \(G_{\text{Base}} = \frac{c^2 r_e}{m_e}\). Fundamental Soliton base. \\
+		\textbf{I. Base Soliton Identity} & \(2.7802474344 \times 10^{32}\) & \(G_{\text{Base}} = \frac{c^2 r_{e,\text{geom}}}{m_e}\). Fundamental Soliton base. \\
 		\midrule
-		\textbf{II. Raw Geometry Value} & \(6.6804369615 \times 10^{-11}\) & \(G_{\text{EWT, raw}}\). Pure \(K+1\) projection; error \(0.09187\%\) relative to CODATA. \\
+		\textbf{II. Raw Geometry Value} & \(6.6835417293 \times 10^{-11}\) & \(G_{\text{EWT, raw}}\). Baseline \(C_{\text{Raw}} = 1 + 1/K_{\text{WC}}\) without coupling correction; error \(0.13839\%\) relative to CODATA. \\
 		\midrule
-		\textbf{III. Geometric Result} & \(6.6775199755 \times 10^{-11}\) & Zero-calibration geometric \(G\). Uses \(L_p^{\text{geom}}\) and \(N_{\text{geom}}\); error \(0.04817\%\). \\
+		\textbf{III. Geometric Result} & \(6.6774388599 \times 10^{-11}\) & Zero-calibration geometric \(G\). Uses \(L_p^{\text{geom}}\) and \(N_{\text{geom}}\); error \(0.04695\%\). \\
 		\midrule
 		\textbf{IV. CODATA Target} & \(6.6743050000 \times 10^{-11}\) & Experimental reference value (CODATA 2022). \\
 		\bottomrule

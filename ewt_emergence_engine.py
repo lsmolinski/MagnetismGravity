@@ -954,7 +954,18 @@ def gravity_sector(
         * (1.0 / (N_geom * A_pi)) ** 3
         * (1.0 / (K_WC * math.sqrt(N_nu_eff)))
     )
+    
+    C_raw = 1.0 + (1.0 / K_WC)
+    X_eff_raw = (A_pi * 3.0 * K_WC * SQRT2) / C_raw
+    N_nu_eff_raw = N_nu_statutory / X_eff_raw
 
+    G_raw = (
+        (G_Base / A_pi)
+        * (1.0 / (N_geom * A_pi)) ** 3
+        * (1.0 / (K_WC * math.sqrt(N_nu_eff_raw)))
+    )
+    rel_err_raw = abs(G_raw - G_CODATA) / G_CODATA * 100.0
+    
     rel_err = abs(G_EWT - G_CODATA) / G_CODATA * 100.0
 
     return {
@@ -964,7 +975,9 @@ def gravity_sector(
         "X_eff": X_eff,
         "N_nu_eff": N_nu_eff,
         "G_EWT": G_EWT,
+        "G_raw": G_raw,
         "rel_err": rel_err,
+        "rel_err_raw": rel_err_raw
     }
 
 
@@ -1497,6 +1510,52 @@ def derive_lambda_l_cancelled_form(r_e: float, alpha_geom: float, A_pi: float, N
     term3 = 1.0 / math.sqrt(K_WC * math.sqrt(N_eff))
     return term1 * term2 * term3
 
+from ewt_table_export import get_output_format, fmt_sci_tex, fmt_sci_md, render_tabularx
+
+
+def export_G_model_comparison(
+    G_base: float,
+    G_raw: float,
+    rel_err_raw: float,
+    G_geom: float,
+    rel_err: float,
+    G_codata: float,
+    fmt: str = "tex",
+) -> str:
+    f_num = fmt_sci_tex if fmt == "tex" else fmt_sci_md
+
+    rows = [
+        [
+            r"\textbf{I. Base Soliton Identity}",
+            f_num(G_base, 10),
+            r"\(G_{\text{Base}} = \frac{c^2 r_{e,\text{geom}}}{m_e}\). Fundamental Soliton base.",
+        ],
+        [
+            r"\textbf{II. Raw Geometry Value}",
+            f_num(G_raw, 10),
+            rf"\(G_{{\text{{EWT, raw}}}}\). Baseline \(C_{{\text{{Raw}}}} = 1 + 1/K_{{\text{{WC}}}}\) without coupling correction; error \({rel_err_raw:.5f}\%\) relative to CODATA.",
+        ],
+        [
+            r"\textbf{III. Geometric Result}",
+            f_num(G_geom, 10),
+            rf"Zero-calibration geometric \(G\). Uses \(L_p^{{\text{{geom}}}}\) and \(N_{{\text{{geom}}}}\); error \({rel_err:.5f}\%\).",
+        ],
+        [
+            r"\textbf{IV. CODATA Target}",
+            f_num(G_codata, 10),
+            r"Experimental reference value (CODATA 2022).",
+        ],
+    ]
+
+    return render_tabularx(
+        caption=r"Numerical Verification of the Gravitational Constant \(G\) within the Geometric EWT Framework",
+        label="tab:G_model_comparison",
+        col_spec="l l X",
+        headers=["Parameter / Result", "Numerical Value", "Source and Physical Context"],
+        rows=rows,
+        note=r"Note: All values are expressed in units of \(\text{m}^3 \text{kg}^{-1} \text{s}^{-2}\).",
+        fmt=fmt,
+    )
 
 def main():
     print("ENHANCED EWT - EMERGENCE ENGINE (PROTOTYPE)")
@@ -1683,6 +1742,23 @@ def main():
     print("END OF TEST")
     print("=" * 78)
 
+    fmt = get_output_format()
+    if fmt in ("tex", "md"):
+        print("\n" + "=" * 78)
+        print("RENDERING")
+        print("=" * 78)
+        print(
+            export_G_model_comparison(
+                G_base=gravity_res["G_Base"],
+                G_raw=gravity_res["G_raw"],
+                rel_err_raw=gravity_res["rel_err_raw"],
+                G_geom=gravity_res["G_EWT"],
+                rel_err=gravity_res["rel_err"],
+                G_codata=G_CODATA,
+                fmt=fmt,
+            )
+        )
+        return
 
 if __name__ == "__main__":
     main()
