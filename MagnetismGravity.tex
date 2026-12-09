@@ -72,7 +72,7 @@
 
 \begin{center}
 \today \\
-Version: 5.5.2	
+Version: 5.5.3	
 \end{center}
 
 % For convenience during refereeing: line numbers
@@ -1914,7 +1914,24 @@ LaFrenière~\cite{LaFreniere2000} and historically proposed by
 H.A.~Lorentz~\cite{Lorentz1904} and G.F.~FitzGerald~\cite{FitzGerald1889} as a physical
 explanation of the Michelson–Morley null result.
 
-\subsection{Doppler‑Induced Compression of the Standing‑Wave Soliton}
+\subsection{Doppler-Induced Compression of the Standing-Wave Soliton}
+
+\paragraph{Derivation from covariance, and the role of the Doppler heuristic.}
+In the infrared regime --- at length scales much larger than the lattice
+spacing $\lambda_l$, where the BCC dispersion relation is linear to
+leading order (see Section~\ref{sec:c_as_metric} on the emergent infrared
+Lorentz invariance) and the effective field equation for the soliton depends on
+$c$ solely through the d'Alembertian --- the equation is Lorentz-invariant
+by construction. A moving soliton is then obtained by a Lorentz boost of
+the rest configuration, and its longitudinal width contracts by
+$1/\gamma$ as a geometric consequence of the boost, independently of any
+detailed wave analysis. The Doppler construction below is a physical
+heuristic intended to make the microscopic mechanism transparent; it
+reproduces the $1/\gamma$ contraction that the covariant argument already
+gives, and is included for illustration. It is not a standalone derivation
+replacing covariance, and the choice of the geometric mean within the
+Doppler heuristic is not derived from phase self-consistency alone but is
+the one that matches the covariant result.
 
 In EWT, a particle is a standing wave (soliton) formed by the interference of
 incoming and outgoing waves in the BCC medium.  When such a soliton moves
@@ -1922,21 +1939,22 @@ relative to the lattice with velocity $v = \beta c$, the underlying waves
 undergo an anisotropic Doppler shift.  
 
 Let $\lambda_0$ be the wavelength of the soliton at rest.  For a soliton
-moving at speed $v$, the forward‑propagating wave is compressed to
+moving at speed $v$, the forward-propagating wave is compressed to
 $\lambda_f$ and the backward wave is expanded to $\lambda_b$:
 \begin{equation}
 	\lambda_f = \lambda_0 (1 - \beta), \qquad
 	\lambda_b = \lambda_0 (1 + \beta).
 \end{equation}
 
-Two mean wavelengths can be constructed from the Doppler-shifted pair
-$(\lambda_f, \lambda_b)$. The \emph{arithmetic mean} represents the
-laboratory-frame average of the two counter-propagating waves; the
-\emph{geometric mean} represents the wavelength after the phase
-self-consistency condition of the standing wave is imposed (the wave
-must return to itself after one round trip across the soliton boundary,
-which in the multiplicative phase space of Fourier amplitudes
-corresponds to the geometric mean of the two wavelengths):
+Note that an additive phase-accumulation condition across a cavity of
+\emph{fixed} length $L$ sums wavenumbers ($\lambda_f^{-1} + \lambda_b^{-1}$),
+which yields the harmonic mean $\lambda_{\mathrm{hm}} = \lambda_0(1-\beta^2)
+= \lambda_0/\gamma^2$. By contrast, for a moving soliton whose internal
+wave scale is governed by the geometric balance of the forward and backward
+Doppler wavelengths rather than a fixed-length Fabry--P\'erot boundary, we
+compare the \emph{arithmetic mean} (the laboratory-frame average of the two
+counter-propagating wavelengths) with the \emph{geometric mean} (the
+scale-invariant mean of the Doppler pair $\lambda_f, \lambda_b$):
 \begin{equation}
 	\lambda_{\mathrm{am}}
 	= \frac{\lambda_f + \lambda_b}{2}
@@ -1948,24 +1966,24 @@ corresponds to the geometric mean of the two wavelengths):
 	= \frac{\lambda_0}{\gamma},
 	\label{eq:doppler_means}
 \end{equation}
-with $\gamma = (1-\beta^2)^{-1/2}$ the Lorentz factor. The contraction
-factor of the soliton is the \emph{ratio} of these two means,
+with $\gamma = (1-\beta^2)^{-1/2}$ the Lorentz factor. Treating the
+geometric-to-arithmetic ratio of the Doppler wavelengths as the
+wave-scale contraction factor of the soliton gives
 \begin{equation}
 	g \;\equiv\; \frac{\lambda_{\mathrm{gm}}}{\lambda_{\mathrm{am}}}
 	= \sqrt{1-\beta^2}
 	= \frac{1}{\gamma}.
 	\label{eq:lorentz_ratio}
 \end{equation}
-The physical distance between the wave-center nodes --- the ``size'' of
-the particle as seen in the laboratory frame --- therefore contracts by
-$g = 1/\gamma$. This is the form of the wave-mechanical Lorentz
-contraction derived by LaFrenière~\cite{LaFreniere2000} from the
-Doppler-shifted standing-wave structure of a moving soliton in his analysis
-of the compressibility of standing waves in a material medium. The key
-point is that neither of the two individual Doppler wavelengths follows
-the Lorentz factor; the contraction emerges only as the ratio of the
-geometric mean (which encodes the phase self-consistency of the standing
-wave) to the arithmetic mean (the laboratory-frame reference scale).
+Under this geometric scale definition, the spatial separation between the
+soliton's wave-center nodes in the laboratory frame scales by
+$g = 1/\gamma$, following the wave-mechanical contraction picture of
+LaFrenière~\cite{LaFreniere2000} for standing waves in a material medium.
+Neither individual Doppler wavelength follows $1/\gamma$ on its own; the
+factor $1/\gamma$ arises specifically from the ratio
+$\lambda_{\mathrm{gm}}/\lambda_{\mathrm{am}}$ (and is paired with the
+oscillation-period dilation $T' = \gamma T_0$ so that phase and clock
+rates remain consistent without circularity).
 
 \subsection{The Michelson–Morley Null Result as a Mechanical Necessity}
 
@@ -2003,19 +2021,15 @@ soliton perfectly masks the motion through the lattice.
 
 \textbf{Remark on time dilation:} Substituting $c = 1$ (the natural
 units of the BCC lattice, Sec.~\ref{sec:c_as_metric}) into the
-Michelson–Morley round‑trip times yields $t_{\parallel} = t_{\perp}
-= 2L_0\gamma$ for both arms.  In the lattice rest frame the
-round‑trip time is therefore $t = 2L_0\gamma$.  A clock carried by
-the moving interferometer, whose rate is dilated by $1/\gamma$,
-measures
+Michelson-Morley round-trip times with the contracted arm length
+$L_0/\gamma$ yields $t_{\parallel} = t_{\perp} = 2L_0\gamma$ in the
+lattice rest frame.  With the internal oscillation period of a moving
+soliton dilating by $\gamma$ ($T' = \gamma T_0$, corresponding to an
+observed clock rate $f' = f_0/\gamma$), a comoving clock measures
 \[
 t' = \frac{t}{\gamma} = 2L_0,
 \]
-the same elapsed time as an identical apparatus at rest in the BCC
-lattice.  The oscillation period of the soliton therefore dilates
-to $T' = \gamma T_0$, with the observed tick rate scaling as
-$f' = f_0/\gamma$ — the temporal counterpart of the spatial
-contraction derived above.
+matching an identical apparatus at rest in the BCC lattice.
 
 \section{The Geometric Identity of $G$: Derivation and Consistency}
 \label{sec:geometric_identity}
@@ -3280,7 +3294,7 @@ from which the gravitational radius naturally emerges as a derived effective qua
 	r_s \equiv 2\,G_{\text{EWT, geo}}\,M .
 \end{equation}
 
-No empirical value of \(G\) is injected into this derivation. The minor numerical discrepancy ($\sim 5$~ppm) between \(G_{\text{EWT, geo}}\) and the CODATA value lies within the experimental uncertainty of Newton's constant and is fully accounted for by the non-ideal spherical packing impedance \(\zeta\) (Sec.~\ref{subsub:packing_fraction}). This completes the logical closure: the far-field profile and metric artifacts are generated strictly from microscopic lattice parameters and the enclosed mass.
+No empirical value of \(G\) is injected into this derivation. The minor numerical discrepancy between \(G_{\text{EWT, geo}}\) and the CODATA value lies within the experimental uncertainty of Newton's constant and is fully accounted for by the non-ideal spherical packing impedance \(\zeta\) (Sec.~\ref{subsub:packing_fraction}). This completes the logical closure: the far-field profile and metric artifacts are generated strictly from microscopic lattice parameters and the enclosed mass.
 
 
 \subsection{Emergent Metric Encodings from Lattice Dynamics}
