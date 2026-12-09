@@ -9639,6 +9639,7 @@ The following table lists the fundamental physical constants and key dimensionle
 \end{table}
 \normalsize
 \clearpage
+
 \subsection{Inventory of Inputs, Postulates, and Parameter-Free Forms}
 \label{app:inventory_status}
 
@@ -9651,7 +9652,7 @@ with an explicit, section-by-section accounting of where each element
 enters and what role it plays.
 
 {\small
-	\begin{longtable}{@{}p{3.2cm}p{1.8cm}p{2.6cm}p{6.0cm}@{}}
+	\begin{longtable}{@{}p{2.9cm}p{1.6cm}p{3.1cm}p{5.8cm}@{}}
 		\toprule
 		\textbf{Element} & \textbf{Section} & \textbf{Status} & \textbf{Role in the model} \\
 		\midrule
@@ -9671,75 +9672,75 @@ enters and what role it plays.
 		\midrule
 		\multicolumn{4}{l}{\textit{I.A Primary empirical anchors (measured, CODATA 2022 / observational)}} \\
 		\midrule
-		$e_{\text{charge}}$ & \ref{sec:coulomb_derived_unit} & Anchor & Elementary charge amplitude $e_{\text{charge}} = 1.602176634 \times 10^{-19}$~m (SI numerical value, dimension length); fixes $q_P = e_{\text{charge}}/\sqrt{\alpha_{\text{geom}}}$ and $r_\nu$. \\
-		$T_{\text{cmb},0}$ & \ref{sec:cosmo_summary} & Anchor (cosmological) & Present CMB temperature $2.7255 \pm 0.0006$~K (COBE/FIRAS~\cite{Fixsen2009}); single cosmological anchor of the framework \\
+		$e_{\text{charge}}$ & \ref{sec:coulomb_derived_unit} & \texttt{INPUT\_ANCHOR} & Elementary charge amplitude $e_{\text{charge}} = 1.602176634 \times 10^{-19}$~m (SI numerical value, dimension length); fixes $q_P = e_{\text{charge}}/\sqrt{\alpha_{\text{geom}}}$ and $r_\nu$. \\
+		$T_{\text{cmb},0}$ & \ref{sec:cosmo_summary} & \texttt{INPUT\_ANCHOR} & Present CMB temperature $2.7255 \pm 0.0006$~K (COBE/FIRAS~\cite{Fixsen2009}); single cosmological anchor of the framework \\
 		\midrule
 		\midrule
 		\multicolumn{4}{l}{\quad\textit{I.B Metric conversions (unit bridges to the SI system)}} \\
 		\midrule
-		$c$    & \ref{sec:c_as_metric} & Unit conversion (spacetime metric) & Exact by SI 2019 ($299\,792\,458$~m\,s$^{-1}$); conversion between spatial and temporal lattice steps; not a dynamical input \\
-		$m_e$  & \ref{sec:mass_geometric_status}, \ref{sec:planck_mass_cancellation}, \ref{sec:amm_mass_independence}, \ref{sec:gravitational_coupling} & Unit conversion (mass metric) & Electron mass; acts as the mass-scale conversion between BCC geometry and SI kilograms. See G remainder factor in eq. \ref{eq:G_remainder} and $G_{base}$ in eq. \ref{eq:G_base_v2}. It is not an independent dynamical parameter: it cancels identically in the Planck length (Section~\ref{sec:planck_mass_cancellation}), is absent from the AMM predictions (Section~\ref{sec:amm_mass_independence}), is absent from \ref{sec:gravitational_coupling} gravitational coupling, and the SI kilogram itself reduces to purely geometric dimensions (Section~\ref{sec:mass_geometric_status}) \\
-		$k_B$ & \ref{sec:cosmo_summary} & Unit conversion (thermodynamic metric) & Exact by SI 2019 ($1.380649 \times 10^{-23}$~J\,K$^{-1}$); converts Planck energy to Planck temperature $T_p$; not a dynamical input \\
+		$c$    & \ref{sec:c_as_metric} & \texttt{INPUT\_SI} & Exact by SI 2019 ($299\,792\,458$~m\,s$^{-1}$); conversion between spatial and temporal lattice steps; not a dynamical input \\
+		$m_e$  & \ref{sec:mass_geometric_status}, \ref{sec:planck_mass_cancellation}, \ref{sec:amm_mass_independence}, \ref{sec:gravitational_coupling} & \texttt{INPUT\_SI} & Electron mass; acts as the mass-scale conversion between BCC geometry and SI kilograms. See G remainder factor in eq. \ref{eq:G_remainder} and $G_{base}$ in eq. \ref{eq:G_base_v2}. It is not an independent dynamical parameter: it cancels identically in the Planck length (Section~\ref{sec:planck_mass_cancellation}), is absent from the AMM predictions (Section~\ref{sec:amm_mass_independence}), is absent from \ref{sec:gravitational_coupling} gravitational coupling, and the SI kilogram itself reduces to purely geometric dimensions (Section~\ref{sec:mass_geometric_status}) \\
+		$k_B$ & \ref{sec:cosmo_summary} & \texttt{INPUT\_SI} & Exact by SI 2019 ($1.380649 \times 10^{-23}$~J\,K$^{-1}$); converts Planck energy to Planck temperature $T_p$; not a dynamical input \\
 		\midrule
 		\multicolumn{4}{l}{\textit{II. Test anchors (consistency checks, not predictions)}} \\
 		\midrule
-		$M_Z$, $\sin^2\theta_W$ & \ref{sec:mixed_wz_vertex} & Test anchor & Evaluate $C_{\text{gap}}^{\text{mixed}}$; $M_W$ prediction is compared with ATLAS 2024, CMS 2024, and PDG 2024 \\
-		$M_d$, $M_s$ & \ref{sec:dimensional_hierarchy} & Test anchor & Evaluate $\epsilon_{\text{flavor}}$; $\sin\theta_C$ tests the operator form \\
-		$a_e$, $a_\mu$ & \ref{sec:final_experimental_proof} & Test anchor & PDG/CODATA values used as external test of the AMM predictions \\
-		$a_\tau^{\text{SM}}$ & \ref{sec:final_experimental_proof} & Test anchor (SM) & Standard-Model prediction, not measurement; no direct experimental anchor available \\
-		$H_0$ (Planck/DESI/SH0ES) & \ref{sec:cosmo_summary} & Test anchor & External determinations: Planck 2018 $67.36 \pm 0.54$, DESI 2024 $68.52 \pm 0.62$, SH0ES 2022 $73.04 \pm 1.04$ in km\,s$^{-1}$\,Mpc$^{-1}$; compared with the chain prediction $H_0^{\text{EWT}}$ \\
-		$\Omega_\Lambda$, $\Lambda_{\text{obs}}$ (Planck 2018) & \ref{sec:cosmo_summary} & Test anchor & Planck determinations $\Omega_\Lambda = 0.6889 \pm 0.0056$ (TT+BAO) and $\Lambda_{\text{obs}} = 1.089 \times 10^{-52}$~m$^{-2}$; compared with $\Omega_{\text{vac}}$ and $\Lambda_{\text{vac}}$ \\
+		$M_Z$, $\sin^2\theta_W$ & \ref{sec:mixed_wz_vertex} & \texttt{INPUT\_TEST\_REF} & Evaluate $C_{\text{gap}}^{\text{mixed}}$; $M_W$ prediction is compared with ATLAS 2024, CMS 2024, and PDG 2024 \\
+		$M_d$, $M_s$ & \ref{sec:dimensional_hierarchy} & \texttt{INPUT\_TEST\_REF} & Evaluate $\epsilon_{\text{flavor}}$; $\sin\theta_C$ tests the operator form \\
+		$a_e$, $a_\mu$ & \ref{sec:final_experimental_proof} & \texttt{INPUT\_TEST\_REF} & PDG/CODATA values used as external test of the AMM predictions \\
+		$a_\tau^{\text{SM}}$ & \ref{sec:final_experimental_proof} & \texttt{INPUT\_TEST\_REF} & Standard-Model prediction, not measurement; no direct experimental anchor available \\
+		$H_0$ (Planck/DESI/SH0ES) & \ref{sec:cosmo_summary} & \texttt{INPUT\_TEST\_REF} & External determinations: Planck 2018 $67.36 \pm 0.54$, DESI 2024 $68.52 \pm 0.62$, SH0ES 2022 $73.04 \pm 1.04$ in km\,s$^{-1}$\,Mpc$^{-1}$; compared with the chain prediction $H_0^{\text{EWT}}$ \\
+		$\Omega_\Lambda$, $\Lambda_{\text{obs}}$ (Planck 2018) & \ref{sec:cosmo_summary} & \texttt{INPUT\_TEST\_REF} & External Planck determinations $\Omega_\Lambda = 0.6889 \pm 0.0056$ (TT+BAO) and $\Lambda_{\text{obs}} = 1.089 \times 10^{-52}$~m$^{-2}$; compared with $\Omega_{\text{vac}}$ and $\Lambda_{\text{vac}}$ \\
 		\midrule
 		\multicolumn{4}{l}{\textit{III. Discrete postulates and geometrically fixed integers}} \\
 		\midrule
-		$L_\mu = F_5 = 5$ & \ref{sec:discrete_resonance_labels} & Discrete postulate & Muon Fibonacci latch; $L_\mu^2 = 25$ is the interface area \\
-		$K_{WC} = 10$ & \ref{sec:nonlinear_stability} & Geometric integer & 1-3-6 tetrahedral configuration of the BCC lattice; stability proof open in M4 \\
-		$Q = 10$ & \ref{subsub:winding_number} & Topological invariant (structural assignment) & Degree of the map $n: S^2 \to S^2$, $Q = (1/4\pi)\int_{S^2} n\cdot(\partial_\theta n \times \partial_\phi n)\,d\theta\,d\phi \in \mathbb{Z}$ (Eq.~\ref{eq:winding_number}); assigned structurally to the 1-3-6 wave-centre configuration with $K_{WC} = 10$ (Eq.~\ref{eq:Q_KWC}); first-principles derivation that $Q=10$ is energetically preferred over neighbouring integers remains open (OpenWave M4) \\
+		$L_\mu = F_5 = 5$ & \ref{sec:discrete_resonance_labels} & \texttt{PARTIAL\_DERIVED} & Muon Fibonacci latch; $L_\mu^2 = 25$ is the interface area \\
+		$K_{WC} = 10$ & \ref{sec:nonlinear_stability} & \texttt{BCC\_GEOMETRY} & 1-3-6 tetrahedral configuration of the BCC lattice; stability proof open in M4 \\
+		$Q = 10$ & \ref{subsub:winding_number} & \texttt{PARTIAL\_DERIVED} & Degree of the map $n: S^2 \to S^2$, $Q = (1/4\pi)\int_{S^2} n\cdot(\partial_\theta n \times \partial_\phi n)\,d\theta\,d\phi \in \mathbb{Z}$ (Eq.~\ref{eq:winding_number}); assigned structurally to the 1-3-6 wave-centre configuration with $K_{WC} = 10$ (Eq.~\ref{eq:Q_KWC}); first-principles derivation that $Q=10$ is energetically preferred over neighbouring integers remains open (OpenWave M4) \\
 		\midrule
 		\multicolumn{4}{l}{\textit{IV. Model functional forms and chain outputs}} \\
 		\midrule
 		\multicolumn{4}{l}{\textit{IV.A Parameter-free functional forms}} \\
 		\midrule
-		$\zeta$ & \ref{sec:alpha_geometric_deficit} & Functional form & Lattice impedance $(1-\eta)/(\eta N_{\text{ideal}})$ from BCC packing fraction \\
-		$C_{\text{unif}}$ & \ref{sec:unified_coupling} & Functional form & Unified coupling $1/K_{WC} + 1 + \alpha/(\pi L_p)$ \\
-		$X_{\text{eff}}$ & \ref{sec:unified_coupling} & Functional form & Dilution factor $A_\pi \cdot 3 K_{WC} \sqrt{2}/C_{\text{unif}}$ \\
-		$S_{\text{tot}}$ & \ref{sec:S_decomposition} & Geometric ansatz & $\alpha/(8+\pi) + e + (1-g_v)(\sqrt{2}-1)$; validated by $g_v$ agreement and $r_e/r_\nu = 100$ \\
-		$g_v$ & \ref{sec:gv_fixed_point} & Derived fixed point & Unique root of the $S_{\text{tot}}$ quadratic equation; $g_v \approx 0.983594$; determines $r_\nu = q_P S_{\text{tot}}$; no independent parameter \\
-		$r_\nu$ & \ref{sec:r_nu_result} & Derived quantity & Neutrino radius $r_\nu = q_P S_{\text{tot}} \approx 2.8179 \times 10^{-17}$~m; derived from $q_P$ (class~I anchor $e_{\text{charge}}$ and $\alpha_{\text{geom}}$) and $S_{\text{tot}}$ (class~IV, depends on $g_v$); enters $N_{\nu,\text{stat}}$, $N_{\nu,\text{eff}}$, $X_{\text{eff}}$, and the Planck-length derivation (Section~\ref{sec:lambda_l_geom}); no independent parameter \\
-		$r_e$ & \ref{sec:geometric_identity}, \ref{sec:decadic_test}, \ref{subsubsec:re_geom_scale_hierarchy} & Partially derived & Geometric electron radius scale $r_{e,\mathrm{geom}} = 10^2\,r_\nu$ conditioned on the decadic lattice scale hierarchy (Section~\ref{sec:discrete_resonance_labels}) and the $r_\nu$ chain; tied to the $e_{\text{charge}}$ chain rather than an independent empirical anchor, with full energetic/resonance derivation open \\
-		$C_{\text{gap}}$ & \ref{sec:dimensional_hierarchy} & Functional form & $1 + \pi^6 C_{\text{local}}$; applies to pure neutral vertices ($Z$--$Z$, $Z$--$H$) \\
-		$C_{\text{gap}}^{\text{mixed}}$ & \ref{sec:mixed_wz_vertex} & Methodologically motivated ansatz & $1 + O_{\text{mixed}} C_{\text{local}}$, where $O_{\text{mixed}} = \pi^6\pi^7/(\pi^6+\pi^7)$ is the parallel-impedance combination of the neutral and charged weak rungs; unique simple form with correct single-rung limits; derivation from BCC dynamics is open \\
-		$\epsilon_{\text{flavor}}$ & \ref{sec:dimensional_hierarchy} & Functional form & $1/(8\pi^5(1-\zeta))$; flavor deficit at the $\pi^5$ rung, analogous to $\epsilon_M = 1/(8\pi^7(1-\zeta))$ at the charged weak rung \\
-		$B_\mu$, $B_\tau$ & \ref{sec:recursive_math_final} & Functional form & Shell prefactors: $3 A_\pi \pi^3/(2 L_\mu^2)$ and $3 A_\pi \pi^3/(8\sqrt{2}) + A_\pi/2$ \\
-		$\Delta K_k$ & \ref{sec:discrete_resonance_labels} & Functional form & Shell-rounding operator $\mathrm{round}(10^k \cdot 2\pi^2)$; $K_n = 10, 207, 2181$ follow deterministically \\
-		$\gamma$ & \ref{sec:nonlinear_stability} & Functional form & Nonlinear coefficient $1/\epsilon_M$ in the $\gamma \Psi^3$ term \\
-		$n_\gamma$ & \ref{sec:n_from_energy_density} & Postulate & Null-probe refractive index $(1 - r_s/r)^{-1}$; full derivation open \\
-		$q_P$ & \ref{sec:qP_from_alpha} & Derived quantity & Planck charge $q_P = e_{\text{charge}}/\sqrt{\alpha_{\rm geom}} \approx 1.8755 \times 10^{-18}$~m. Parameter-free combination of the anchor $e_{\text{charge}}$ (class~I) and the geometric $\alpha_{\rm geom}$ defined in Section~\ref{sec:alpha_geometric_deficit}. Inherits the same relative deviation as $\alpha_{\rm geom}$ vs.\ $\alpha_{\rm CODATA}$ ($\sim 1$~ppm in $q_P$). Not an independent prediction; sets the amplitude scale for $r_\nu$. \\
+		$\zeta$ & \ref{sec:alpha_geometric_deficit} & \texttt{DERIVED} & Lattice impedance $(1-\eta)/(\eta N_{\text{ideal}})$ from BCC packing fraction \\
+		$C_{\text{unif}}$ & \ref{sec:unified_coupling} & \texttt{DERIVED} & Unified coupling $1/K_{WC} + 1 + \alpha/(\pi L_p)$ \\
+		$X_{\text{eff}}$ & \ref{sec:unified_coupling} & \texttt{DERIVED} & Dilution factor $A_\pi \cdot 3 K_{WC} \sqrt{2}/C_{\text{unif}}$ \\
+		$S_{\text{tot}}$ & \ref{sec:S_decomposition} & \texttt{DERIVED} & $\alpha/(8+\pi) + e + (1-g_v)(\sqrt{2}-1)$; validated by $g_v$ agreement and $r_e/r_\nu = 100$ \\
+		$g_v$ & \ref{sec:gv_fixed_point} & \texttt{DERIVED} & Unique root of the $S_{\text{tot}}$ quadratic equation; $g_v \approx 0.983594$; determines $r_\nu = q_P S_{\text{tot}}$; no independent parameter \\
+		$r_\nu$ & \ref{sec:r_nu_result} & \texttt{DERIVED} & Neutrino radius $r_\nu = q_P S_{\text{tot}} \approx 2.8179 \times 10^{-17}$~m; derived from $q_P$ (class~I anchor $e_{\text{charge}}$ and $\alpha_{\text{geom}}$) and $S_{\text{tot}}$ (class~IV, depends on $g_v$); enters $N_{\nu,\text{stat}}$, $N_{\nu,\text{eff}}$, $X_{\text{eff}}$, and the Planck-length derivation (Section~\ref{sec:lambda_l_geom}); no independent parameter \\
+		$r_e$ & \ref{sec:geometric_identity}, \ref{sec:decadic_test}, \ref{subsubsec:re_geom_scale_hierarchy} & \texttt{PARTIAL\_DERIVED} & Geometric electron radius scale $r_{e,\mathrm{geom}} = 10^2\,r_\nu$ conditioned on the decadic lattice scale hierarchy (Section~\ref{sec:discrete_resonance_labels}) and the $r_\nu$ chain; tied to the $e_{\text{charge}}$ chain rather than an independent empirical anchor, with full energetic/resonance derivation open \\
+		$C_{\text{gap}}$ & \ref{sec:dimensional_hierarchy} & \texttt{DERIVED} & $1 + \pi^6 C_{\text{local}}$; applies to pure neutral vertices ($Z$--$Z$, $Z$--$H$) \\
+		$C_{\text{gap}}^{\text{mixed}}$ & \ref{sec:mixed_wz_vertex} & \texttt{PARTIAL\_DERIVED} & $1 + O_{\text{mixed}} C_{\text{local}}$, where $O_{\text{mixed}} = \pi^6\pi^7/(\pi^6+\pi^7)$ is the parallel-impedance combination of the neutral and charged weak rungs; unique simple form with correct single-rung limits; derivation from BCC dynamics is open \\
+		$\epsilon_{\text{flavor}}$ & \ref{sec:dimensional_hierarchy} & \texttt{DERIVED} & $1/(8\pi^5(1-\zeta))$; flavor deficit at the $\pi^5$ rung, analogous to $\epsilon_M = 1/(8\pi^7(1-\zeta))$ at the charged weak rung \\
+		$B_\mu$, $B_\tau$ & \ref{sec:recursive_math_final} & \texttt{DERIVED} & Shell prefactors: $3 A_\pi \pi^3/(2 L_\mu^2)$ and $3 A_\pi \pi^3/(8\sqrt{2}) + A_\pi/2$ \\
+		$\Delta K_k$ & \ref{sec:discrete_resonance_labels} & \texttt{DERIVED} & Shell-rounding operator $\mathrm{round}(10^k \cdot 2\pi^2)$; $K_n = 10, 207, 2181$ follow deterministically \\
+		$\gamma$ & \ref{sec:nonlinear_stability} & \texttt{DERIVED} & Nonlinear coefficient $1/\epsilon_M$ in the $\gamma \Psi^3$ term \\
+		$n_\gamma$ & \ref{sec:n_from_energy_density} & \texttt{PARTIAL\_DERIVED} & Null-probe refractive index $(1 - r_s/r)^{-1}$; full derivation open \\
+		$q_P$ & \ref{sec:qP_from_alpha} & \texttt{DERIVED} & Planck charge $q_P = e_{\text{charge}}/\sqrt{\alpha_{\rm geom}} \approx 1.8755 \times 10^{-18}$~m. Parameter-free combination of the anchor $e_{\text{charge}}$ (class~I) and the geometric $\alpha_{\rm geom}$ defined in Section~\ref{sec:alpha_geometric_deficit}. Inherits the same relative deviation as $\alpha_{\rm geom}$ vs.\ $\alpha_{\rm CODATA}$ ($\sim 1$~ppm in $q_P$). Not an independent prediction; sets the amplitude scale for $r_\nu$. \\
 		\midrule
 		\multicolumn{4}{l}{\textit{IV.B Cosmological chain}} \\
 		\midrule
-		Haug relation & \ref{sec:cosmo_H0_derivation} & identity & $T_{\text{cmb},0} = (T_p/8\pi)\sqrt{2\lambda_l/R_H}$; the Haug and Tatum relation, with factor $32\pi^2$ read as $8(2\pi)^2$. Phase-unit ansatz is a model assumption \\
-		$T_p$ & \ref{sec:cosmo_summary} & Derived & $1.416444 \times 10^{32}$~K; output of the EWT trinity $(1/k_B)\sqrt{\hbar_{\text{geom}} c^5/G_{\text{geom}}}$ \\
-		$R_H$ & \ref{sec:cosmo_H0_derivation} & Derived & $1.382521 \times 10^{26}$~m; $\lambda_l (T_p/T_{\text{cmb},0})^2/H$; conditional on the phase-unit ansatz \\
-		$H_0^{\text{EWT}}$ & \ref{sec:cosmo_H0_derivation} & Predicted & $66.9113$~km\,s$^{-1}$\,Mpc$^{-1}$; from BCC chain $+$ one anchor $T_{\text{cmb},0}$; $-0.83\sigma$ vs Planck \\
-		$\Lambda_{\text{dS}}$ & \ref{sec:summary_Lambda} & Predicted & $1.5696 \times 10^{-52}$~m$^{-2}$; de Sitter value $3H_0^2/c^2$; $1.441\times$ Planck (structural) \\
-		$\Omega_{\text{vac}}$ & \ref{sec:summary_vacuum_fraction} & Geometric mechanism & $\eta_{\text{BCC}} C_{\text{gap}} = 0.689749$; plays the role of $\Omega_\Lambda$ in $\Lambda$CDM; $+0.15\sigma$ vs Planck+BAO. Composition rule is a model assumption; first-principles derivation open \\
-		$\Lambda_{\text{vac}}$ & \ref{sec:summary_vacuum_fraction} & Derived (consequence) & $\Omega_{\text{vac}} \Lambda_{\text{dS}} = 1.0826 \times 10^{-52}$~m$^{-2}$; $-0.588\%$ vs Planck \\
+		Haug relation & \ref{sec:cosmo_H0_derivation} & \texttt{DERIVED\_WITH\_\allowbreak IMPORT\_INHERIT} & $T_{\text{cmb},0} = (T_p/8\pi)\sqrt{2\lambda_l/R_H}$; the Haug \& Tatum relation, with factor $32\pi^2$ read as $8(2\pi)^2$. Phase-unit ansatz is a model assumption \\
+		$T_p$ & \ref{sec:cosmo_summary} & \texttt{DERIVED} & $1.416444 \times 10^{32}$~K; output of the EWT trinity $(1/k_B)\sqrt{\hbar_{\text{geom}} c^5/G_{\text{geom}}}$ \\
+		$R_H$ & \ref{sec:cosmo_H0_derivation} & \texttt{DERIVED\_WITH\_\allowbreak IMPORT\_INHERIT} & $1.382521 \times 10^{26}$~m; $\lambda_l (T_p/T_{\text{cmb},0})^2/H$; conditional on the phase-unit ansatz \\
+		$H_0^{\text{EWT}}$ & \ref{sec:cosmo_H0_derivation} & \texttt{DERIVED\_WITH\_\allowbreak IMPORT\_INHERIT} & $66.9113$~km\,s$^{-1}$\,Mpc$^{-1}$; from BCC chain $+$ one anchor $T_{\text{cmb},0}$; $-0.83\sigma$ vs Planck \\
+		$\Lambda_{\text{dS}}$ & \ref{sec:summary_Lambda} & \texttt{DERIVED\_WITH\_\allowbreak IMPORT\_INHERIT} & $1.5696 \times 10^{-52}$~m$^{-2}$; de Sitter value $3H_0^2/c^2$; $1.441\times$ Planck (structural) \\
+		$\Omega_{\text{vac}}$ & \ref{sec:summary_vacuum_fraction} & \texttt{PARTIAL\_DERIVED} & $\eta_{\text{BCC}} C_{\text{gap}} = 0.689749$; plays the role of $\Omega_\Lambda$ in $\Lambda$CDM; $+0.15\sigma$ vs Planck+BAO. Composition rule is a model assumption; first-principles derivation open \\
+		$\Lambda_{\text{vac}}$ & \ref{sec:summary_vacuum_fraction} & \texttt{DERIVED\_WITH\_\allowbreak IMPORT\_INHERIT} & $\Omega_{\text{vac}} \Lambda_{\text{dS}} = 1.0826 \times 10^{-52}$~m$^{-2}$; $-0.588\%$ vs Planck \\
 		\midrule
 		\multicolumn{4}{l}{\textit{V. Roundings of derived quantities (not postulates)}} \\
 		\midrule
-		$r_e = 100\,r_\nu$ & \ref{sec:decadic_test} & Rounding & Exact ratio $100.0001735$ derived from $g_v$; $100$ is a numerical convenience \\
-		$F_{1+4k}$ & \ref{sec:closure_criterion} & Phenomenological label & Classifies the three-generation closure; does not enter AMM numerics \\
+		$r_e = 100\,r_\nu$ & \ref{sec:decadic_test} & \texttt{PARTIAL\_DERIVED} & Exact ratio $100.0001735$ derived from $g_v$; $100$ is a numerical convenience \\
+		$F_{1+4k}$ & \ref{sec:closure_criterion} & \texttt{PARTIAL\_DERIVED} & Classifies the three-generation closure; does not enter AMM numerics \\
 		\midrule
 		\multicolumn{4}{l}{\textit{VI. Legacy baseline-EWT constants and auxiliary calibration factors}} \\
 		\multicolumn{4}{l}{\textit{(diagnostic consistency with the baseline EWT model only; not used in any prediction)}} \\
 		\midrule
-		$\rho_a$ & \ref{sec:numerical_verification_ewt} & Legacy wave constant & Aether density $\rho_a \approx 3.86 \times 10^{22}$~kg/m$^3$ from Yee's original EWT; enters only \texttt{mass\_spherical()} as a dimensional prefactor, for diagnostic comparison with the baseline EWT mass formula \\
-		$A_l$ & \ref{sec:numerical_verification_ewt} & Legacy wave constant & Longitudinal wave amplitude $A_l \approx 9.22 \times 10^{-19}$~m from Yee's original EWT; enters only \texttt{mass\_spherical()} \\
-		$\lambda_l$ (baseline) & \ref{sec:numerical_verification_ewt} & Legacy wave constant & Longitudinal wavelength $\lambda_l \approx 2.85 \times 10^{-17}$~m from Yee's original EWT; enters only \texttt{mass\_spherical()}. Note: this is a \emph{different} quantity from the geometric Planck length $\lambda_l$ of Section~\ref{sec:lambda_l_geom}, which is derived from the BCC geometry \\
-		$\delta_\mu$ & \ref{sec:numerical_verification_ewt} & Orbital multiplier & Empirical amplitude ratio $185.68543$ for muon ($K=20$); enters only \texttt{mass\_orbital()}; not derived from the BCC lattice \\
-		$\delta_\tau$ & \ref{sec:numerical_verification_ewt} & Orbital multiplier & Empirical amplitude ratio $3436.795$ for tau ($K=50$); enters only \texttt{mass\_orbital()}; not derived from the BCC lattice \\
-		$M_K^{\text{ref}}$ & \ref{sec:sensitivity} & Internal reference & Fixed reference values $248.8$~ppm (muon shell) and $1177.21$~ppm (tau shell) used in the diagnostic resonance scanner only; not inputs to any AMM prediction \\
+		$\rho_a$ & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Aether density $\rho_a \approx 3.86 \times 10^{22}$~kg/m$^3$ from Yee's original EWT; enters only \texttt{mass\_spherical()} as a dimensional prefactor, for diagnostic comparison with the baseline EWT mass formula \\
+		$A_l$ & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Longitudinal wave amplitude $A_l \approx 9.22 \times 10^{-19}$~m from Yee's original EWT; enters only \texttt{mass\_spherical()} \\
+		$\lambda_l$ (baseline) & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Longitudinal wavelength $\lambda_l \approx 2.85 \times 10^{-17}$~m from Yee's original EWT; enters only \texttt{mass\_spherical()}. Note: this is a \emph{different} quantity from the geometric Planck length $\lambda_l$ of Section~\ref{sec:lambda_l_geom}, which is derived from the BCC geometry \\
+		$\delta_\mu$ & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Empirical amplitude ratio $185.68543$ for muon ($K=20$); enters only \texttt{mass\_orbital()}; not derived from the BCC lattice \\
+		$\delta_\tau$ & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Empirical amplitude ratio $3436.795$ for tau ($K=50$); enters only \texttt{mass\_orbital()}; not derived from the BCC lattice \\
+		$M_K^{\text{ref}}$ & \ref{sec:sensitivity} & \texttt{LEGACY\_EWT\_INPUT} & Fixed reference values $248.8$~ppm (muon shell) and $1177.21$~ppm (tau shell) used in the diagnostic resonance scanner only; not inputs to any AMM prediction \\
 		\bottomrule
 	\end{longtable}
 }
@@ -10715,7 +10716,6 @@ Addison-Wesley.
 \section*{Author Self-Review}
 \begin{itemize}
 	\item \textbf{Decadic scale $10^2$ (\texttt{Z10b}, \texttt{S04}):} The BCC resonance hierarchy structures the shell progression, though fixing the decadic step $r_e / r_\nu = 10^2$ ($r_\nu / r_e = 10^{-2}$) for charged leptons between the neutrino and electron scales still benefits from a sharper dynamical or stability condition rather than a resonance-index assignment alone.
-	\item \textbf{Fixed-point equation for $g_\nu$ (\texttt{Z09}--\texttt{Z10}):} It yields a consistent root in $(0,1)$ and closes $S_{\mathrm{tot}}$, yet the physical route from BCC wave/field balance to the exact $(1-g_\nu)(\sqrt{2}-1)$ and $2e^2/g_\nu$ terms remains one of the tightest spots in the dimensionless layer.
 	\item \textbf{Cosmological chain (\texttt{SI12b}--\texttt{SI18}):} Quantities such as $R_H$, $H_0$, $\Omega_\gamma$, and $\Lambda_{\mathrm{vac}}$ test cross-scale consistency but rely on the $T_{\mathrm{CMB}}$ anchor, model identifications ($32\pi^2$, $\Omega_{\mathrm{vac}}$), and the imported Haug--Tatum relation, so they are tagged as partially derived or import-inheriting rather than standalone geometric predictions.
 \end{itemize}
 

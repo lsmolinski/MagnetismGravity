@@ -2,217 +2,229 @@
 ==================================================================================================
 LAYER I: ZERO-PARAMETER DIMENSIONLESS BCC GEOMETRY
 ==================================================================================================
-ID    Status        Quantity                        Value Unit                        Ref     Err %
+ID    Status                         Quantity                        Value Unit                        Ref     Err %
 --------------------------------------------------------------------------------------------------
-Z01   DERIVED       A_pi                  1.370363038e+02 1                             -         -
+Z01   DERIVED                        A_pi                  1.370363038e+02 1                             -         -
       role          : derived_geometry
       formula       : S_total / x^2 = 4*pi^3 + pi^2 + pi
       intermediates : x_unit=1.00000000e+00, l_unit=3.14159265e+00, S_sphere=1.24025107e+02, S_cone=1.30111971e+01, S_total=1.37036304e+02
-      note          : Purely geometric core of inverse fine-structure constant.
-Z02   BCC_GEOMETRY  eta_BCC               6.801747616e-01 1                             -         -
+      note          : Purely geometric core of inverse fine-structure constant (DERIVED from unit geometry).
+Z02   BCC_GEOMETRY                   eta_BCC               6.801747616e-01 1                             -         -
       role          : bcc_geometry
       formula       : sqrt(3) * pi / 8
-Z03   BCC_GEOMETRY  N_ideal               7.792727283e+02 1                             -         -
+      note          : Pure BCC packing fraction without empirical inputs.
+Z03   BCC_GEOMETRY                   N_ideal               7.792727283e+02 1                             -         -
       role          : bcc_geometry
       formula       : 8 * pi^4
-Z04   DERIVED       zeta                  6.033964371e-04 1                             -         -
+      note          : Ideal BCC geometric shell count without empirical inputs.
+Z04   DERIVED                        zeta                  6.033964371e-04 1                             -         -
       role          : derived_geometry
       formula       : (1 - eta_BCC) / (eta_BCC * N_ideal)
       intermediates : 1 - eta_BCC=3.19825238e-01, eta_BCC * N_ideal=5.30041642e+02
-Z05   DERIVED       N_geom                7.788025179e+02 1                             -         -
+      note          : Derived lattice impedance from eta_BCC and N_ideal.
+Z05   DERIVED                        N_geom                7.788025179e+02 1                             -         -
       role          : derived_geometry
       formula       : N_ideal * (1 - zeta)
       intermediates : N_ideal=7.79272728e+02, 1 - zeta=9.99396604e-01
-Z06   DERIVED       eps_M                 4.141169769e-05 1                             -         -
+      note          : Derived geometric effective count from N_ideal and zeta.
+Z06   DERIVED                        eps_M                 4.141169769e-05 1                             -         -
       role          : derived_geometry
       formula       : 1 / (N_geom * pi^3)
       intermediates : N_geom=7.78802518e+02, pi^3=3.10062767e+01
       note          : Algebraically equivalent to 1 / (8 * pi^7 * (1 - zeta)).
-Z07   DERIVED       alpha_inv_geom        1.370362624e+02 1                  1.370360e+02   0.00019
+Z07   DERIVED                        alpha_inv_geom        1.370362624e+02 1                  1.370360e+02   0.00019
       role          : derived_geometry
       formula       : A_pi - eps_M
       intermediates : A_pi=1.37036304e+02, eps_M=4.14116977e-05
-Z08   DERIVED       alpha_geom            7.297338549e-03 1                  7.297353e-03   0.00019
+      note          : Derived inverse fine-structure constant compared against external reference benchmark.
+Z08   DERIVED                        alpha_geom            7.297338549e-03 1                  7.297353e-03   0.00019
       role          : derived_geometry
       formula       : 1 / (A_pi - eps_M)
       intermediates : alpha_inv_geom=1.37036262e+02
-Z09   DERIVED       g_v                   9.835944447e-01 1                             -         -
+      note          : Derived fine-structure constant compared against external reference benchmark.
+Z09   DERIVED                        g_v                   9.835944447e-01 1                             -         -
       role          : derived_geometry
       formula       : root in (0, 1) of S_proj + e + (1 - g_v)*(sqrt(2)-1) = 2*e^2 / g_v
       intermediates : S_proj=1.22995219e+01, S_exp=2.71828183e+00, discriminant=2.13661978e+02, root_plus=3.62725909e+01, root_minus=9.83594445e-01
-Z10   DERIVED       S_tot                 1.502459909e+01 1                             -         -
+      note          : Derived fixed-point root in (0, 1) from the S_tot consistency equation.
+Z10   DERIVED                        S_tot                 1.502459909e+01 1                             -         -
       role          : derived_geometry
       formula       : S_proj + e + (1 - g_v)*(sqrt(2) - 1)
       intermediates : S_proj=1.22995219e+01, S_exp=2.71828183e+00, delta_imp=6.79540350e-03
-Z10b  PARTIAL_DERIVED r_e_over_r_nu         1.000000000e+02 1                             -         -
+      note          : Derived total scaling factor from S_proj, e, and g_v.
+Z10b  PARTIAL_DERIVED                r_e_over_r_nu         1.000000000e+02 1                             -         -
       role          : identified
       formula       : 10^2
       intermediates : r_nu_over_r_e=1.00000000e-02
-      note          : Decadic scale ratio r_e / r_nu = 10^2 (r_nu / r_e = 10^-2); see manuscript section 'Discrete Resonance Labels of the BCC Lattice'.
-Z11   PARTIAL_DERIVED e_charge_natural      5.685639967e-05 1                             -         -
+      note          : Partially derived / identified decadic scale ratio r_e / r_nu = 10^2 (r_nu / r_e = 10^-2); see manuscript section 'Discrete Resonance Labels of the BCC Lattice'.
+Z11   PARTIAL_DERIVED                e_charge_natural      5.685639967e-05 1                             -         -
       role          : derived_geometry
       formula       : sqrt(alpha_geom) * (r_nu / r_e) / S_tot
       intermediates : sqrt_alpha_geom=8.54244611e-02, r_nu_over_r_e=1.00000000e-02, S_tot=1.50245991e+01
-      note          : Dimensionless amplitude ratio in natural units (r_e = 1, c = 1, m_e = 1).
-Z12   DERIVED       C_Unif                1.102011617e+00 1                             -         -
+      note          : Partially derived dimensionless amplitude ratio in natural units (r_e = 1, c = 1, m_e = 1); inherits r_nu / r_e.
+Z12   DERIVED                        C_Unif                1.102011617e+00 1                             -         -
       role          : derived_geometry
       formula       : 1/K_WC + 1 + alpha_geom / (pi * L_p_geom)
       intermediates : 1/K_WC=1.00000000e-01, alpha_geom/(pi*L_p)=2.01161680e-03, L_p_geom=1.15470054e+00
-Z13   DERIVED       X_eff                 5.275768324e+03 1                             -         -
+      note          : Derived unified coupling factor from BCC wave centres, ideal projection, and alpha_geom.
+Z13   DERIVED                        X_eff                 5.275768324e+03 1                             -         -
       role          : derived_geometry
       formula       : A_pi * 3 * K_WC * sqrt(2) / C_Unif
       intermediates : numerator=5.81395798e+03, C_Unif=1.10201162e+00
+      note          : Derived effective dilution factor from A_pi, K_WC, and C_Unif.
 
 ==================================================================================================
 LAYER II: AMPLITUDE ANCHOR & STRUCTURAL SCALES
 ==================================================================================================
-ID    Status        Quantity                        Value Unit                        Ref     Err %
+ID    Status                         Quantity                        Value Unit                        Ref     Err %
 --------------------------------------------------------------------------------------------------
-S01   INPUT         e_charge              1.602176634e-19 m                             -         -
+S01   INPUT_ANCHOR                   e_charge              1.602176634e-19 m                             -         -
       role          : anchor_input
       formula       : empirical amplitude anchor
-      note          : Sole empirical amplitude anchor setting absolute lattice length scale.
-S02   DERIVED       q_P                   1.875547839e-18 m                             -         -
+      note          : Sole empirical amplitude anchor setting absolute lattice length scale (INPUT_ANCHOR).
+S02   DERIVED                        q_P                   1.875547839e-18 m                             -         -
       role          : derived_from_anchor
       formula       : e_charge / sqrt(alpha_geom)
       intermediates : e_charge=1.60217663e-19, sqrt_alpha_geom=8.54244611e-02
-S03   DERIVED       r_nu                  2.817935436e-17 m                             -         -
+      note          : Derived Planck charge amplitude from e_charge anchor and alpha_geom.
+S03   DERIVED                        r_nu                  2.817935436e-17 m                             -         -
       role          : derived_from_anchor
       formula       : q_P * S_tot
       intermediates : q_P=1.87554784e-18, S_tot=1.50245991e+01
-S04   PARTIAL_DERIVED r_e_from_nu           2.817935436e-15 m                  2.817940e-15   0.00017
+      note          : Derived neutrino radius scale from q_P and S_tot.
+S04   PARTIAL_DERIVED                r_e_from_nu           2.817935436e-15 m                  2.817940e-15   0.00017
       role          : derived_from_anchor
       formula       : derive_r_e_geometric(e_charge=e_charge)
       intermediates : r_nu=2.81793544e-17, r_nu_over_r_e=1.00000000e-02, r_e_over_r_nu=1.00000000e+02, r_e_anchor=2.81794033e-15
-      note          : Derived via derive_r_e_geometric(e_charge=e_charge) (decadic scale step 10^-2); compared against CODATA r_e.
-S05   DERIVED       lambda_l              1.616635185e-35 m                  1.616200e-35   0.02693
+      note          : Partially derived via derive_r_e_geometric(e_charge=e_charge) (decadic scale step 10^-2); compared against reference benchmark.
+S05   DERIVED                        lambda_l              1.616635185e-35 m                  1.616200e-35   0.02693
       role          : mass_cancelled_scale
       formula       : [r_e^2 * sqrt(X_eff) / (alpha_geom * A_pi^4 * N_geom^3 * K_WC * (r_nu/(2e))^(3/2))]^2
       intermediates : r_e_from_nu=2.81793544e-15, r_e_anchor=2.81794033e-15, r_nu=2.81793544e-17, r_nu_factor=1.18007563e-26, bracket=4.02074021e-18
-      note          : Electron mass m_e cancels identically in hbar * G.
-S06   DERIVED       N_nu_statutory        3.295972676e+52 1                             -         -
+      note          : Electron mass m_e cancels identically in hbar * G; compared against reference benchmark.
+S06   DERIVED                        N_nu_statutory        3.295972676e+52 1                             -         -
       role          : derived_from_anchor
       formula       : (r_nu / (2 * lambda_l * e))^3
       intermediates : r_nu=2.81793544e-17, 2*lambda_l*e=8.78894009e-35
-      note          : Scales as L^3 for length ratio L.
-S07   DERIVED       N_nu_eff              6.247379479e+48 1                             -         -
+      note          : Derived statutory count scaling as L^3 for length ratio L.
+S07   DERIVED                        N_nu_eff              6.247379479e+48 1                             -         -
       role          : l32_coupling
       formula       : N_nu_statutory / X_eff
       intermediates : N_nu_statutory=3.29597268e+52, X_eff=5.27576832e+03
-      note          : Square root gives L^(3/2) scaling with X_eff^(-1/2) weight (no N^(2/3) projection).
-S08   DERIVED       alpha_G_geom          1.752632928e-45 1                  1.751810e-45   0.04698
+      note          : Derived effective count; square root gives L^(3/2) scaling with X_eff^(-1/2) weight (no N^(2/3) projection).
+S08   DERIVED                        alpha_G_geom          1.752632928e-45 1                  1.751810e-45   0.04698
       role          : l32_coupling
       formula       : alpha_geom / (A_pi^4 * N_geom^3 * K_WC * sqrt(N_nu_eff))
       intermediates : alpha_geom=7.29733855e-03, denom_geom=4.16364342e+42
-      note          : Dimensionless coupling; m_e and r_e cancel out.
-S09   DERIVED       alpha_G_pure_BCC      1.752632928e-45 1                  1.751810e-45   0.04698
+      note          : Derived dimensionless gravitational coupling; m_e and r_e cancel out.
+S09   DERIVED                        alpha_G_pure_BCC      1.752632928e-45 1                  1.751810e-45   0.04698
       role          : l32_coupling
       formula       : 1 / (A_pi^5 * (1 - eps_M/A_pi) * N_geom^3 * K_WC * sqrt(N_nu_eff))
       intermediates : A_pi^5=4.83257030e+10, 1 - eps_M/A_pi=9.99999698e-01, N_geom^3=4.72369709e+08, sqrt_N_nu_eff=2.49947584e+24
-      note          : Pure BCC lattice expression without alpha_geom, m_e, or r_e.
+      note          : Derived pure BCC lattice expression without alpha_geom, m_e, or r_e.
 
 ==================================================================================================
 LAYER III: EXPLICIT SI METRIC CONVERSIONS & BENCHMARKS
 ==================================================================================================
-ID    Status        Quantity                        Value Unit                        Ref     Err %
+ID    Status                         Quantity                        Value Unit                        Ref     Err %
 --------------------------------------------------------------------------------------------------
-SI01  INPUT         c0_SI                 2.997924580e+08 m s^-1                        -         -
+SI01  INPUT_SI                       c0_SI                 2.997924580e+08 m s^-1                        -         -
       role          : si_conversion_input
       formula       : exact SI speed of light in vacuum
-      note          : Exact SI definition (2019).
-SI02  INPUT         m_e_SI                9.109383702e-31 kg                            -         -
+      note          : Exact SI metric conversion (2019).
+SI02  INPUT_SI                       m_e_SI                9.109383702e-31 kg                            -         -
       role          : si_conversion_input
       formula       : CODATA electron mass
-      note          : SI mass scale for converting dimensionless/geometric ratios to SI.
-SI03  INPUT         k_B_SI                1.380649000e-23 J K^-1                        -         -
+      note          : SI mass conversion scale for expressing geometric ratios in SI kilograms.
+SI03  INPUT_SI                       k_B_SI                1.380649000e-23 J K^-1                        -         -
       role          : si_conversion_input
       formula       : exact SI Boltzmann constant
-      note          : Exact SI definition (2019).
-SI03b INPUT         T_CMB_ANCHOR          2.725500000e+00 K                             -         -
+      note          : Exact SI thermodynamic conversion (2019).
+SI03b INPUT_ANCHOR                   T_CMB_ANCHOR          2.725500000e+00 K                             -         -
       role          : anchor_input
       formula       : empirical CMB temperature anchor (COBE/FIRAS)
-      note          : Single observational anchor in the cosmological sector.
-SI04  DERIVED       hbar_geom             1.054572014e-34 J s                1.054572e-34   0.00002
+      note          : Single empirical anchor in the cosmological sector (INPUT_ANCHOR).
+SI04  DERIVED                        hbar_geom             1.054572014e-34 J s                1.054572e-34   0.00002
       role          : si_derived_scale
       formula       : (m_e * c0 * r_e) / alpha_geom
       intermediates : m_e * c0 * r_e [J*s]=7.69556901e-37, alpha_geom=7.29733855e-03
-      note          : Uses r_e derived from r_nu and alpha_geom from Layer I.
-SI05  DERIVED       G_Base                1.669009711e+15 m^3 kg^-1 s^-2                -         -
+      note          : Derived using r_e from the anchor layer and alpha_geom from Layer I.
+SI05  DERIVED                        G_Base                1.669009711e+15 m^3 kg^-1 s^-2                -         -
       role          : si_derived_scale
       formula       : (c0^2 * r_e / m_e) * (1 / A_pi) * (1 / (N_geom * A_pi))^3
       intermediates : c0^2 * r_e / m_e [m^3 kg^-1 s^-2]=2.78024743e+32, 1 / A_pi=7.29733634e-03, (1 / (N_geom * A_pi))^3=8.22642326e-16
-      note          : Base geometric gravitational factor before K_WC and sqrt(N_nu,eff) decoupling.
-SI06  DERIVED       G_EWT                 6.677438860e-11 m^3 kg^-1 s^-2     6.674305e-11   0.04695
+      note          : Derived base geometric gravitational factor before K_WC and sqrt(N_nu,eff) decoupling.
+SI06  DERIVED                        G_EWT                 6.677438860e-11 m^3 kg^-1 s^-2     6.674305e-11   0.04695
       role          : si_derived_scale
       formula       : G_Base / (K_WC * sqrt_N_nu_eff)
       intermediates : G_Base=1.66900971e+15, K_WC * sqrt_N_nu_eff=2.49947584e+25
-      note          : Composite gravitational constant output from BCC lattice and SI anchors.
-SI07  DERIVED       alpha_G_SI_check      1.752632928e-45 1                             -         -
+      note          : Derived composite gravitational constant from BCC lattice and SI conversions/anchors.
+SI07  DERIVED                        alpha_G_SI_check      1.752632928e-45 1                             -         -
       role          : si_derived_scale
       formula       : G_EWT * m_e^2 / (hbar_geom * c0)
       intermediates : G_EWT * m_e^2=5.54099695e-71, hbar_geom * c0=3.16152736e-26
-      note          : Dimensionless gravitational coupling check in SI units.
-SI08  DERIVED       lambda_l_geom         1.616635185e-35 m                  1.616200e-35   0.02693
+      note          : Derived dimensionless gravitational coupling check in SI units.
+SI08  DERIVED                        lambda_l_geom         1.616635185e-35 m                  1.616200e-35   0.02693
       role          : si_derived_scale
       formula       : sqrt(hbar_geom * G_EWT / c0^3)
       intermediates : hbar_geom * G_EWT=7.04184014e-45, c0^3=2.69440024e+25
-      note          : Planck length scale from closed Planck condition (m_e cancels identically).
-SI09  DERIVED       R_inf                 1.097368736e+07 m^-1               1.097373e+07   0.00040
+      note          : Derived Planck length scale from closed Planck condition (m_e cancels identically).
+SI09  DERIVED                        R_inf                 1.097368736e+07 m^-1               1.097373e+07   0.00040
       role          : si_derived_scale
       formula       : (alpha_geom^2 * m_e * c0) / (2 * h_geom)
       intermediates : h_geom [J*s]=6.62607138e-34, alpha_geom^2=5.32511499e-05, m_e * c0 / (2 * h_geom)=2.06074186e+11
-      note          : Rydberg constant in inverse meters using h_geom = 2 * pi * hbar_geom.
-SI10  DERIVED       a0                    5.291783259e-11 m                  5.291772e-11   0.00021
+      note          : Derived Rydberg constant in inverse meters using h_geom = 2 * pi * hbar_geom.
+SI10  DERIVED                        a0                    5.291783259e-11 m                  5.291772e-11   0.00021
       role          : si_derived_scale
       formula       : hbar_geom / (m_e * c0 * alpha_geom)
       intermediates : hbar_geom=1.05457201e-34, m_e * c0 * alpha_geom=1.99284809e-24
-      note          : Bohr radius conversion from derived hbar_geom and alpha_geom.
-SI11  DERIVED       lambda_C_reduced      3.861593397e-13 m                  3.861593e-13   0.00002
+      note          : Derived Bohr radius from hbar_geom, m_e, c0, and alpha_geom.
+SI11  DERIVED                        lambda_C_reduced      3.861593397e-13 m                  3.861593e-13   0.00002
       role          : si_derived_scale
       formula       : hbar_geom / (m_e * c0)
       intermediates : hbar_geom=1.05457201e-34, m_e * c0=2.73092453e-22
-      note          : Reduced Compton wavelength of the electron in SI units (hbar / (m_e * c0)).
-SI12  DERIVED       T_P                   1.416451261e+32 K                             -         -
+      note          : Derived reduced Compton wavelength of the electron in SI units (hbar / (m_e * c0)).
+SI12  DERIVED                        T_P                   1.416451261e+32 K                             -         -
       role          : si_derived_scale
       formula       : (1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT)
       intermediates : (m_e*c0^2)/k_B [K]=5.92989658e+09, geom_factor_eq13=2.69399180e+29, T_P_from_eq13 [K]=1.59750928e+39
-      note          : Planck temperature from closed trinity and exact SI unit conversion k_B.
-SI12b PARTIAL_DERIVED H_horizon_factor      3.158273408e+02 1                             -         -
+      note          : Derived Planck temperature from closed trinity and SI Boltzmann conversion k_B.
+SI12b PARTIAL_DERIVED                H_horizon_factor      3.158273408e+02 1                             -         -
       role          : identified
       formula       : 8 * (2 * pi)^2 = 32 * pi^2
       intermediates : 2*pi=6.28318531e+00, N_bcc=8
-      note          : Identified horizon factor from 8 BCC directions x (2*pi)^2 phase unit (phase-unit ansatz).
-SI13  DERIVED_WITH_IMPORT_INHERIT R_H                   1.382525661e+26 m                             -         -
+      note          : Partially derived / identified horizon factor from 8 BCC directions x (2*pi)^2 phase unit (phase-unit ansatz).
+SI13  DERIVED_WITH_IMPORT_INHERIT    R_H                   1.382525661e+26 m                             -         -
       role          : derived_from_anchor
       formula       : lambda_l_geom * (T_P / T_cmb)^2 / H_horizon_factor
       intermediates : R_H_naive [m]=4.36639403e+28, lambda_l_geom=1.61663518e-35, (T_P/T_cmb)^2=2.70091488e+63, H_horizon_factor=3.15827341e+02
-      note          : Derived from T_CMB_ANCHOR, T_P, lambda_l_geom, and horizon factor H_horizon_factor.
-SI12c DERIVED_WITH_IMPORT_INHERIT T_cmb_Haug_Tatum_identity    2.725500000e+00 K                  2.725500e+00   0.00000
+      note          : Derived while inheriting T_CMB_ANCHOR and partially derived H_horizon_factor.
+SI12c DERIVED_WITH_IMPORT_INHERIT    T_cmb_Haug_Tatum_identity    2.725500000e+00 K                  2.725500e+00   0.00000
       role          : imported_haug_tatum
       formula       : (T_P / (8 * pi)) * sqrt(2 * lambda_l_geom / R_H)
       intermediates : T_P=1.41645126e+32, R_H=1.38252566e+26, T_CMB_ANCHOR=2.72550000e+00
-      note          : Imported Haug & Tatum relation with 32*pi^2 = 8*(2*pi)^2; algebraically an identity for T_CMB_ANCHOR.
-SI14  DERIVED_WITH_IMPORT_INHERIT H_0                   6.691108113e+01 km s^-1 Mpc^-1                -         -
+      note          : Inherits imported Haug & Tatum relation with 32*pi^2 = 8*(2*pi)^2; algebraically an identity for T_CMB_ANCHOR.
+SI14  DERIVED_WITH_IMPORT_INHERIT    H_0                   6.691108113e+01 km s^-1 Mpc^-1                -         -
       role          : derived_from_anchor
       formula       : (c0 / R_H) * Mpc_m / 1000
       intermediates : H_0_si [1/s]=2.16844046e-18, R_H=1.38252566e+26
-      note          : Derived from R_H and c0.
-SI15  DERIVED_WITH_IMPORT_INHERIT S_horizon            2.297588356e+122 1                             -         -
+      note          : Derived from R_H and c0; inherits T_CMB_ANCHOR dependency through R_H.
+SI15  DERIVED_WITH_IMPORT_INHERIT    S_horizon            2.297588356e+122 1                             -         -
       role          : derived_from_anchor
       formula       : pi * (R_H / lambda_l_geom)^2
       intermediates : R_H / lambda_l_geom=8.55187165e+60
-      note          : Bekenstein-Hawking horizon entropy ratio derived from R_H and lambda_l_geom.
-SI16  DERIVED_WITH_IMPORT_INHERIT Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
+      note          : Bekenstein-Hawking horizon entropy ratio derived from R_H and lambda_l_geom; inherits T_CMB_ANCHOR through R_H.
+SI16  DERIVED_WITH_IMPORT_INHERIT    Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
       role          : derived_from_anchor
       formula       : rho_gamma / rho_crit
       intermediates : rho_gamma [J/m^3]=4.17479859e-14, rho_crit [J/m^3]=7.55453755e-10
-      note          : Derived radiation density ratio using T_CMB_ANCHOR, H_0, and G_EWT.
-SI17  PARTIAL_DERIVED Omega_vac             6.897488579e-01 1                             -         -
+      note          : Derived radiation density ratio using T_CMB_ANCHOR, H_0, and G_EWT; inherits T_CMB_ANCHOR.
+SI17  PARTIAL_DERIVED                Omega_vac             6.897488579e-01 1                             -         -
       role          : identified
       formula       : eta_BCC * (1 + pi^6 * (eps_M / (2*sqrt(2))))
       intermediates : eta_BCC=6.80174762e-01, C_local=1.46412461e-05, C_gap=1.01407594e+00
-      note          : Identified vacuum fraction: product composition rule and neutral pi^6 gap operator are model identifications.
-SI18  DERIVED_WITH_IMPORT_INHERIT Lambda_vac            1.082594566e-52 m^-2                          -         -
+      note          : Partially derived / identified vacuum fraction: product composition rule and neutral pi^6 gap operator are model identifications.
+SI18  DERIVED_WITH_IMPORT_INHERIT    Lambda_vac            1.082594566e-52 m^-2                          -         -
       role          : derived_from_anchor
       formula       : Omega_vac * (3 * H_0_si^2 / c0^2)
       intermediates : Omega_vac=6.89748858e-01, Lambda_dS [m^-2]=1.56954891e-52

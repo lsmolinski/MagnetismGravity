@@ -10,6 +10,16 @@ Leaves existing scripts untouched and exposes three cleanly separated layers:
                        and structural length scales (r_nu, r_e, lambda_l).
 3. si_conversion   : Explicit multiplication by SI metric conversions
                        (c0, m_e, k_B) and external benchmark comparison.
+
+Status dictionary:
+- INPUT_ANCHOR                : Primary empirical anchor setting physical scale.
+- INPUT_SI                    : Exact or definitional SI unit conversion factor.
+- INPUT_TEST_REF              : External reference benchmark used for consistency checks.
+- BCC_GEOMETRY                : Pure, parameter-free BCC vacuum lattice geometry.
+- DERIVED                     : Deterministically derived quantity within the model chain.
+- PARTIAL_DERIVED             : Partially derived or structurally identified quantity.
+- DERIVED_WITH_IMPORT_INHERIT : Derived quantity inheriting an external anchor/relation.
+- LEGACY_EWT_INPUT            : Baseline/legacy EWT or diagnostic reference quantity.
 """
 
 from __future__ import annotations
@@ -40,18 +50,18 @@ BCC_IDEAL_PROJECTION_LP: float = 2.0 / SQRT3
 NEUTRINO_TO_ELECTRON_EXPONENT: int = -2   # r_nu / r_e = 10^-2 (r_e / r_nu = 10^2)
 
 # SI metric unit conversions & empirical anchors (CODATA 2022 / COBE)
-C0: float = 299_792_458.0                 # [m/s] space-time metric conversion
-K_B: float = 1.380649e-23                 # [J/K] thermodynamic conversion
-M_E: float = 9.1093837015e-31             # [kg] mass-scale conversion
-E_CHARGE_ANCHOR: float = 1.602176634e-19  # [m] elementary charge wave amplitude
+C0: float = 299_792_458.0                 # [m/s] space-time metric conversion (INPUT_SI)
+K_B: float = 1.380649e-23                 # [J/K] thermodynamic conversion (INPUT_SI)
+M_E: float = 9.1093837015e-31             # [kg] mass-scale conversion (INPUT_SI)
+E_CHARGE_ANCHOR: float = 1.602176634e-19  # [m] elementary charge wave amplitude (INPUT_ANCHOR)
 R_E_ANCHOR: float = 2.8179403262e-15      # [m] classical electron radius scale
-T_CMB_ANCHOR: float = 2.7255              # [K] present CMB temperature (COBE/FIRAS)
+T_CMB_ANCHOR: float = 2.7255              # [K] present CMB temperature (COBE/FIRAS) (INPUT_ANCHOR)
 
 C0_SI: float = C0                         # [m s^-1] exact SI 2019
 KB_SI: float = K_B                        # [J K^-1] exact SI 2019
 MPC_TO_M: float = 3.0856775814913673e22
 
-# External reference benchmarks (never used as model inputs)
+# External reference benchmarks (INPUT_TEST_REF; never used as model inputs)
 REF_M_E: float = M_E                      # [kg]
 REF_HBAR: float = 1.054571817e-34         # [J s] CODATA 2022
 REF_ALPHA_INV: float = 137.035999084
@@ -70,7 +80,7 @@ REF_T_CMB: float = T_CMB_ANCHOR           # [K] (COBE/FIRAS)
 class DerivationStep:
     step_id: str
     layer: str          # "zero_param_geom" | "anchor_scale" | "si_conversion"
-    status: str         # "BCC_GEOMETRY" | "INPUT" | "DERIVED" | "PARTIAL_DERIVED" | "DERIVED_WITH_IMPORT_INHERIT"
+    status: str         # "INPUT_ANCHOR" | "INPUT_SI" | "INPUT_TEST_REF" | "BCC_GEOMETRY" | "DERIVED" | "PARTIAL_DERIVED" | "DERIVED_WITH_IMPORT_INHERIT" | "LEGACY_EWT_INPUT"
     role: str           # epistemic / structural role in the trace
     name: str
     formula: str
@@ -157,7 +167,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
             "S_cone": s_cone,
             "S_total": s_total,
         },
-        note="Purely geometric core of inverse fine-structure constant.",
+        note="Purely geometric core of inverse fine-structure constant (DERIVED from unit geometry).",
     )
 
     # Step 2: BCC packing fraction, impedance, effective stiffness & magnetic deficit
@@ -168,6 +178,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         "eta_BCC",
         "sqrt(3) * pi / 8",
         BCC_PACKING_FRACTION,
+        note="Pure BCC packing fraction without empirical inputs.",
     )
     n_ideal = record(
         "Z03",
@@ -176,6 +187,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         "N_ideal",
         "8 * pi^4",
         8.0 * (PI**4),
+        note="Ideal BCC geometric shell count without empirical inputs.",
     )
     zeta = record(
         "Z04",
@@ -185,6 +197,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         "(1 - eta_BCC) / (eta_BCC * N_ideal)",
         (1.0 - eta) / (eta * n_ideal),
         intermediates={"1 - eta_BCC": 1.0 - eta, "eta_BCC * N_ideal": eta * n_ideal},
+        note="Derived lattice impedance from eta_BCC and N_ideal.",
     )
     n_geom = record(
         "Z05",
@@ -194,6 +207,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         "N_ideal * (1 - zeta)",
         n_ideal * (1.0 - zeta),
         intermediates={"N_ideal": n_ideal, "1 - zeta": 1.0 - zeta},
+        note="Derived geometric effective count from N_ideal and zeta.",
     )
     eps_m = record(
         "Z06",
@@ -216,6 +230,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         a_pi - eps_m,
         intermediates={"A_pi": a_pi, "eps_M": eps_m},
         ref=REF_ALPHA_INV,
+        note="Derived inverse fine-structure constant compared against external reference benchmark.",
     )
     alpha_geom = record(
         "Z08",
@@ -226,6 +241,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         1.0 / alpha_inv,
         intermediates={"alpha_inv_geom": alpha_inv},
         ref=1.0 / REF_ALPHA_INV,
+        note="Derived fine-structure constant compared against external reference benchmark.",
     )
 
     # Step 4: Neutrino geometric fixed point g_v and scaling factor S_tot
@@ -259,6 +275,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
             "root_plus": root_plus,
             "root_minus": root_minus,
         },
+        note="Derived fixed-point root in (0, 1) from the S_tot consistency equation.",
     )
     delta_imp = (1.0 - g_v) * (SQRT2 - 1.0)
     s_tot = record(
@@ -269,6 +286,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         "S_proj + e + (1 - g_v)*(sqrt(2) - 1)",
         s_proj + s_exp + delta_imp,
         intermediates={"S_proj": s_proj, "S_exp": s_exp, "delta_imp": delta_imp},
+        note="Derived total scaling factor from S_proj, e, and g_v.",
     )
 
     # Step 4b: Decadic scale factor 10^2 between electron core and neutrino baseline
@@ -281,7 +299,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         compute_neutrino_electron_scale(),
         intermediates={"r_nu_over_r_e": 1.0 / compute_neutrino_electron_scale()},
         note=(
-            "Decadic scale ratio r_e / r_nu = 10^2 (r_nu / r_e = 10^-2); "
+            "Partially derived / identified decadic scale ratio r_e / r_nu = 10^2 (r_nu / r_e = 10^-2); "
             "see manuscript section 'Discrete Resonance Labels of the BCC Lattice'."
         ),
     )
@@ -300,7 +318,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
             "r_nu_over_r_e": r_nu_over_r_e,
             "S_tot": s_tot,
         },
-        note="Dimensionless amplitude ratio in natural units (r_e = 1, c = 1, m_e = 1).",
+        note="Partially derived dimensionless amplitude ratio in natural units (r_e = 1, c = 1, m_e = 1); inherits r_nu / r_e.",
     )
     c_unif = record(
         "Z12",
@@ -314,6 +332,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
             "alpha_geom/(pi*L_p)": alpha_geom / (PI * BCC_IDEAL_PROJECTION_LP),
             "L_p_geom": BCC_IDEAL_PROJECTION_LP,
         },
+        note="Derived unified coupling factor from BCC wave centres, ideal projection, and alpha_geom.",
     )
     x_eff = record(
         "Z13",
@@ -323,6 +342,7 @@ def run_zero_param_layer() -> tuple[list[DerivationStep], dict[str, float]]:
         "A_pi * 3 * K_WC * sqrt(2) / C_Unif",
         (a_pi * 3.0 * BCC_WAVE_CENTRES * SQRT2) / c_unif,
         intermediates={"numerator": a_pi * 3.0 * BCC_WAVE_CENTRES * SQRT2, "C_Unif": c_unif},
+        note="Derived effective dilution factor from A_pi, K_WC, and C_Unif.",
     )
 
     state = {
@@ -398,13 +418,13 @@ def run_anchor_scale_layer(
 
     record(
         "S01",
-        "INPUT",
+        "INPUT_ANCHOR",
         "anchor_input",
         "e_charge",
         "empirical amplitude anchor",
         e_charge,
         "m",
-        note="Sole empirical amplitude anchor setting absolute lattice length scale.",
+        note="Sole empirical amplitude anchor setting absolute lattice length scale (INPUT_ANCHOR).",
     )
     q_p = record(
         "S02",
@@ -415,6 +435,7 @@ def run_anchor_scale_layer(
         e_charge / math.sqrt(alpha_geom),
         "m",
         intermediates={"e_charge": e_charge, "sqrt_alpha_geom": math.sqrt(alpha_geom)},
+        note="Derived Planck charge amplitude from e_charge anchor and alpha_geom.",
     )
     r_nu = record(
         "S03",
@@ -425,6 +446,7 @@ def run_anchor_scale_layer(
         q_p * s_tot,
         "m",
         intermediates={"q_P": q_p, "S_tot": s_tot},
+        note="Derived neutrino radius scale from q_P and S_tot.",
     )
     r_e_geom_val = derive_r_e_geometric(e_charge=e_charge)
     r_e_struct = record(
@@ -442,7 +464,7 @@ def run_anchor_scale_layer(
             "r_e_anchor": r_e_anchor,
         },
         ref=r_e_anchor,
-        note="Derived via derive_r_e_geometric(e_charge=e_charge) (decadic scale step 10^-2); compared against CODATA r_e.",
+        note="Partially derived via derive_r_e_geometric(e_charge=e_charge) (decadic scale step 10^-2); compared against reference benchmark.",
     )
 
     # Analytic mass-cancelled fundamental EMC length lambda_l
@@ -466,7 +488,7 @@ def run_anchor_scale_layer(
             "bracket": bracket,
         },
         ref=REF_LAMBDA_L,
-        note="Electron mass m_e cancels identically in hbar * G.",
+        note="Electron mass m_e cancels identically in hbar * G; compared against reference benchmark.",
     )
 
     n_nu_stat = record(
@@ -478,7 +500,7 @@ def run_anchor_scale_layer(
         (r_nu / (2.0 * lambda_l * EULER)) ** 3,
         "1",
         intermediates={"r_nu": r_nu, "2*lambda_l*e": 2.0 * lambda_l * EULER},
-        note="Scales as L^3 for length ratio L.",
+        note="Derived statutory count scaling as L^3 for length ratio L.",
     )
     n_nu_eff = record(
         "S07",
@@ -489,7 +511,7 @@ def run_anchor_scale_layer(
         n_nu_stat / x_eff,
         "1",
         intermediates={"N_nu_statutory": n_nu_stat, "X_eff": x_eff},
-        note="Square root gives L^(3/2) scaling with X_eff^(-1/2) weight (no N^(2/3) projection).",
+        note="Derived effective count; square root gives L^(3/2) scaling with X_eff^(-1/2) weight (no N^(2/3) projection).",
     )
     geom["sqrt_N_nu_eff"] = math.sqrt(n_nu_eff)
 
@@ -505,7 +527,7 @@ def run_anchor_scale_layer(
         "1",
         intermediates={"alpha_geom": alpha_geom, "denom_geom": denom_geom},
         ref=REF_ALPHA_G,
-        note="Dimensionless coupling; m_e and r_e cancel out.",
+        note="Derived dimensionless gravitational coupling; m_e and r_e cancel out.",
     )
     alpha_g_pure_bcc = record(
         "S09",
@@ -522,7 +544,7 @@ def run_anchor_scale_layer(
             "sqrt_N_nu_eff": math.sqrt(n_nu_eff),
         },
         ref=REF_ALPHA_G,
-        note="Pure BCC lattice expression without alpha_geom, m_e, or r_e.",
+        note="Derived pure BCC lattice expression without alpha_geom, m_e, or r_e.",
     )
 
     state = {
@@ -553,10 +575,10 @@ def run_si_conversion_layer(
 ) -> tuple[list[DerivationStep], dict[str, float]]:
     """
     Layer III: SI conversion and cosmological chain.
-    - Explicit SI inputs and T_CMB_ANCHOR are marked as INPUT / anchor_input.
+    - Explicit SI conversions are marked as INPUT_SI; T_CMB_ANCHOR is marked as INPUT_ANCHOR.
     - Derived scales and cosmological predictions using T_CMB_ANCHOR are separated
-      from identified constructs (e.g. H_horizon_factor, Omega_vac) and imported
-      relations (T_cmb_Haug_Tatum_identity).
+      from partially derived / identified constructs (e.g. H_horizon_factor, Omega_vac)
+      and quantities inheriting external imports/anchors (DERIVED_WITH_IMPORT_INHERIT).
     """
     steps: list[DerivationStep] = []
 
@@ -592,43 +614,43 @@ def run_si_conversion_layer(
 
     c0 = record(
         "SI01",
-        "INPUT",
+        "INPUT_SI",
         "si_conversion_input",
         "c0_SI",
         "exact SI speed of light in vacuum",
         C0_SI,
         "m s^-1",
-        note="Exact SI definition (2019).",
+        note="Exact SI metric conversion (2019).",
     )
     m_e = record(
         "SI02",
-        "INPUT",
+        "INPUT_SI",
         "si_conversion_input",
         "m_e_SI",
         "CODATA electron mass",
         REF_M_E,
         "kg",
-        note="SI mass scale for converting dimensionless/geometric ratios to SI.",
+        note="SI mass conversion scale for expressing geometric ratios in SI kilograms.",
     )
     k_b = record(
         "SI03",
-        "INPUT",
+        "INPUT_SI",
         "si_conversion_input",
         "k_B_SI",
         "exact SI Boltzmann constant",
         KB_SI,
         "J K^-1",
-        note="Exact SI definition (2019).",
+        note="Exact SI thermodynamic conversion (2019).",
     )
     record(
         "SI03b",
-        "INPUT",
+        "INPUT_ANCHOR",
         "anchor_input",
         "T_CMB_ANCHOR",
         "empirical CMB temperature anchor (COBE/FIRAS)",
         t_cmb,
         "K",
-        note="Single observational anchor in the cosmological sector.",
+        note="Single empirical anchor in the cosmological sector (INPUT_ANCHOR).",
     )
 
     alpha_geom = geom["alpha_geom"]
@@ -652,7 +674,7 @@ def run_si_conversion_layer(
             "alpha_geom": alpha_geom,
         },
         ref=REF_HBAR,
-        note="Uses r_e derived from r_nu and alpha_geom from Layer I.",
+        note="Derived using r_e from the anchor layer and alpha_geom from Layer I.",
     )
     g_base = record(
         "SI05",
@@ -667,7 +689,7 @@ def run_si_conversion_layer(
             "1 / A_pi": 1.0 / a_pi,
             "(1 / (N_geom * A_pi))^3": (1.0 / (n_geom * a_pi)) ** 3,
         },
-        note="Base geometric gravitational factor before K_WC and sqrt(N_nu,eff) decoupling.",
+        note="Derived base geometric gravitational factor before K_WC and sqrt(N_nu,eff) decoupling.",
     )
     g_ewt = record(
         "SI06",
@@ -682,7 +704,7 @@ def run_si_conversion_layer(
             "K_WC * sqrt_N_nu_eff": k_wc * sqrt_n_nu,
         },
         ref=REF_G,
-        note="Composite gravitational constant output from BCC lattice and SI anchors.",
+        note="Derived composite gravitational constant from BCC lattice and SI conversions/anchors.",
     )
     alpha_g_si_check = record(
         "SI07",
@@ -696,7 +718,7 @@ def run_si_conversion_layer(
             "G_EWT * m_e^2": g_ewt * (m_e**2),
             "hbar_geom * c0": hbar_geom * c0,
         },
-        note="Dimensionless gravitational coupling check in SI units.",
+        note="Derived dimensionless gravitational coupling check in SI units.",
     )
     lambda_l_geom = record(
         "SI08",
@@ -711,7 +733,7 @@ def run_si_conversion_layer(
             "c0^3": c0**3,
         },
         ref=REF_LAMBDA_L,
-        note="Planck length scale from closed Planck condition (m_e cancels identically).",
+        note="Derived Planck length scale from closed Planck condition (m_e cancels identically).",
     )
     h_geom = 2.0 * PI * hbar_geom
     r_inf = record(
@@ -728,7 +750,7 @@ def run_si_conversion_layer(
             "m_e * c0 / (2 * h_geom)": (m_e * c0) / (2.0 * h_geom),
         },
         ref=REF_R_INF,
-        note="Rydberg constant in inverse meters using h_geom = 2 * pi * hbar_geom.",
+        note="Derived Rydberg constant in inverse meters using h_geom = 2 * pi * hbar_geom.",
     )
     a0 = record(
         "SI10",
@@ -743,7 +765,7 @@ def run_si_conversion_layer(
             "m_e * c0 * alpha_geom": m_e * c0 * alpha_geom,
         },
         ref=REF_A0,
-        note="Bohr radius conversion from derived hbar_geom and alpha_geom.",
+        note="Derived Bohr radius from hbar_geom, m_e, c0, and alpha_geom.",
     )
     lambda_c = record(
         "SI11",
@@ -758,7 +780,7 @@ def run_si_conversion_layer(
             "m_e * c0": m_e * c0,
         },
         ref=REF_LAMBDA_C_REDUCED,
-        note="Reduced Compton wavelength of the electron in SI units (hbar / (m_e * c0)).",
+        note="Derived reduced Compton wavelength of the electron in SI units (hbar / (m_e * c0)).",
     )
     t_p_rest_k = (m_e * (c0**2)) / k_b
     t_p_geom_factor = math.sqrt((alpha_geom / anchor["alpha_g_anchor"]) * (anchor["r_nu_over_lambda_l"] * r_nu_over_r_e))
@@ -775,7 +797,7 @@ def run_si_conversion_layer(
             "geom_factor_eq13": t_p_geom_factor,
             "T_P_from_eq13 [K]": t_p_rest_k * t_p_geom_factor,
         },
-        note="Planck temperature from closed trinity and exact SI unit conversion k_B.",
+        note="Derived Planck temperature from closed trinity and SI Boltzmann conversion k_B.",
     )
 
     h_horizon = record(
@@ -787,7 +809,7 @@ def run_si_conversion_layer(
         8.0 * ((2.0 * PI) ** 2),
         "1",
         intermediates={"2*pi": 2.0 * PI, "N_bcc": BCC_NEIGHBOURS},
-        note="Identified horizon factor from 8 BCC directions x (2*pi)^2 phase unit (phase-unit ansatz).",
+        note="Partially derived / identified horizon factor from 8 BCC directions x (2*pi)^2 phase unit (phase-unit ansatz).",
     )
     r_h_naive = lambda_l_geom * ((t_p / t_cmb) ** 2)
     r_h = record(
@@ -804,7 +826,7 @@ def run_si_conversion_layer(
             "(T_P/T_cmb)^2": (t_p / t_cmb) ** 2,
             "H_horizon_factor": h_horizon,
         },
-        note="Derived from T_CMB_ANCHOR, T_P, lambda_l_geom, and horizon factor H_horizon_factor.",
+        note="Derived while inheriting T_CMB_ANCHOR and partially derived H_horizon_factor.",
     )
     t_cmb_haug_check = record(
         "SI12c",
@@ -816,7 +838,7 @@ def run_si_conversion_layer(
         "K",
         intermediates={"T_P": t_p, "R_H": r_h, "T_CMB_ANCHOR": t_cmb},
         ref=t_cmb,
-        note="Imported Haug & Tatum relation with 32*pi^2 = 8*(2*pi)^2; algebraically an identity for T_CMB_ANCHOR.",
+        note="Inherits imported Haug & Tatum relation with 32*pi^2 = 8*(2*pi)^2; algebraically an identity for T_CMB_ANCHOR.",
     )
     h_0_si = c0 / r_h
     h_0 = record(
@@ -828,7 +850,7 @@ def run_si_conversion_layer(
         h_0_si * MPC_TO_M / 1000.0,
         "km s^-1 Mpc^-1",
         intermediates={"H_0_si [1/s]": h_0_si, "R_H": r_h},
-        note="Derived from R_H and c0.",
+        note="Derived from R_H and c0; inherits T_CMB_ANCHOR dependency through R_H.",
     )
     s_horizon = record(
         "SI15",
@@ -839,7 +861,7 @@ def run_si_conversion_layer(
         PI * ((r_h / lambda_l_geom) ** 2),
         "1",
         intermediates={"R_H / lambda_l_geom": r_h / lambda_l_geom},
-        note="Bekenstein-Hawking horizon entropy ratio derived from R_H and lambda_l_geom.",
+        note="Bekenstein-Hawking horizon entropy ratio derived from R_H and lambda_l_geom; inherits T_CMB_ANCHOR through R_H.",
     )
     rho_gamma = ((PI**2) * (k_b**4) / (15.0 * (hbar_geom**3) * (c0**3))) * (t_cmb**4)
     rho_crit = (3.0 * (h_0_si**2) * (c0**2)) / (8.0 * PI * g_ewt)
@@ -853,7 +875,7 @@ def run_si_conversion_layer(
         "1",
         intermediates={"rho_gamma [J/m^3]": rho_gamma, "rho_crit [J/m^3]": rho_crit},
         ref=REF_OMEGA_GAMMA,
-        note="Derived radiation density ratio using T_CMB_ANCHOR, H_0, and G_EWT.",
+        note="Derived radiation density ratio using T_CMB_ANCHOR, H_0, and G_EWT; inherits T_CMB_ANCHOR.",
     )
 
     c_local = geom["eps_M"] / (2.0 * SQRT2)
@@ -871,7 +893,7 @@ def run_si_conversion_layer(
             "C_local": c_local,
             "C_gap": c_gap,
         },
-        note="Identified vacuum fraction: product composition rule and neutral pi^6 gap operator are model identifications.",
+        note="Partially derived / identified vacuum fraction: product composition rule and neutral pi^6 gap operator are model identifications.",
     )
     lambda_ds = (3.0 * (h_0_si**2)) / (c0**2)
     lambda_vac = record(
@@ -935,13 +957,13 @@ def print_trace(steps: list[DerivationStep], show_intermediates: bool = True) ->
             print("\n" + "=" * 98)
             print(layer_titles[current_layer])
             print("=" * 98)
-            print(f"{'ID':<5} {'Status':<13} {'Quantity':<18} {'Value':>18} {'Unit':<16} {'Ref':>14} {'Err %':>9}")
+            print(f"{'ID':<5} {'Status':<30} {'Quantity':<18} {'Value':>18} {'Unit':<16} {'Ref':>14} {'Err %':>9}")
             print("-" * 98)
 
         ref_str = f"{s.ref_value:.6e}" if s.ref_value is not None else "-"
         err_str = f"{s.rel_err_pct:.5f}" if s.rel_err_pct is not None else "-"
         print(
-            f"{s.step_id:<5} {s.status:<13} {s.name:<18} {s.value:18.9e} "
+            f"{s.step_id:<5} {s.status:<30} {s.name:<18} {s.value:18.9e} "
             f"{s.unit:<16} {ref_str:>14} {err_str:>9}"
         )
         if show_intermediates:
