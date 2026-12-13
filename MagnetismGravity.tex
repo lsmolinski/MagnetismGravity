@@ -678,7 +678,7 @@ The highest rung of the geometric ladder, $\pi^7$, is associated with the charge
 
 A purely charged vertex (for example, a hypothetical $W$--$W$ interaction) would use the $\pi^7$ rung directly. The physical $W$--$Z$ vertex is however \emph{mixed}: one charged and one neutral soliton participate. The relevant operator is therefore the parallel-impedance combination of the $\pi^6$ and $\pi^7$ rungs, derived in Section~\ref{sec:mixed_wz_vertex}, which yields $M_W \approx 80.379$~GeV.
 
-\subsubsection{The Mixed $W$--$Z$ Vertex: Harmonic Operator}
+\subsubsection{The Mixed $W$--$Z$ Vertex: Parallel-Impedance Operator}
 \label{sec:mixed_wz_vertex}
 
 The $W$--$Z$ vertex is not a pure rung of the geometric ladder. One
@@ -688,7 +688,7 @@ neutral ($Z^0$, six degrees of freedom). The pure rungs $\pi^6$
 (Section~\ref{sec:dimensional_hierarchy}, neutral) and $\pi^7$
 (charged) describe, respectively, purely neutral and purely charged
 interactions. The mixed $W$--$Z$ vertex requires an operator that
-interpolates between them.
+combines the two rungs rather than selecting one of them.
 
 Two limiting cases constrain the required form. If the charged
 channel decouples (a hypothetical neutral $W$), the operator must
@@ -702,15 +702,38 @@ three elementary combinations of $\pi^6$ and $\pi^7$, only the
 	\approx 729.26
 	\label{eq:mixed_operator}
 \end{equation}
-satisfies both limits. This is a mathematical property of the
-functional form --- a uniqueness criterion among simple
-parameter-free combinations --- not a statement about a physical
-process: $\pi^6 \approx 961.39$ and $\pi^7 \approx 3020.29$ are fixed
-values determined by the BCC coordination number, and the limit is
-taken on the effective impedance, not on the rung number. The
-arithmetic mean $(\pi^6+\pi^7)/2$ and the geometric mean
-$\sqrt{\pi^6\pi^7}$ do not satisfy both limits and cannot interpolate
-the two pure cases.
+satisfies both limits. It is not an interpolation between $\pi^6$ and
+$\pi^7$: since $\pi^6 \approx 961.39$ and $\pi^7 \approx 3020.29$, the
+parallel combination is strictly smaller than $\min(\pi^6,\pi^7)$ and
+lies below both rungs rather than between them. The physical picture is
+that the two channels of unequal impedance share the vertex as parallel
+conductances, so the effective impedance is always below the pure
+neutral value; the limit is taken on the effective impedance, not on
+the rung number. The arithmetic mean $(\pi^6+\pi^7)/2$ and the
+geometric mean $\sqrt{\pi^6\pi^7}$ do not have these limits and
+therefore cannot represent the mixed vertex.
+
+
+The two decoupling limits alone do not single out
+Eq.~\eqref{eq:mixed_operator}: any $L^p$ parallel combination
+$(a^{-p} + b^{-p})^{-1/p}$ with $p > 0$ has the same limits. The
+$p = 1$ choice of Eq.~\eqref{eq:mixed_operator} is adopted because it
+is the standard parallel combination in physics and the simplest
+parameter-free form with the correct limits; the choice of $p$ is a
+methodologically motivated ansatz, not a first-principles derivation,
+and the microscopic dynamics that would fix $p$ is open.
+
+\paragraph{Why identical-channel vertices do not use the parallel rule.}
+A vertex in which both solitons are neutral ($Z$--$Z$, $Z$--$H$) is a
+single-channel object: both solitons engage the same neutral $\pi^6$
+rung, so there is only one impedance at the vertex. The parallel rule
+applies only when two distinct rungs share the vertex. For an
+identical-channel vertex the operator is the single-rung value itself,
+not its parallel combination with itself:
+$$
+C_{\text{gap}}^{\text{neutral}} = 1 + \pi^6 \, C_{\text{local}},
+$$
+with no division by two.
 
 The parallel-impedance form is also the standard combination for parallel
 channels in physics (parallel resistance, series capacitance, reduced
@@ -737,6 +760,39 @@ and the $W$-boson mass prediction becomes
 	}
 	\label{eq:w_mass_mixed}
 \end{equation}
+
+
+\paragraph{Scheme choice and numerical proximity to the scheme-conversion factor.}
+Equation~\eqref{eq:w_mass_mixed} uses the $\overline{\text{MS}}$
+running angle $\sin^2\theta_W^{\overline{\text{MS}}}(M_Z) = 0.23122$.
+The on-shell angle is $\sin^2\theta_W^{\text{OS}} \equiv 1 - M_W^2/M_Z^2
+\approx 0.22305$, so the ratio
+$(1-\sin^2\theta_W^{\text{OS}})/(1-\sin^2\theta_W^{\overline{\text{MS}}})
+\approx 1.0106$ sits in the same numerical slot as
+$C_{\text{gap}}^{\text{mixed}} \approx 1.0107$. The two agree at the
+$10^{-4}$ level in the correction, which is a known feature of the
+construction and deserves an explicit statement. Two readings are
+logically available. Under reading~(i), $C_{\text{gap}}^{\text{mixed}}$
+is fixed by the BCC geometry and is independent of the electroweak
+sector; its numerical proximity to the $\overline{\text{MS}}$-to-on-shell
+conversion is then an indirect prediction of the scheme-conversion
+factor, and the $M_W$ value of Eq.~\eqref{eq:w_mass_mixed} is a genuine
+geometric output. Under reading~(ii), $C_{\text{gap}}^{\text{mixed}}$
+absorbs the scheme conversion, and Eq.~\eqref{eq:w_mass_mixed} reduces
+to the on-shell definition
+$\sin^2\theta_W^{\text{OS}} = 1 - M_W^2/M_Z^2$, which is tautological.
+The framework adopts reading~(i): $C_{\text{gap}}^{\text{mixed}} =
+1 + O_{\text{mixed}}\, C_{\text{local}}$ is computed from BCC
+parameters alone and is not adjusted. The choice of
+$\overline{\text{MS}}$ input is also deliberate: an on-shell angle
+would be circular by construction, whereas $\overline{\text{MS}}$ is a
+running QFT parameter external to $M_W$ and provides an independent
+anchor. The residual difference between the two quantities lies well
+below the $\pm 10$--$15$~MeV theoretical uncertainty on the SM indirect
+fit, so the present data cannot distinguish readings~(i) and~(ii) at
+the current precision. The same qualification is stated in
+Section~\ref{sec:lock_in_test}, where the $\sin^2\theta_W$ sector is
+classified as WEAK for this reason.
 
 Table~\ref{tab:mw_comparison} compares this prediction with current
 experimental benchmarks. The prediction lies within $2\sigma$ of the
