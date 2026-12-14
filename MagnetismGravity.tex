@@ -847,16 +847,22 @@ The EWT mixed-operator prediction is $M_W = 80.379$~GeV, and the
 SM indirect electroweak fit predicts $M_W^{\text{SM}} = 80.353 \pm
 0.006$~GeV (PDG 2024). The two predictions differ by $26$~MeV.
 
-This difference should be interpreted with care. The SM uncertainty
-of $\pm 6$~MeV reflects only the propagation of input-parameter
-uncertainties ($M_Z$, $m_t$, $m_H$, $\alpha_s$, HVP); it does not
-include the theoretical uncertainty from truncating the perturbative
-series at two loops, the scheme-conversion uncertainty between
-different renormalization schemes, or the model-dependence of the
-hadronic vacuum polarization. Published estimates of the full
-theoretical uncertainty on the SM indirect fit are in the range
-$\pm 10$--$15$~MeV. At this level, the EWT-SM difference of $26$~MeV
-corresponds to approximately $2\sigma$, not $4.3\sigma$.
+This difference should be interpreted with care. The $\pm 6$~MeV
+uncertainty on the SM indirect fit is not purely parametric: it already
+includes an estimated $\sim 4$~MeV intrinsic theory uncertainty from
+missing higher-order corrections, combined with the parametric
+propagation. The residual difference between EWT and the SM central
+value is therefore $\approx 2\sigma$ at the current precision, not
+$4.3\sigma$. This is a quantitative statement about the present data,
+not a claim that the EWT operator is theoretically equivalent to the SM
+calculation. The SM prediction is a systematic perturbative expansion in
+the electroweak coupling, truncated at a known order; the EWT operator
+$O_{\text{mixed}}$ is a methodologically motivated algebraic ansatz
+whose decoupling limits are exact but whose derivation from BCC lattice
+dynamics is open (Section~\ref{sec:mixed_wz_vertex}). The two
+constructions sit at different levels of theoretical maturity. The
+numerical proximity of the central values is therefore a consistency
+observation, not a derivation of one from the other.
 
 Both predictions are ansatz-based. The SM calculation uses a
 truncated perturbative expansion in a chosen renormalization scheme,
@@ -1488,7 +1494,7 @@ Under standard conditions, the Neutrino is confirmed to possess non-zero mass (e
 	
 	\item \textbf{Charge:} The Soliton's charge is \textbf{considered effectively zero} (\(\approx 0\)).
 	
-	\item \textbf{Magnetism and \(\epsilon_{M}\):} The global magnetic deficit \(\epsilon_M\) is fixed by the BCC lattice geometry and does not vanish for the neutrino. However, because the neutrino carries no charge and no spin, it does not generate the local magnetic torque that compresses charged leptons. As a result, the neutrino exhibits only a negligible local magnetic response, even though a tiny moment \(\mu_{\nu} \neq 0\) is not excluded.
+	\item \textbf{Magnetism and \(\epsilon_{M}\):} The global magnetic deficit \(\epsilon_M\) is fixed by the BCC lattice geometry and does not vanish for the neutrino. The neutrino is a spin-\(1/2\) fermion, but it carries no electric charge. Because the local magnetic torque that compresses charged leptons is sourced by electric charge, the neutrino does not generate that torque: its spin is present, but it does not couple to the lattice through a classical magnetic moment. As a result, the neutrino exhibits only a negligible local magnetic response, even though a tiny moment \(\mu_{\nu} \neq 0\) (induced at loop level) is not excluded.
 \end{itemize}
 
 \subsection{Extreme Conditions: Wave Center in a Geometric Black Hole (GBH)}
@@ -1663,7 +1669,7 @@ reproduces the \(10^{10}\) scaling expected from the step between the neutrino b
 
 The magnetic deficit \(\epsilon_M\) is a global topological property of the BCC lattice and does not vanish for any soliton. What differs between the neutrino and charged leptons is the local magnetic response.
 
-The neutrino carries no charge and no spin; it therefore generates no local magnetic torque. Consequently, its soliton relaxes to the natural radius \(r_\nu\) given by Eq.~\eqref{eq:r_nu_geom}.
+The neutrino carries no electric charge; because the local magnetic torque is sourced by electric charge, it therefore generates no local magnetic torque, even though its spin-\(1/2\) is present. Consequently, its soliton relaxes to the natural radius \(r_\nu\) given by Eq.~\eqref{eq:r_nu_geom}.
 
 For the electron, the local magnetic response compresses the soliton below this relaxed state. The factor \(g_v\) measures exactly this difference: it is the ratio between the relaxed neutrino radius and the compressed wavelength that would follow from the simple wave constants. The global \(\epsilon_M\) remains unchanged; it is the local magnetic compression that differs between particles.
 
@@ -2088,7 +2094,7 @@ LaFrenière~\cite{LaFreniere2000} for standing waves in a material medium.
 Neither individual Doppler wavelength follows $1/\gamma$ on its own; the
 factor $1/\gamma$ arises specifically from the ratio
 $\lambda_{\mathrm{gm}}/\lambda_{\mathrm{am}}$, which is consistent with a
-moving clock's oscillation period dilating as $T' = \gamma T_0$ (observed
+moving clock's oscillation period dilatinThis difference should be interpreted with care
 rate $f' = f_0/\gamma$).
 
 \subsection{The Michelson–Morley Null Result as a Mechanical Necessity}
