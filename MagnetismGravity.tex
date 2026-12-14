@@ -2147,7 +2147,7 @@ Traditional definitions of $\mathbf{G}$ rely on Planck units, which inherently c
 
 The fundamental scaling constant for gravity is established by the ratio of energy density to mass, using the speed of light ($c$), the geometric electron radius ($\mathbf{r_{e,\text{geom}}}$), and the electron mass ($\mathbf{m_e}$):
 \begin{equation}
-	\mathbf{G}_{\text{Base}} = \frac{c^2 \mathbf{r_{e,\text{geom}}}}{\mathbf{m_e}} \approx 2.780252 \times 10^{32} \text{ m}^3\text{kg}^{-1}\text{s}^{-2}
+	\mathbf{G}_{\text{Base}} = \frac{c^2 \mathbf{r_{e,\text{geom}}}}{\mathbf{m_e}} \approx 2.780247 \times 10^{32} \text{ m}^3\text{kg}^{-1}\text{s}^{-2}
 	\label{eq:G_base_scaling}
 \end{equation}
 
@@ -2276,7 +2276,7 @@ where \(X_{\text{eff}}\) is the geometric dilution factor from Section~\ref{sec:
 
 Using the geometric value \(N_{\text{geom}}\) and the self-consistent \(\lambda_l\) from Eq.~\eqref{eq:lambda_l_geometric}, the geometric identity Eq.~\eqref{eq:G_EWT_Final_Identity} gives
 \begin{equation}
-	G_{\text{EWT}} \approx 6.67752 \times 10^{-11}\ \text{m}^{3}\,\text{kg}^{-1}\,\text{s}^{-2}.
+	G_{\text{EWT}} \approx 6.67743886 \times 10^{-11}\ \text{m}^{3}\,\text{kg}^{-1}\,\text{s}^{-2}.
 \end{equation}
 The corresponding CODATA 2022 value is
 \begin{equation}
@@ -2620,34 +2620,40 @@ Substituting the geometric expression for \(\hbar\), Eq.~\eqref{eq:hbar_geom}, c
 	e_{\text{charge}}^2 = 4\pi\epsilon_0 m_e c^2 r_e .
 	\label{eq:e2_mass_radius}
 \end{equation}
-In the natural units of the BCC lattice (\(c=1\); see
-Section~\ref{sec:c_as_metric}), the SI electromagnetic units are
-absorbed into a single dimensionful conversion factor \(x\),
+In the natural units of the BCC lattice (\(c=1\), so \([\text{s}] = [\text{m}]\); see Section~\ref{sec:c_as_metric}), the SI electromagnetic units are absorbed into a single dimensionful conversion factor \(x\),
 \begin{equation}
-	x\, e_{\text{charge}}^2 = m_e r_e ,
+	x\, e_{\text{charge}}^2 = m_{e,\text{nat}}\, r_e ,
 	\qquad
-	x \equiv 10^{-7}\ \text{m}^4 .
+	x \equiv c^2\,\frac{\mu_0}{4\pi} = k_e \approx 8.98755 \times 10^{9}\ \text{m}^{4} ,
 	\label{eq:e2_geometric}
 \end{equation}
-The factor \(x\) is a unit-conversion quantity, not an independent
-geometric parameter: its numerical value \(10^{-7}\ \text{m}^4\) is set
-by the SI definitions of the metre, second, and coulomb. Its structural
-form, \(x = \mu_0/(4\pi) = \alpha h/(2\pi e_{\text{charge}}^2 c)\), is a combination of
-\(\alpha\), \(e_{\text{charge}}\), \(h\), and \(c\), which in EWT are geometric. Thus
-\(x\) inherits whatever geometric content those constants carry, but
-its specific numerical value is a SI convention. In dimensionful EWT units it equals
-\begin{equation}
-	x = \frac{\mu_0}{4\pi} = 10^{-7}\ \text{m}^4 ,
-\end{equation}
-the pre-2019 SI value of the Coulomb constant combination
-\(\mu_0/(4\pi)\), expressed in the EWT dimensions
-\([\mu_0] = [\text{H/m}] = [\text{m}^4]\). Its inverse
-\(1/x = 4\pi/\mu_0\) does not coincide with the Coulomb constant
-\(k_e = c^{2}\mu_0/(4\pi)\) when \(c\) is expressed numerically in SI
-units; the two differ by the factor \(c^{2}\). They coincide only in
-the \(c=1\) limit of the BCC lattice, where \(k_e = x\).
+with the natural-unit mass \(m_{e,\text{nat}} = c^2 m_e \approx 8.18711 \times 10^{-14}\ \text{m}^{5}\) and the amplitude \(e_{\text{charge}} = 1.602176634 \times 10^{-19}\ \text{m}\) unchanged, since \([\text{m}]\) is invariant under \(c=1\).
 
-The identity~\eqref{eq:e2_geometric} is dimensionally consistent,
+The factor \(x\) is a unit-conversion quantity, not an independent
+geometric parameter. Its structural form,
+\(x = c^2\mu_0/(4\pi) = \alpha h c/(2\pi e_{\text{charge}}^2)\), is a
+combination of \(\alpha\), \(e_{\text{charge}}\), \(h\), and \(c\),
+which in EWT are geometric; thus \(x\) inherits whatever geometric
+content those constants carry. Numerically, it equals the Coulomb
+constant \(k_e\) in natural units, and the statement \(k_e = x\) holds
+literally in this limit.
+
+The distinction between the SI value and the natural-unit value is
+explicit. The SI conversion factor is
+\(x_{\text{SI}} = \mu_0/(4\pi) = 10^{-7}\ \text{kg/m}\) (with
+\([\text{kg}]\) fundamental); the natural-unit value is
+\(x = c^2\,x_{\text{SI}} = k_e \approx 8.98755 \times 10^{9}\ \text{m}^{4}\).
+The factor \(c^2\) appears because the natural-unit mass is
+\(m_{e,\text{nat}} = c^2 m_e\), where \(m_e\) is the SI mass in
+kilograms. In pure SI one has
+\(x_{\text{SI}} = 10^{-7}\ \text{kg/m}\) and
+\(m_e = 9.10938 \times 10^{-31}\ \text{kg}\); the natural-unit form is
+obtained by the substitutions \([\text{s}] = c\,[\text{m}]\) and
+\([\text{kg}] = c^{-2}[\text{m}^{5}]\), which are the inverse of
+\([m_e] = [\text{m}^{3}\text{s}^{2}]\) and \([\text{s}]=[\text{m}]\).
+
+The identity~\eqref{eq:e2_geometric} is dimensionally consistent in
+natural units, all quantities being pure lengths:
 \begin{equation}
 	[x]\,\cdot\,[e_{\text{geom}}^2]
 	=
@@ -2657,9 +2663,9 @@ The identity~\eqref{eq:e2_geometric} is dimensionally consistent,
 	=
 	[\text{m}^5]\cdot[\text{m}]
 	=
-	[m_e]\cdot[r_e],
+	[m_{e,\text{nat}}]\cdot[r_e],
 \end{equation}
-and numerically both sides equal \(2.5670\times 10^{-45}\ \text{m}^6\).
+and numerically both sides equal \(2.30708 \times 10^{-28}\ \text{m}^6\).
 
 This is not an independent derivation of \(e_{\text{charge}}\), since
 \(m_e\), \(r_e\), and \(x\) enter as given scales, but it serves as a
@@ -2692,7 +2698,9 @@ $\alpha$, $e$, $h$, and $c$. In the EWT framework, where charge is
 identified with wave amplitude in metres, the vacuum permittivity is
 therefore not required as a dynamical parameter. Its entire role is
 absorbed into the single dimensionful factor
-$x = 10^{-7}\ \text{m}^4$ of Eq.~\eqref{eq:e2_geometric}.
+$x = k_e \approx 8.98755 \times 10^{9}\ \text{m}^{4}$
+of Eq.~\eqref{eq:e2_geometric}.
+
 
 \subsection{The Gravitational Coupling Constant}
 \label{sec:gravitational_coupling}
@@ -3846,7 +3854,7 @@ for the gravitational sector are stated as follows.
 	the force test directly, derived from the BCC geometry,
 	without re-entering through an input.
 	\item \textbf{Accuracy: stated, not met.} The $G_{\text{geom}}$
-	residual against CODATA is $0.048169\%$, or $21.9\times$
+	residual against CODATA is $0.046954\%$, or $21.3\times$
 	the CODATA 2022 relative uncertainty on $G$ (22~ppm). At
 	that distance the derived value does not agree with the
 	measured $G$ within its uncertainty. The dimensional
