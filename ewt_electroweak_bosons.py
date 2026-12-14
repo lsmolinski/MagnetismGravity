@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-From manuscript version: 5.3.2 or later
+From manuscript version: 5.5.2 or later
 
 Enhanced EWT -- Electroweak and Heavy Boson Module
 ====================================================
 Extends the main emergence engine with:
-  - Mixed W-Z vertex operator (harmonic pi^6 - pi^7 combination)
+  - Mixed W-Z vertex operator (parallel-impedance pi^6 - pi^7 combination)
   - Weinberg sector (W mass via mixed operator, default)
   - Pure pi^6 W mass (for comparison / neutral vertices)
   - Higgs-vector boson mixing angles (ZH pure, WH mixed)
@@ -80,7 +80,8 @@ REFERENCE_BENCHMARK = "PDG 2024 average"
 
 def mixed_operator(pi6: float, pi7: float) -> float:
     """
-    Harmonic combination of the neutral (pi^6) and charged (pi^7) rungs.
+    Parallel-impedance combination of the neutral (pi^6) and charged
+    (pi^7) rungs.
 
     O_mixed = pi^6 * pi^7 / (pi^6 + pi^7)
 
@@ -88,9 +89,12 @@ def mixed_operator(pi6: float, pi7: float) -> float:
       - pi^7 -> infinity : O_mixed -> pi^6  (neutral channel dominant)
       - pi^6 -> infinity : O_mixed -> pi^7  (charged channel dominant)
 
-    This is the unique simple parameter-free combination that reduces
-    to the correct single-rung limit in either decoupling case.
-    Arithmetic and geometric means both diverge in these limits.
+    The two limits do not uniquely select this form: any L^p parallel
+    combination (a^{-p} + b^{-p})^{-1/p} with p > 0 has the same limits.
+    The p = 1 choice is adopted because it is the standard parallel
+    combination in physics (parallel resistance, series capacitance,
+    reduced mass) and the simplest parameter-free form with the correct
+    limits. See Section sec:mixed_wz_vertex in the manuscript.
     """
     return (pi6 * pi7) / (pi6 + pi7)
 
@@ -103,7 +107,7 @@ def c_gap_mixed(c_local: float, pi6: float, pi7: float) -> dict:
     -------
     dict with keys:
         C_gap   : 1 + O_mixed * C_local
-        O_mixed : harmonic mean of pi^6 and pi^7
+        O_mixed : parallel-impedance combination of pi^6 and pi^7
     """
     o_mixed = mixed_operator(pi6, pi7)
     return {"C_gap": 1.0 + o_mixed * c_local, "O_mixed": o_mixed}
@@ -423,7 +427,11 @@ def run_higgs_sector(geom: dict, M_W_EWT: float) -> dict:
 def run_weinberg_tests(geom: dict, M_W_EWT: float, M_Z_EWT: float) -> dict:
     print("--- WEINBERG ANGLE CONSISTENCY TESTS ---")
     results = {}
-
+    # Note: this test uses M_Z from the spherical mode (K=110), which is
+    # 0.60% above the CODATA value (91.731 vs 91.1876 GeV). The 3.93%
+    # error in sin^2(theta_W) is dominated by that M_Z offset, not by
+    # the mixed operator. The mixed operator itself is tested in the
+    # second row below, which uses CODATA M_Z and M_W_SM_FULL.
     r1 = test_weinberg_angle(M_Z_EWT, M_W_EWT, geom["C_gap_mixed"],
                              "EWT spherical masses + mixed")
     print(f"  [{r1['label']}]")
