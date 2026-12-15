@@ -4021,44 +4021,89 @@ This relationship ensures that the geometric radius $r_f$ is not an arbitrary pa
 \subsection{Physical Origin of the $r^5$ Scaling: Geometric Energy Density}
 \label{sec:quintic_origin}
 
-The quintic relationship between energy and radius ($E \propto r^5$), as identified in the foundational EWT framework \cite{yee2014leptons, yee2019masscharge}, is here demonstrated to be a rigorous requirement of energy conservation within the vacuum lattice. While the $r^5$ scaling provides a powerful predictive tool, its physical origin lies in the convergence of three fundamental geometric and dynamic factors of the soliton:
+The quintic relationship between energy and radius ($E \propto r^5$),
+identified in the foundational EWT framework \cite{yee2014leptons,
+	yee2019masscharge}, is derived from the wave energy equation. Yee's wave
+energy equation for a particle at rest is
+\begin{equation}
+	E = \rho V (f A)^2,
+	\label{eq:yee_wave_energy}
+\end{equation}
+where $\rho$ is the density of the wave medium, $V$ the soliton volume,
+$f$ the longitudinal frequency, and $A$ the longitudinal amplitude
+\cite{yee2014leptons}. With the Yee assumptions that $f$ is constant
+across generations (assumption~1), $A \propto r$ (assumption~4), and
+$V \propto r^3$, this gives
+\begin{equation}
+	E \propto r^3 \cdot r^2 = r^5.
+	\label{eq:quintic_yee}
+\end{equation}
+The amplitude enters quadratically in Eq.~\eqref{eq:yee_wave_energy} ---
+this is the standard quadratic dependence of wave energy on amplitude,
+not a statement that amplitude contributes two phase-space dimensions.
 
+In the present geometric reformulation, the second power of the
+amplitude is re-expressed as a mode-count factor $N$, which scales
+linearly with the radius: $N = r/\lambda \propto r$, with $\lambda$
+constant (since $f = c/\lambda$ is constant). Since both $A \propto r$
+and $N \propto r$, the ratio $N/A$ is a constant, and
+\begin{equation}
+	V \cdot A \cdot N
+	= \frac{N}{A} \cdot V \cdot A^2
+	= \text{const} \cdot V \cdot A^2
+	\propto r^5.
+	\label{eq:quintic_equivalence}
+\end{equation}
+The reformulation is algebraically equivalent to
+Eq.~\eqref{eq:quintic_yee}: it is a reparametrization of the second
+power of the amplitude as a separate mode-count factor, not a new
+physical model. It is useful because in the geometric ladder of
+Section~\ref{sec:geom_ladder} the amplitude contributes one phase-space
+dimension (A), and the mode count $N$ provides the fifth dimension of
+the $\pi^5$ budget; the amplitude enters linearly in the product
+$V \cdot A \cdot N$ because the second power of $A$ is carried by $N$
+($N \propto A$), not by $A$ itself.
+
+The three geometric factors are:
 \begin{enumerate}
-	\item \textbf{Volumetric Occupancy ($r^3$):} The three-dimensional spatial extent of the wave center within the BCC lattice.
-	\item \textbf{Amplitude Scaling ($r^1$):} Since charge is expressed as wave amplitude $A$ in meters \cite{yee2019masscharge}, the stability of the soliton requires the amplitude to be geometrically coupled with the radius ($A \propto r$) to maintain the structural integrity.
-	\item \textbf{Resonance Mode Count ($r^1$):} The number of standing-wave 
-	periods $N$ that fit within the soliton scales linearly with its radius 
-	($N \propto r$). A larger soliton supports more resonant modes, each 
-	oscillating at the characteristic lattice frequency $f \propto 1/r$.
+	\item \textbf{Volumetric Occupancy ($r^3$):} $V \propto r^3$.
+	\item \textbf{Amplitude ($r^1$):} $A \propto r$.
+	\item \textbf{Mode Count ($r^1$):} $N \propto r$, with the
+	longitudinal frequency $f$ constant across generations
+	(assumption~1 of Ref.~\cite{yee2014leptons}).
 \end{enumerate}
-
-
-
-The product of these factors ($r^3 \times r^1 \times r^1 = r^5$) confirms that mass is a measure of "dynamic information density". However, the divergence between this quintic energy surge and the cubic geometric compensation capacity ($\propto r^3$) explains the precision limits encountered in earlier models (e.g., the 10-16\% error for the muon and tau in \cite{yee2014leptons}). 
+The product $r^3 \times r^1 \times r^1 = r^5$ confirms that mass is a
+measure of ``dynamic information density''. However, the divergence
+between this quintic energy surge and the cubic geometric compensation
+capacity ($\propto r^3$).
 
 The three contributions combine into two scaling laws that are the formal
 basis of the Onion Model. The first is the energy--radius identity,
-
 \begin{equation}
 	\boxed{ E \propto r^5 }
 	\label{eq:energy_scaling_boxed}
 \end{equation}
-
 which follows directly from the product of the three factors above and is
 identical to the mass-to-radius relation in
 Eq.~\eqref{eq:mass_to_radius_id}. The second is the volumetric capacity
 of the three-dimensional lattice,
-
 \begin{equation}
 	\boxed{ V \propto r^3 }
 	\label{eq:geometry_scaling_boxed}
 \end{equation}
-
 which expresses the geometric compensation available in real space as the
-soliton expands. The mismatch between the quintic energy surge, Eq.~\eqref{eq:energy_scaling_boxed},
-and the cubic geometric compensation, Eq.~\eqref{eq:geometry_scaling_boxed},
-is the source of the \(r^5/r^3 = r^2\) disparity that forces recursive shell
-formation in the Onion Model described in \ref{sec:onion_analysis}.
+soliton expands. The mismatch between the quintic energy surge,
+Eq.~\eqref{eq:energy_scaling_boxed}, and the cubic geometric compensation,
+Eq.~\eqref{eq:geometry_scaling_boxed}, is the source of the
+\(r^5/r^3 = r^2\) disparity that forces recursive shell formation in the
+Onion Model described in \ref{sec:onion_analysis}.
+
+The constant $f$ is the longitudinal frequency of the lepton family
+(assumption~1 of Ref.~\cite{yee2014leptons}); other families of solitons
+may in principle have different constant frequencies $f_0$, with the
+mode-count factor $N = r f_0/c$ scaling as $r$ within each family. The
+$r^5$ scaling is therefore family-universal, while the overall
+normalization is family-specific.
 
 \subsection{The Geometric Status of Mass: Kilogram as a Derived Unit}
 \label{sec:mass_geometric_status}
