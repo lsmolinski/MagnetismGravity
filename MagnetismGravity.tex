@@ -4021,48 +4021,114 @@ This relationship ensures that the geometric radius $r_f$ is not an arbitrary pa
 \subsection{Physical Origin of the $r^5$ Scaling: Geometric Energy Density}
 \label{sec:quintic_origin}
 
-The quintic relationship between energy and radius ($E \propto r^5$),
-identified in the foundational EWT framework \cite{yee2014leptons,
-	yee2019masscharge}, is derived from the wave energy equation. Yee's wave
-energy equation for a particle at rest is
+The quintic relationship between energy and radius ($E \propto r^5$)
+follows from Yee's wave energy equation and is here recast into a
+geometric form. Yee's wave energy equation for a particle at rest is
+\cite{yee2014leptons}
 \begin{equation}
 	E = \rho V (f A)^2,
 	\label{eq:yee_wave_energy}
 \end{equation}
 where $\rho$ is the density of the wave medium, $V$ the soliton volume,
-$f$ the longitudinal frequency, and $A$ the longitudinal amplitude
-\cite{yee2014leptons}. With the Yee assumptions that $f$ is constant
-across generations (assumption~1), $A \propto r$ (assumption~4), and
-$V \propto r^3$, this gives
+$f$ the longitudinal frequency, and $A$ the longitudinal amplitude.
+The Yee assumptions are: $f$ is constant across generations
+(assumption~1), $A \propto r$ (assumption~4), and $V \propto r^3$.
+These give
 \begin{equation}
-	E \propto r^3 \cdot r^2 = r^5.
+	E \propto r^3 \cdot r^2 = r^5,
 	\label{eq:quintic_yee}
 \end{equation}
-The amplitude enters quadratically in Eq.~\eqref{eq:yee_wave_energy} ---
-this is the standard quadratic dependence of wave energy on amplitude,
-not a statement that amplitude contributes two phase-space dimensions.
+which is the quintic energy--radius relation. The amplitude enters
+quadratically in Eq.~\eqref{eq:yee_wave_energy} --- the standard
+quadratic dependence of wave energy on amplitude --- not as two
+independent phase-space dimensions.
 
-In the present geometric reformulation, the second power of the
-amplitude is re-expressed as a mode-count factor $N$, which scales
-linearly with the radius: $N = r/\lambda \propto r$, with $\lambda$
-constant (since $f = c/\lambda$ is constant). Since both $A \propto r$
-and $N \propto r$, the ratio $N/A$ is a constant, and
+\paragraph{Geometric reformulation.}
+In the present formulation, the second power of the amplitude is
+re-expressed as a mode-count factor $N$ multiplied by the wavelength:
+$N = r/\lambda$ is the dimensionless number of standing-wave periods
+that fit within the radius, and $N\cdot\lambda = r$. Since both
+$A \propto r$ and $N \propto r$ (with $\lambda$ constant, because
+$f = c/\lambda$ is constant), the ratio $N/A$ is a constant, and
 \begin{equation}
-	V \cdot A \cdot N
-	= \frac{N}{A} \cdot V \cdot A^2
-	= \text{const} \cdot V \cdot A^2
-	\propto r^5.
+	V \cdot A \cdot (N \lambda)
+	= r^3 \cdot r \cdot r
+	= r^5,
+	\qquad [\text{m}^5].
 	\label{eq:quintic_equivalence}
 \end{equation}
 The reformulation is algebraically equivalent to
-Eq.~\eqref{eq:quintic_yee}: it is a reparametrization of the second
-power of the amplitude as a separate mode-count factor, not a new
-physical model. It is useful because in the geometric ladder of
-Section~\ref{sec:geom_ladder} the amplitude contributes one phase-space
-dimension (A), and the mode count $N$ provides the fifth dimension of
-the $\pi^5$ budget; the amplitude enters linearly in the product
-$V \cdot A \cdot N$ because the second power of $A$ is carried by $N$
-($N \propto A$), not by $A$ itself.
+Eq.~\eqref{eq:quintic_yee}: it reparametrizes the second power of the
+amplitude as a mode-count factor times the wavelength, not a new
+physical model. The product $V\cdot A\cdot N$ alone has dimension
+$[\text{m}^3]\cdot[\text{m}]\cdot[1] = [\text{m}^4]$: the mode count
+$N$ is dimensionless, and $[\text{m}^5]$ is restored by the wavelength
+factor $\lambda$ in $N\cdot\lambda = r$. The dimensionally correct
+statement is therefore $V\cdot A\cdot r = r^5$. The amplitude enters
+linearly in the product because the second power of $A$ is carried by
+$N$ ($N \propto A$), not by $A$ itself.
+
+Here $\lambda$ denotes the longitudinal wavelength of the Yee wave
+equation \cite{yee2014leptons, yee2020constants} ($\lambda \approx
+2.854 \times 10^{-17}$~m, the baseline EWT wavelength), not the
+geometric Planck length $\lambda_{l,\text{geom}}$ of
+Section~\ref{sec:lambda_l_geom} ($\lambda_{l,\text{geom}} \approx
+1.617 \times 10^{-35}$~m). The two are different quantities and are
+distinguished by the subscript: $\lambda$ is the wave wavelength,
+$\lambda_l$ is the lattice spacing. With $\lambda$ from Yee,
+$N = r_e/\lambda \approx 98.7$, close to the decadic anchor
+$r_e/r_\nu = 100$ (the $1.3\%$ difference is the
+$g_\lambda = 0.9873$ correction of Ref.~\cite{yee2020constants});
+with $\lambda_{l,\text{geom}}$ instead, $N \approx 1.7 \times
+10^{20}$, which is not the decadic anchor.
+
+\emph{Two distinct ``5''s.} The ``5'' in $r^5$ is a count of $r$-powers
+(three from $V$, one from $A$, one from the $r$-part of $N$), not a
+count of independent phase-space dimensions. The ladder of
+Section~\ref{sec:geom_ladder} counts independent degrees of freedom:
+$\pi^5 = 3D + A + f$ (5 DOF, flavor mixing, surface) and
+$\pi^6 = 3D + A + f + r$ (6 DOF, neutral weak, volume). The ladder's
+$\pi^5$ contains $f$ but not $r$; the reformulation's $r^5$ contains
+$r$ but not $f$ explicitly. The two ``5''s are different: the ladder
+classifies interaction operators, the reformulation counts the
+$r$-scaling of the mass--radius relation. No map between the two is
+claimed. The reformulation is a bookkeeping device that makes the
+$r$-power count explicit; it does not add a new prediction beyond
+Eq.~\eqref{eq:quintic_yee}.
+
+\emph{Reciprocal dimensions of $f$ and $r$.} In natural units
+($c = 1$), $[f] = [\text{m}^{-1}]$ and $[r] = [\text{m}]$: frequency and
+radius have reciprocal dimensions. Their product $N = r\cdot f/c$ is
+dimensionless (the number of wavelengths in the radius). They are
+independent degrees of freedom; $N$ is derived. The frequency $f$ is
+constant within a family (assumption~1 of
+Ref.~\cite{yee2014leptons}), so within a family $N \propto r$ and
+$E \propto r^5$. Between families, $f_0$ may differ, giving a
+family-specific prefactor $f_0/c$ in $E = \rho f_0^2 r^5$
+(Eq.~\eqref{eq:quintic_f_explicit}).
+
+\paragraph{Family-specific frequency.}
+In Yee's formulation Eq.~\eqref{eq:yee_wave_energy} the frequency
+appears explicitly:
+\begin{equation}
+	E = \rho f^2\,r^5,
+	\label{eq:quintic_f_explicit}
+\end{equation}
+so between two families $A$ and $B$, with $\rho$ a global property of
+the BCC medium ($\rho_A = \rho_B = \rho_a$, Yee 2020),
+\begin{equation}
+	\frac{E_A}{E_B}
+	= \frac{f_A^2}{f_B^2}
+	\cdot \left(\frac{r_A}{r_B}\right)^5 .
+	\label{eq:quintic_family_ratio}
+\end{equation}
+The density $\rho_a = 3.859764540 \times 10^{22}~\text{kg/m}^3$
+(Ref.~\cite{yee2020constants}) is common to all families and cancels
+in the ratio. The reformulation $V\cdot A\cdot (N\lambda)$ uses the
+same constant $f$ within each family, with $N = r f/c$; it does not
+show $f$ explicitly because $N\cdot\lambda = r$ is independent of $f$,
+but Eq.~\eqref{eq:quintic_f_explicit} is the form to use when comparing
+different families.
 
 The three geometric factors are:
 \begin{enumerate}
@@ -4072,132 +4138,136 @@ The three geometric factors are:
 	longitudinal frequency $f$ constant across generations
 	(assumption~1 of Ref.~\cite{yee2014leptons}).
 \end{enumerate}
-The product $r^3 \times r^1 \times r^1 = r^5$ confirms that mass is a
-measure of ``dynamic information density''. However, the divergence
-between this quintic energy surge and the cubic geometric compensation
-capacity ($\propto r^3$).
+The product $r^3 \times r^1 \times r^1 = r^5$ (equivalently
+$V\cdot A\cdot r = r^5$) confirms that mass is a measure of ``dynamic
+information density''. The divergence between this quintic energy
+surge and the cubic geometric compensation capacity ($\propto r^3$)
+explains the precision limits encountered in earlier models (e.g., the
+10--16\% error for the muon and tau in \cite{yee2014leptons}).
 
-The three contributions combine into two scaling laws that are the formal
-basis of the Onion Model. The first is the energy--radius identity,
+The three contributions combine into two scaling laws that are the
+formal basis of the Onion Model. The first is the energy--radius
+identity,
 \begin{equation}
 	\boxed{ E \propto r^5 }
 	\label{eq:energy_scaling_boxed}
 \end{equation}
-which follows directly from the product of the three factors above and is
-identical to the mass-to-radius relation in
+which follows directly from the product of the three factors above and
+is identical to the mass-to-radius relation in
 Eq.~\eqref{eq:mass_to_radius_id}. The second is the volumetric capacity
 of the three-dimensional lattice,
 \begin{equation}
 	\boxed{ V \propto r^3 }
 	\label{eq:geometry_scaling_boxed}
 \end{equation}
-which expresses the geometric compensation available in real space as the
-soliton expands. The mismatch between the quintic energy surge,
-Eq.~\eqref{eq:energy_scaling_boxed}, and the cubic geometric compensation,
-Eq.~\eqref{eq:geometry_scaling_boxed}, is the source of the
-\(r^5/r^3 = r^2\) disparity that forces recursive shell formation in the
-Onion Model described in \ref{sec:onion_analysis}.
+which expresses the geometric compensation available in real space as
+the soliton expands. The mismatch between the quintic energy surge,
+Eq.~\eqref{eq:energy_scaling_boxed}, and the cubic geometric
+compensation, Eq.~\eqref{eq:geometry_scaling_boxed}, is the source of
+the $r^5/r^3 = r^2$ disparity that forces recursive shell formation in
+the Onion Model described in Section~\ref{sec:onion_analysis}.
 
-The constant $f$ is the longitudinal frequency of the lepton family
-(assumption~1 of Ref.~\cite{yee2014leptons}); other families of solitons
-may in principle have different constant frequencies $f_0$, with the
-mode-count factor $N = r f_0/c$ scaling as $r$ within each family. The
-$r^5$ scaling is therefore family-universal, while the overall
-normalization is family-specific.
+\emph{Dimensional status of $[\text{kg}] = [\text{m}^5]$.}
+The proportionality constant in Eq.~\eqref{eq:yee_wave_energy} is
+$\rho f^2$, which has dimension $[\text{kg}/(\text{m}^3\text{s}^2)]$
+in SI, or $[\text{kg}/\text{m}^5]$ at $c = 1$. The identification
+$[\text{kg}] = [\text{m}^5]$ is therefore a convention of the
+natural-unit system, not a consequence of $E \propto r^5$ alone.
+Consistency checks in terms of $[G_{\text{Base}}]$ and
+$[\sqrt{\hbar G}]$ hold for any dimension assignment
+$[\text{kg}] = [\text{m}^p]$ and are algebraic identities, not
+independent determinations of $p = 5$; the value $p = 5$ follows from
+the natural-unit convention.
 
 \subsection{The Geometric Status of Mass: Kilogram as a Derived Unit}
 \label{sec:mass_geometric_status}
 
 The $E \propto r^5$ scaling law acquires its full dimensional
-significance when combined with the single structural constant
-that defines the causal structure of the BCC lattice: the
-maximum propagation speed $c$.
+significance when combined with the single structural constant that
+defines the causal structure of the BCC lattice: the maximum
+propagation speed $c$.
 
-\textbf{Step 1 — Metric unification via $c$.}
+\textbf{Step 1 --- Metric unification via $c$.}
 The axiom $c \equiv \lambda_l / t_p$
 (Section~\ref{sec:c_as_metric}) identifies $c$ as the intrinsic
-conversion factor between the spatial and temporal steps of the
-BCC lattice.  Adopting $c = 1$ (the natural units of the
-lattice) unifies the dimensions of space and time:
+conversion factor between the spatial and temporal steps of the BCC
+lattice. Adopting $c = 1$ (the natural units of the lattice) unifies
+the dimensions of space and time:
 \begin{equation}
 	c = 1 \;\implies\; [\text{s}] = [\text{m}].
 \end{equation}
 
-\textbf{Step 2 — Mass from the $r^5$ geometric scaling law.}
-The fundamental mass‑radius relation of EWT
-(Section~\ref{sec:geometric_mass_to_radius}) states that the
-energy of a soliton is entirely defined by its geometric extent,
-scaling as the fifth power of its radius:
+\textbf{Step 2 --- Mass from the $r^5$ scaling law.}
+The fundamental mass--radius relation of EWT
+(Section~\ref{sec:geometric_mass_to_radius}) states that the energy of
+a soliton is defined by its geometric extent, scaling as the fifth
+power of its radius:
 \begin{equation}
 	E \propto r^5 .
 \end{equation}
-Assuming the proportionality constant is a dimensionless
-topological feature of the BCC lattice, the geometric dimension
-of energy is identically $[r^5] = [\text{m}^5]$.
-
-In classical SI units, energy is defined by $E = m c^2$.
-Equating the geometric and classical dimensions yields the
-dimensional structure of mass:
+The proportionality constant is \emph{not} dimensionless: from Yee's
+wave energy equation (Eq.~\eqref{eq:yee_wave_energy}),
+$E = \rho f^2 r^5$ (schematically, with dimensionless geometric
+prefactors such as $4\pi/3$ and $O_e$ omitted), the constant has
+dimension $[\text{kg}/(\text{m}^3\text{s}^2)]$ in SI, or
+$[\text{kg}/\text{m}^5]$ at $c = 1$. The identification
 \begin{equation}
-	[m \cdot c^2] = [r^5]
-	\;\implies\;
-	[\text{kg}] \cdot [\text{m}^2 \cdot \text{s}^{-2}] = [\text{m}^5].
-\end{equation}
-Solving for the kilogram reveals its true derived nature in the
-EWT framework:
-\begin{equation}
-	[\text{kg}] = [\text{m}^3 \cdot \text{s}^2].
-\end{equation}
-When evaluated in the natural units of the lattice
-($c = 1 \implies [\text{s}] = [\text{m}]$), the dimensional
-conversion becomes completely spatial:
-\begin{equation}
-	[\text{kg}] = [\text{m}^3 \cdot \text{m}^2] = [\text{m}^5].
+	[\text{kg}] = [\text{m}^5]
 	\label{eq:kg_as_m3s2}
 \end{equation}
+is therefore a \emph{convention} of the natural-unit system: the
+proportionality constant $\rho f^2$ (with its dimensionless geometric
+prefactors) has dimension $[\text{kg}/\text{m}^5]$, so
+$[\text{kg}] = [\text{m}^5]$ renders it dimensionless. Its numerical
+value is not unity: Yee's
+$\rho_a \approx 3.86 \times 10^{22}~\text{kg/m}^3$ and
+$f = c/\lambda \approx 1.05 \times 10^{25}~\text{s}^{-1}$ give
+$\rho f^2 \approx 4.6 \times 10^{55}$. In SI this combination carries
+dimension $[\text{kg}/(\text{m}^3\text{s}^2)]$; it becomes dimensionless
+only after the natural-unit convention $[\text{kg}] = [\text{m}^5]$ and
+$c = 1$ is adopted, in which case it is dimensionless but not unity.
+The $r^5$ scaling is independent of that numerical value. The
+identification is not a consequence of $E \propto r^5$ alone.
 
-\textbf{Step 3 — Mass hierarchy from $r^5$.}
-With the mass scale anchored to $r_e$ through the $r^5$ law, the
-entire lepton mass hierarchy follows from the topological integer
-sequence $K_{WC}$:
+\textbf{Step 3 --- Mass hierarchy from $r^5$.}
+With the mass scale anchored to $r_e$ through the $r^5$ law, the entire
+lepton mass hierarchy follows from the topological integer sequence
+$K_{WC}$:
 \begin{equation}
 	\frac{m_x}{m_e} = \left(\frac{r_x}{r_e}\right)^5
 	= \left(\frac{K_x}{K_e}\right)^5,
 	\qquad \text{dimensionless.}
 \end{equation}
+The proportionality constant cancels in the ratio, so the hierarchy is
+independent of the convention $[\text{kg}] = [\text{m}^5]$.
 
-\textbf{Step 4 — Gravitational consistency.}
-The independently derived gravitational identity
-(Section~\ref{sec:geometric_identity}) provides a non‑trivial
-consistency check.  The base gravitational scale is defined as
-$G_{\text{Base}} = c^2 r_e / m_e$.  Substituting the dimensional
-relation $[\text{kg}] = [\text{m}^3 \cdot \text{s}^2]$ from
-Eq.~\eqref{eq:kg_as_m3s2} gives:
-\begin{equation}
-	[G_{\text{Base}}]
-	= \frac{[\text{m}^2 \cdot \text{s}^{-2}] \cdot [\text{m}]}
-	{[\text{m}^3 \cdot \text{s}^2]}
-	= [\text{s}^{-4}].
-\end{equation}
-Adopting $c = 1$ ($[\text{s}] = [\text{m}]$) reduces this to
-$[G_{\text{Base}}] = [\text{m}^{-4}]$, which is exactly the
-dimension of the ratio $r_e / m_e$ when mass carries the
-geometric dimension $[\text{m}^5]$:
-\begin{equation}
-	[r_e / m_e] = \frac{[\text{m}]}{[\text{m}^5]} = [\text{m}^{-4}].
-\end{equation}
+\textbf{Step 4 --- Gravitational consistency.}
+The base gravitational scale is defined as
+$G_{\text{Base}} = c^2 r_e / m_e$. Substituting the convention
+$[\text{kg}] = [\text{m}^5]$ and $c = 1$ gives
+$[G_{\text{Base}}] = [r_e/m_e] = [\text{m}^{-4}]$, which matches
+$[G] = [\text{m}^3/(\text{kg}\cdot\text{s}^2)] = [\text{m}^{-4}]$ in
+the same units. This is a consistency check that the natural-unit
+convention is internally consistent. It is \emph{not} an independent
+determination of $p = 5$: for any dimension assignment
+$[\text{kg}] = [\text{m}^p]$, one has $[\hbar] = [\text{m}^{p+1}]$ and
+$[G] = [\text{m}^{1-p}]$ at $c = 1$, so
+$[G_{\text{Base}}] = [r_e/m_e] = [\text{m}^{1-p}]$ and
+$[\sqrt{\hbar G}] = [\text{m}]$ hold for every $p$. The value $p = 5$
+follows from the natural-unit convention, not from these checks.
 
-The gravitational constant therefore requires no independent
-mass scale: its dimension, and ultimately its value, is entirely
-determined by the geometry of the BCC lattice.
-
-In this framework, the SI kilogram occupies the same logical
-status as $\pi$ in Euclidean geometry: it is not a free
-parameter, but a structural consequence of the underlying
-geometric medium.  The reduction of all three SI mechanical
-base units to a single geometric primitive (the BCC lattice
-spacing $\lambda_l$) is the dimensional expression of the
-claim that EWT is a parameter‑free geometric theory of matter.
+In this framework, the SI kilogram is a derived unit: its dimension
+$[\text{m}^5]$ is a convention of the natural-unit system. What the
+framework fixes is the dimensionless content of its predictions ---
+the ratios of masses, the ratios of radii, and the dimensionless
+couplings --- not the choice of unit. The specific numerical value of
+one kilogram, and the particular exponent $p = 5$ in
+$[\text{kg}] = [\text{m}^p]$, are unit conventions; the physical
+content resides in the dimensionless predictions. The reduction of
+all three SI mechanical base units to a single geometric primitive
+(the BCC lattice spacing $\lambda_l$) is the dimensional expression
+of the claim that the dimensionless predictions of EWT are
+parameter-free.
 
 
 \subsection{Geometric Dimension of the Reduced Planck and G Constants}
