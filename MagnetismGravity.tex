@@ -4900,10 +4900,16 @@ The alignment between the energy-driven Orbital Mode and the geometry-driven Oni
 Throughout this subsection, all anomalous magnetic moments and shell
 contributions are expressed in parts per million (ppm), i.e., as
 $10^6$ times the corresponding dimensionless AMM value. The ppm
-normalization is a reporting convention that renders the numerically
-small AMM values ($\sim 10^{-3}$) in a more readable form; it carries
-no geometric content and is not derived from the BCC lattice. The
-conversion back to dimensionless form is obtained by multiplying
+normalization renders the numerically small AMM values ($\sim 10^{-3}$)
+in a more readable form. The formulas for $B_\mu$, $B_\tau$, and
+$L_\mu^2$ in Eqs.~\eqref{eq:s_mu}--\eqref{eq:atau_master} produce
+numbers of order $10^2$--$10^3$; these are taken as ppm values, so in
+dimensionless form they appear with an explicit $10^{-6}$ factor:
+$s_\mu[\text{dimless}] = 10^{-6} B_\mu (1-\epsilon_M)^{M_\mu\pi^3}$
+and similarly for $s_\tau$ and $L_\mu^2$. The $10^{-6}$ is a choice of
+normalization (the ppm convention), not derived from the BCC lattice,
+and it is accounted for in the inventory of inputs as a unit convention.
+The conversion back to dimensionless form is obtained by multiplying
 by $10^{-6}$. Equations in this subsection are therefore internally
 consistent as long as every quantity is understood to be in ppm; the
 corresponding dimensionless values are reported in
@@ -5041,7 +5047,7 @@ Table~\ref{tab:final_results_confirmed}.
 		\bottomrule
 	\end{tabular}
 	\begin{flushleft}
-		\small \textit{Notes: Targets in the ``Full AMM'' rows for the electron and muon are experimental CODATA/PDG benchmarks. The target in the ``Full AMM'' row for the tau is the Standard-Model prediction (no direct measurement is currently available). Targets in the ``Shell Ref.'' rows ($248.8$~ppm for the muon, $1177.21$~ppm for the tau) are EWT-internal shell references (Section~\ref{sec:sensitivity}), not experimental benchmarks. $^{\dagger}$~For the tau lepton, $\mathcal{O}_\tau = 1$ (Section~\ref{sec:final_experimental_proof}), so the Tau Shell Ref.\ and Tau Full AMM rows refer to the same geometric quantity, $a_\tau \equiv \sigma_\tau$. The two rows are retained to preserve the shell-vs-full structure used for the muon; their numerical coincidence is a direct consequence of $\mathcal{O}_\tau = 1$.}
+		\small \textit{Notes: Targets in the ``Full AMM'' rows for the electron and muon are experimental CODATA/PDG benchmarks. The target in the ``Full AMM'' row for the tau is the Standard-Model prediction (no direct measurement is currently available). Targets in the ``Shell Ref.'' rows are the muon shell reference of $248.8$~ppm (from the orbital mass relations, Section~\ref{sec:numerical_verification_ewt}) and the Standard Model prediction of $1177.21$~ppm for $a_\tau$; neither is an experimental benchmark. $^{\dagger}$~For the tau lepton, $\mathcal{O}_\tau = 1$ (Section~\ref{sec:final_experimental_proof}), so the Tau Shell Ref.\ and Tau Full AMM rows refer to the same geometric quantity, $a_\tau \equiv \sigma_\tau$. The two rows are retained to preserve the shell-vs-full structure used for the muon; their numerical coincidence is a direct consequence of $\mathcal{O}_\tau = 1$.}
 	\end{flushleft}
 \end{table}
 Full AMM predictions for leptons are calculated without using lepton masses.
@@ -5283,15 +5289,17 @@ on externally measured masses and the fine-structure constant as inputs,
 EWT derives the full $a_\mu$ and $a_\tau$ from the same BCC lattice geometry 
 that governs $G$, $\alpha$, and $a_e$.
 
-The only empirical information entering the muon and tau AMM predictions is 
-the mass scale, fixed by the orbital mass relations 
-(Section~\ref{sec:numerical_verification_ewt}). The anomalous magnetic 
-moments themselves are then computed from pure geometry: the universal 
-stiffness deficit $\epsilon_M = 1/(8\pi^7(1-\zeta))$, the recursive nodal growth law 
-$K_n = K_{n-1} + \text{round}(10^{n-1} \cdot 2\pi^2)$, and the dimensionally 
-determined projection rules $\mathcal{O}_\mu = 1/(4\pi^2)$ and 
-$\mathcal{O}_\tau = 1$, as established in 
-Section~\ref{sec:final_experimental_proof}.
+The full $a_\mu$ and $a_\tau$ predictions do not use lepton masses, orbital
+mass relations, or any other empirical input beyond the BCC geometry
+itself. They are computed from the universal stiffness deficit
+$\epsilon_M = 1/(8\pi^7(1-\zeta))$, the recursive nodal growth law
+$K_n = K_{n-1} + \text{round}(10^{n-1} \cdot 2\pi^2)$, and the
+dimensionally determined projection rules $\mathcal{O}_\mu = 1/(4\pi^2)$
+and $\mathcal{O}_\tau = 1$, as established in
+Section~\ref{sec:final_experimental_proof}. The reference values
+$248.8$~ppm (muon shell) and $1177.21$~ppm (the SM prediction for
+$a_\tau$) are used only to report the relative errors of the geometric
+predictions; they are not inputs to the predictions themselves.
 
 \textbf{Historical significance:} 
 These results constitute the first-principles derivation of the full muon 
@@ -5426,7 +5434,7 @@ As shown in \textbf{Figure \ref{fig:muon_profile}}, the muon's error profile exh
 \begin{figure}[ht!]
 	\centering
 	\includegraphics[width=0.75\textwidth]{Fig2_Tau_Profile.pdf}
-	\caption{Tau 2D Resonance Profile. The convergence is tested against the experimental baseline of $1177.21$ ppm. The global minimum (\textbf{Resonance Peak}) at $K=2180$ demonstrates the model's predictive precision, aligned with the $K=2181$ \textbf{Geometric Base} latch.}
+	\caption{Tau 2D Resonance Profile. The convergence is tested against the reference value of $1177.21$~ppm (the Standard Model prediction for $a_\tau$). The global minimum (\textbf{Resonance Peak}) at $K=2180$ demonstrates the model's predictive precision, aligned with the $K=2181$ \textbf{Geometric Base} latch.}
 	\label{fig:tau_profile}
 \end{figure}
 
@@ -5521,13 +5529,16 @@ While the Enhanced EWT framework successfully exposes the semi-circular nature
 of QED precision in the electron sector -- where the fine-structure constant 
 $\alpha$, itself an experimental input, is used to ``predict'' the very anomaly 
 from which it is often extracted -- an analogous methodological caution applies 
-to the present model. The orbital mass relations 
-(Section~\ref{sec:numerical_verification_ewt}) currently provide the mass scale 
-that fixes the reference for the shell contributions ($248.8$ ppm and 
-$1177.2$ ppm). The full AMM predictions are therefore genuine consequences of 
-the BCC lattice geometry once this mass scale is given; the simultaneous, 
-fully parameter-free derivation of both mass and AMM for all three generations 
-from BCC lattice topology alone remains the overarching objective.
+to the present model. The orbital mass relations
+(Section~\ref{sec:numerical_verification_ewt}) provide the muon shell
+reference of $248.8$~ppm; the tau reference of $1177.21$~ppm is the
+Standard Model prediction. Neither reference enters the AMM computation:
+the predictions are consequences of the BCC lattice geometry alone (the
+universal stiffness deficit $\epsilon_M$, the nodal growth law $K_n$, and
+the projection rules $\mathcal{O}_\mu$ and $\mathcal{O}_\tau$). The
+references are used only to report the relative errors of the geometric
+predictions. The simultaneous, fully independent derivation of both mass
+and AMM for all generations remains an open objective.
 
 \section{The Magneto-Geometric Hypotheses: Dynamic Deficit Modification}
 \label{sec:magneto_geometric_hypotheses}
@@ -9496,7 +9507,7 @@ The formalization within the Energy Wave Theory establishes the \textbf{Minimal 
 
 This achievement realizes a principle that is increasingly recognized as a necessity for resolving the deepest tensions in modern physics. As highlighted by the CosmoVerse Network \cite{DiValentino2025CosmoVerse}, addressing the observational crises in cosmology may ultimately require abandoning the notion of rigid, immutable fundamental constants in favour of dynamic, relational parameters. The Enhanced EWT model does not merely accommodate this principle; it provides its precise geometric mechanism. The observed ``constants'' — the gravitational coupling \(G\), the electromagnetic coupling \(\alpha\), and the electron anomalous magnetic moment \(a_e\) — are not independent inputs but are scale-dependent projections of a single invariant: the structural impedance of the BCC vacuum lattice.
 
-For the muon and tau generations, the model presently derives the anomalous magnetic moments as genuine predictions of the BCC lattice geometry, while the reference scale for comparison is obtained from the orbital mass relations. This constitutes a high-precision internal consistency test between the geometric and mass-generation sectors; the simultaneous, fully independent derivation of both mass and AMM for all generations remains an open objective.
+For the muon and tau generations, the model presently derives the anomalous magnetic moments as genuine predictions of the BCC lattice geometry alone. The reference values used for comparison are the muon shell reference of $248.8$~ppm (from the orbital mass relations) and the Standard Model prediction of $1177.21$~ppm for $a_\tau$; neither enters the AMM computation. This constitutes a high-precision internal consistency test of the geometric predictions; the simultaneous, fully independent derivation of both mass and AMM for all generations remains an open objective.
 
 \vspace{1em}
 \noindent
@@ -9932,6 +9943,7 @@ enters and what role it plays.
 		$c$    & \ref{sec:c_as_metric} & \texttt{INPUT\_SI} & Exact by SI 2019 ($299\,792\,458$~m\,s$^{-1}$); conversion between spatial and temporal lattice steps; not a dynamical input \\
 		$m_e$  & \ref{sec:mass_geometric_status}, \ref{sec:planck_mass_cancellation}, \ref{sec:amm_mass_independence}, \ref{sec:gravitational_coupling} & \texttt{INPUT\_SI} & Electron mass; acts as the mass-scale conversion between BCC geometry and SI kilograms. See G remainder factor in eq. \ref{eq:G_remainder} and $G_{base}$ in eq. \ref{eq:G_base_v2}. It is not an independent dynamical parameter: it cancels identically in the Planck length (Section~\ref{sec:planck_mass_cancellation}), is absent from the AMM predictions (Section~\ref{sec:amm_mass_independence}), is absent from \ref{sec:gravitational_coupling} gravitational coupling, and the SI kilogram itself reduces to purely geometric dimensions (Section~\ref{sec:mass_geometric_status}) \\
 		$k_B$ & \ref{sec:cosmo_summary} & \texttt{INPUT\_SI} & Exact by SI 2019 ($1.380649 \times 10^{-23}$~J\,K$^{-1}$); converts Planck energy to Planck temperature $T_p$; not a dynamical input \\
+		$10^{-6}$ (ppm) & \ref{sec:final_experimental_proof} & \texttt{INPUT\_SI} & Reporting convention: AMM values are expressed in ppm ($10^{-6}$ times the dimensionless value); the formulas for $B_\mu$, $B_\tau$, and $L_\mu^2$ give ppm values, so dimensionless forms carry an explicit $10^{-6}$ factor. Not derived from the BCC lattice. \\
 		\midrule
 		\multicolumn{4}{l}{\textit{II. Test anchors (consistency checks, not predictions)}} \\
 		\midrule
@@ -9991,7 +10003,7 @@ enters and what role it plays.
 		$\lambda_l$ (baseline) & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Longitudinal wavelength $\lambda_l \approx 2.85 \times 10^{-17}$~m from Yee's original EWT; enters only \texttt{mass\_spherical()}. Note: this is a \emph{different} quantity from the geometric Planck length $\lambda_l$ of Section~\ref{sec:lambda_l_geom}, which is derived from the BCC geometry \\
 		$\delta_\mu$ & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Empirical amplitude ratio $185.68543$ for muon ($K=20$); enters only \texttt{mass\_orbital()}; not derived from the BCC lattice \\
 		$\delta_\tau$ & \ref{sec:numerical_verification_ewt} & \texttt{LEGACY\_EWT\_INPUT} & Empirical amplitude ratio $3436.795$ for tau ($K=50$); enters only \texttt{mass\_orbital()}; not derived from the BCC lattice \\
-		$M_K^{\text{ref}}$ & \ref{sec:sensitivity} & \texttt{LEGACY\_EWT\_INPUT} & Fixed reference values $248.8$~ppm (muon shell) and $1177.21$~ppm (tau shell) used in the diagnostic resonance scanner only; not inputs to any AMM prediction \\
+		$M_K^{\text{ref}}$ & \ref{sec:sensitivity} & \texttt{LEGACY\_EWT\_INPUT} & Fixed reference values $248.8$~ppm (muon shell, from orbital mass relations) and $1177.21$~ppm (Standard Model prediction for $a_\tau$) used in the diagnostic resonance scanner only; not inputs to any AMM prediction \\
 		\bottomrule
 	\end{longtable}
 }
