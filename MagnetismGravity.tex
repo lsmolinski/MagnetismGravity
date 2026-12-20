@@ -5460,7 +5460,19 @@ Table \ref{tab:target_comparison} contrasts the theoretical \textbf{EWT Standalo
 	\end{tabular}
 \end{table}
 \subsubsection*{Robustness of Recursive Convergence}
-It is observed that the high precision achieved for the Muon ($0.0016\%$) and Tau ($0.0022\%$) remains invariant whether the calculation is initiated from the EWT internal reference or the EWT \textit{Geometric Base}. This independence confirms that the lepton hierarchy is governed by the \textbf{nodal density of the shells} ($K_n$) rather than empirical calibration. The recursive operator effectively decouples the fundamental geometric resonance from the systematic interpretational shifts of the Standard Model, proving that the structural architecture of the BCC lattice is the primary driver of the anomalous moments.
+It is observed that the high precision achieved at the resonance peak
+($K_m = 200$, $K_t = 2180$) --- $0.0021\%$ for the Muon and $0.0027\%$
+for the Tau, matching the values reported in
+Table~\ref{tab:target_comparison} and in
+\texttt{ewt\_amm\_resonance\_scanner.txt} --- remains invariant whether
+the calculation is initiated from the EWT internal reference or the EWT
+\textit{Geometric Base}. This independence confirms that the lepton
+hierarchy is governed by the \textbf{nodal density of the shells}
+($K_n$) rather than empirical calibration. The recursive operator
+effectively decouples the fundamental geometric resonance from the
+systematic interpretational shifts of the Standard Model, proving that
+the structural architecture of the BCC lattice is the primary driver of
+the anomalous moments.
 
 \subsection{3D Stability Mapping and Topography}
 
@@ -5498,7 +5510,19 @@ The determination of $a_e$ follows a semi-circular logical path:
 \begin{equation}
 	\alpha_{\text{atom}} \xrightarrow{\text{QED Calculations}} a_e^{\text{theory}} \approx a_e^{\text{measured}} \xrightarrow{\text{QED Inversion}} \alpha_{g-2}
 \end{equation}
-To extract $a_e$ from raw Penning trap frequency ratios, one must apply over 13,000 Feynman diagrams (up to the 5th order), along with hadronic and weak force corrections. Furthermore, the value of the fine-structure constant $\alpha$ used as an input must be imported from independent experiments (e.g., Rubidium or Cesium recoil measurements). 
+
+The measured value of $a_e$ is extracted directly from Penning-trap
+frequency ratios, $a_e = \omega_a/\omega_c$, without perturbative
+diagrams. The QED calculation of $a_e^{\text{theory}}(\alpha)$ --- which
+is what makes the comparison a test of the Standard Model --- uses
+12{,}672 five-loop diagrams, together with hadronic and weak
+corrections. The value of $\alpha$ used as an input to that calculation
+must be imported from independent experiments (e.g., Rubidium or Cesium
+recoil measurements). The Rb (Morel et al., 2020) and Cs (Parker et al.,
+2018) recoil determinations of $\alpha$ differ at the $5.4\sigma$ level
+(81~ppt, i.e.\ sub-ppb), a tension that is six orders of magnitude
+smaller than the $0.023\%$ EWT residual and therefore does not affect
+the EWT comparison at its current precision. 
 
 Crucially, recent high-precision measurements of $\alpha$ using Rubidium (Morel et al., 2020) and Cesium demonstrate a $2.5\sigma$ discrepancy. This discrepancy propagates directly into the $a_e$ prediction, revealing that the "experimental target" is itself a moving baseline subject to unresolved systemic effects.
 
@@ -5671,7 +5695,27 @@ In the EWT framework, mass is an emergent property of wave center density ($K_{W
 
 \subsection{Implementation and Computational Results}
 
-The results of this numerical reproduction are summarized in Table \ref{tab:mass_precision_comparison} and table \ref{tab:meson_mode_scan}. The high fidelity of the model—specifically the sub-0.01\% error margins for the Muon, Tau, and Higgs boson—validates the use of discrete wave center counts as a viable alternative to the Higgs mechanism.
+The results of this numerical reproduction are summarized in Table \ref{tab:mass_precision_comparison} and table \ref{tab:meson_mode_scan}. For the zero-parameter spherical and meson modes, the Higgs boson
+($K_{WC} = 117$) is reproduced at the $0.23\%$ level and the $Z$ boson
+($K_{WC} = 110$) at $0.60\%$, with the $W$ mass from the mixed $W$--$Z$
+operator at $0.012\%$ (Section~\ref{sec:mixed_wz_vertex}). The muon and
+tau entries in Table~\ref{tab:mass_precision_comparison} are orbital
+mode and use the calibrated prefactors $\delta_\mu$, $\delta_\tau$
+(footnote~$\dagger$); they are internal consistency checks, not
+zero-parameter predictions. The meson-mode scan
+(Table~\ref{tab:meson_mode_scan}) predicts discrete states at integer
+$K_{WC}$: the muon requires $K_{\text{exact}} = 29.047$ and the tau
+$K_{\text{exact}} = 51.080$ to match the observed masses, both within
+the tolerance $\delta K < 0.15$ of an integer, so the model rounds to
+$K_{WC} = 29$ and $K_{WC} = 51$. The resulting fractional errors
+$0.80\%$ and $0.78\%$ are a Jacobian consequence of the $K^5$ law
+($\Delta m/m \approx 5\,\delta K/K$; see the key conclusions of the
+meson-mode scan), not independent precision; the prediction content is
+the discrete quantization $K_{WC} = \text{integer}$ itself. The
+statistical significance of the hit rate is limited ($p = 0.54$; see
+the scan discussion). The Higgs boson is not required as a fundamental
+scalar field in the EWT interpretation
+(Section~\ref{sec:higgs_two_readings}).
 
 \begin{table}[ht]
 	\centering
