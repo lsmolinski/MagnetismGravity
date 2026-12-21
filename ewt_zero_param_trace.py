@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-From manuscript version: 5.5.2 or later
+From manuscript version: 5.5.3 or later
 ewt_zero_param_trace.py
 
 Standalone audit script for Enhanced Energy Wave Theory (EWT).
@@ -865,17 +865,29 @@ def run_si_conversion_layer(
     )
     rho_gamma = ((PI**2) * (k_b**4) / (15.0 * (hbar_geom**3) * (c0**3))) * (t_cmb**4)
     rho_crit = (3.0 * (h_0_si**2) * (c0**2)) / (8.0 * PI * g_ewt)
+    omega_gamma_algebraic = 1.0 / (5760.0 * PI)
     omega_gamma = record(
         "SI16",
-        "DERIVED_WITH_IMPORT_INHERIT",
-        "derived_from_anchor",
+        "PARTIAL_DERIVED",
+        "identified",
         "Omega_gamma",
-        "rho_gamma / rho_crit",
+        "rho_gamma / rho_crit = 8*pi^3/(45*H^2) = 1/(5760*pi)",
         rho_gamma / rho_crit,
         "1",
-        intermediates={"rho_gamma [J/m^3]": rho_gamma, "rho_crit [J/m^3]": rho_crit},
+        intermediates={
+            "rho_gamma [J/m^3]": rho_gamma,
+            "rho_crit [J/m^3]": rho_crit,
+            "Omega_gamma_algebraic [1/(5760*pi)]": omega_gamma_algebraic,
+            "relative_difference": abs(rho_gamma / rho_crit - omega_gamma_algebraic) / omega_gamma_algebraic,
+        },
         ref=REF_OMEGA_GAMMA,
-        note="Derived radiation density ratio using T_CMB_ANCHOR, H_0, and G_EWT; inherits T_CMB_ANCHOR.",
+        note=(
+            "Algebraic consequence of the horizon factor H = 32*pi^2 (PARTIAL_DERIVED, "
+            "phase-unit ansatz): all dimensional constants (hbar, G, c, k_B, T_cmb) "
+            "cancel identically in the ratio, and the result 1/(5760*pi) depends only on H. "
+            "The status is PARTIAL_DERIVED because H itself is an ansatz; the derivation "
+            "from H is complete. Not a prediction of the trinity."
+        ),
     )
 
     c_local = geom["eps_M"] / (2.0 * SQRT2)

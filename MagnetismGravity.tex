@@ -7140,18 +7140,17 @@ $m_e c^2/(k_B T_{\text{cmb}})$.
 
 \subsection{Cosmological Radiation Density and $\Omega_\gamma$ Emergence}
 \label{sec:omega_gamma_emergence}
-
-Applying the Stefan--Boltzmann radiation law to the Hubble sphere together with the EWT geometric trinity ($\hbar_{\text{geom}}$, $G_{\text{geom}}$, and the Haug--Tatum relation for $H_0$) yields the parameter-free prediction for the present-day radiation density parameter:
+Applying the Stefan--Boltzmann radiation law to the Hubble sphere together with the EWT horizon assumptions (equipartition, the horizon factor $H = 32\pi^2$, and the Haug--Tatum form for $R_H$) yields an algebraic consequence for the present-day radiation density parameter:
 \begin{equation}
 	\Omega_\gamma = \frac{1}{5760\pi} \approx 5.526213 \times 10^{-5}.
 	\label{eq:omega_gamma_geom}
 \end{equation}
-Because the dimensional conversion factors cancel in the ratio $\Omega_\gamma = \rho_\gamma / \rho_{\text{crit}}$, this value emerges directly from the BCC lattice structure without adjustable parameters (see Section~\ref{sec:omega_gamma_cmb} for the explicit derivation and phase-space factor). Comparing Eq.~\eqref{eq:omega_gamma_geom} with the empirical Planck reference estimate (\(\Omega_{\gamma,\text{obs}} \approx 5.402 \times 10^{-5}\)) gives agreement within \(\sim 2.3\%\) (\(2.2994\%\)).
+All physical constants ($\hbar_{\text{geom}}$, $G_{\text{geom}}$, $\lambda_{l,\text{geom}}$, $c$, $k_B$, $T_{\text{cmb},0}$) cancel identically in the ratio $\Omega_\gamma = \rho_\gamma/\rho_{\text{crit}}$; the value is a consequence of the EWT horizon assumptions (equipartition and $H = 32\pi^2$), not a test of the trinity (see Section~\ref{sec:omega_gamma_cmb} for the explicit derivation). Comparing Eq.~\eqref{eq:omega_gamma_geom} with the empirical Planck reference estimate (\(\Omega_{\gamma,\text{obs}} \approx 5.402 \times 10^{-5}\)) gives agreement within \(\sim 2.3\%\) (\(2.2994\%\)).
 
 \subsection{The CMB Radiation Density Parameter}
 \label{sec:omega_gamma_cmb}
 
-The CMB radiation density parameter is obtained from the geometric Planck scales ($\lambda_{l,\text{geom}}$, $\hbar_{\text{geom}}$, and $G_{\text{geom}}$) together with the present CMB temperature $T_{\text{cmb}} = 2.7255\ \text{K}$ (COBE/FIRAS) and the exact SI conversion factors $c$ and $k_B$.
+The CMB radiation density parameter is evaluated below by substituting the EWT horizon assumptions (the Haug--Tatum form with $H = 32\pi^2$) together with the present CMB temperature $T_{\text{cmb}} = 2.7255\ \text{K}$ (COBE/FIRAS) and the exact SI conversion factors $c$ and $k_B$. As the explicit calculation shows, all physical constants cancel identically and the result reduces to the algebraic value $1/(5760\pi)$.
 
 Using the Haug--Tatum scaling relation with the geometric factor $H_{\text{factor}} = 8(2\pi)^2 = 32\pi^2$, the Hubble radius is evaluated as:
 \begin{equation}
@@ -7228,7 +7227,7 @@ first-principles derivation of the specific composition),
 		\midrule
 		\(\Omega_{\rm vac}\)            & \(0.689749\)             & \textbf{Geometric mechanism}: \(\eta_{\rm BCC}C_{\rm gap}\), \(+0.69\sigma\) (base), \(+0.15\sigma\) (+BAO) \\
 		\(\Lambda_{\rm vac}\)          & \(1.082595\times 10^{-52}\)~m\(^{-2}\) & Consequence of the vacuum fraction, $-0.601\%$ (base), $-2.08\%$ (+BAO) \\
-		\(\Omega_\gamma\) & \(5.526213\times 10^{-5}\) & \textbf{Prediction} (BCC trinity + \(T_{\rm cmb,0}\); \(1/(5760\pi)\), \(+2.2994\%\) vs ref.) \\
+		\(\Omega_\gamma\) & \(5.526213\times 10^{-5}\) & \textbf{Algebraic consequence} of EWT horizon assumptions (Haug--Tatum form + \(H = 32\pi^2\); \(1/(5760\pi)\), \(+2.2994\%\) vs ref.); not a test of the trinity \\
 		\(R_H\) & \(1.382526\times 10^{26}\)~m & \textbf{Prediction} (Haug--Tatum + BCC horizon factor \(H = 8(2\pi)^2\) + \(T_{\rm cmb,0}\)) \\
 		\(S\) & \(2.297588\times 10^{122}\) & \textbf{Prediction} (Bekenstein--Hawking entropy \(\pi(R_H/\lambda_{l,\text{geom}})^2\)) \\
 		\midrule
@@ -10098,6 +10097,7 @@ enters and what role it plays.
 		$\Lambda_{\text{dS}}$ & \ref{sec:summary_Lambda} & \texttt{DERIVED\_WITH\_\allowbreak IMPORT\_INHERIT} & $1.5696 \times 10^{-52}$~m$^{-2}$; de Sitter value $3H_0^2/c^2$; $1.441\times$ Planck (structural) \\
 		$\Omega_{\text{vac}}$ & \ref{sec:summary_vacuum_fraction} & \texttt{PARTIAL\_DERIVED} & $\eta_{\text{BCC}} C_{\text{gap}} = 0.689749$; plays the role of $\Omega_\Lambda$ in $\Lambda$CDM; $+0.15\sigma$ vs Planck+BAO. Composition rule is a model assumption; first-principles derivation open \\
 		$\Lambda_{\text{vac}}$ & \ref{sec:summary_vacuum_fraction} & \texttt{DERIVED\_WITH\_\allowbreak IMPORT\_INHERIT} & $\Omega_{\text{vac}} \Lambda_{\text{dS}} = 1.0826 \times 10^{-52}$~m$^{-2}$; $-0.588\%$ vs Planck \\
+		$\Omega_\gamma$ & \ref{sec:omega_gamma_emergence} & \texttt{PARTIAL\_DERIVED} & Algebraic consequence of the horizon factor $H = 32\pi^2$ (phase-unit ansatz, PARTIAL\_DERIVED): all dimensional constants ($\hbar$, $G$, $c$, $k_B$, $T_{\text{cmb},0}$) cancel identically in $\rho_\gamma/\rho_{\text{crit}}$; result $1/(5760\pi) \approx 5.526 \times 10^{-5}$ depends only on $H$. Not a prediction of the trinity. \\
 		\midrule
 		\multicolumn{4}{l}{\textit{V. Roundings of derived quantities (not postulates)}} \\
 		\midrule

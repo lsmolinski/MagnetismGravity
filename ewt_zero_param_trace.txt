@@ -214,11 +214,11 @@ SI15  DERIVED_WITH_IMPORT_INHERIT    S_horizon            2.297588356e+122 1    
       formula       : pi * (R_H / lambda_l_geom)^2
       intermediates : R_H / lambda_l_geom=8.55187165e+60
       note          : Bekenstein-Hawking horizon entropy ratio derived from R_H and lambda_l_geom; inherits T_CMB_ANCHOR through R_H.
-SI16  DERIVED_WITH_IMPORT_INHERIT    Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
-      role          : derived_from_anchor
-      formula       : rho_gamma / rho_crit
-      intermediates : rho_gamma [J/m^3]=4.17479859e-14, rho_crit [J/m^3]=7.55453755e-10
-      note          : Derived radiation density ratio using T_CMB_ANCHOR, H_0, and G_EWT; inherits T_CMB_ANCHOR.
+SI16  PARTIAL_DERIVED                Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
+      role          : identified
+      formula       : rho_gamma / rho_crit = 8*pi^3/(45*H^2) = 1/(5760*pi)
+      intermediates : rho_gamma [J/m^3]=4.17479859e-14, rho_crit [J/m^3]=7.55453755e-10, Omega_gamma_algebraic [1/(5760*pi)]=5.52621330e-05, relative_difference=4.90481508e-16
+      note          : Algebraic consequence of the horizon factor H = 32*pi^2 (PARTIAL_DERIVED, phase-unit ansatz): all dimensional constants (hbar, G, c, k_B, T_cmb) cancel identically in the ratio, and the result 1/(5760*pi) depends only on H. The status is PARTIAL_DERIVED because H itself is an ansatz; the derivation from H is complete. Not a prediction of the trinity.
 SI17  PARTIAL_DERIVED                Omega_vac             6.897488579e-01 1                             -         -
       role          : identified
       formula       : eta_BCC * (1 + pi^6 * (eps_M / (2*sqrt(2))))
