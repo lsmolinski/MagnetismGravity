@@ -7075,19 +7075,23 @@ derived, but the \emph{composition rule} is a model assumption.
 
 \paragraph{Falsifiability.} The identification is falsifiable. The
 Planck+BAO value is $\Omega_\Lambda = 0.6889 \pm 0.0056$, i.e.\ a
-sub-percent measurement ($0.81\%$ relative uncertainty). Any future
-measurement of $\Omega_\Lambda$ or $\Lambda$ that is incompatible
-with the predicted values at that precision,
-\begin{equation}
-	\Omega_{\rm vac} = 0.689749, \qquad
-	\Lambda_{\rm vac} = 1.082595\times 10^{-52}\ {\rm m^{-2}},
-	\label{eq:summary_prediction_values}
-\end{equation}
-would rule the identification out. Conversely, convergence on these
-values at sub-percent precision (DESI~DR2, Euclid, Roman, CMB-S4)
-would give substantial empirical support, though a first-principles
-derivation of the vacuum response would still be required to
-establish the identification.
+sub-percent measurement ($0.81\%$ relative uncertainty). The
+already-published DESI DR2 + CMB constraints (DESI Collaboration 2025)
+give $H_0 = 68.17 \pm 0.28$~km\,s$^{-1}$\,Mpc$^{-1}$ and
+$\Omega_m = 0.3027 \pm 0.0036$ in flat $\Lambda$CDM, implying
+$\Lambda \approx 1.136 \times 10^{-52}$~m$^{-2}$ --- about $4.9\%$ above
+$\Lambda_{\rm vac}$ and $\sim 4.5\sigma$ away in $H_0$. These published
+values are already in tension with the EWT prediction
+(Eq.~\eqref{eq:summary_prediction_values}) at the several-sigma level;
+they do not yet rule the identification out, but they do not support it
+either. DESI DR2 also shows a moderate preference ($2.7$--$4\sigma$) for
+evolving dark energy over a cosmological constant; this preference is
+qualitatively compatible with the relaxation mechanism of
+Section~\ref{sec:cosmo_dynamics_open}, which is however not yet
+predictive. Future sub-percent measurements (Euclid, Roman, CMB-S4)
+will decide between the EWT prediction and the DESI DR2 central values.
+A first-principles derivation of the vacuum response would still be
+required to establish the identification.
 
 \subsection{The Hubble Horizon Entropy}
 \label{sec:hubble_entropy}
@@ -7096,16 +7100,43 @@ In the thermodynamic cosmology of Haug (2026), the entropy of the Hubble horizon
 \begin{equation}
 	S = \frac{\pi R_H^2}{l_p^2},
 \end{equation}
-where \(R_H\) is the Hubble radius and \(l_p\) is the Planck length. In the EWT framework, both of these quantities are pure geometric expressions. Substituting the geometric Planck length \(\lambda_{l,\text{geom}}\) from Eq.~\eqref{eq:lambda_l_geom_final} and the Hubble radius \(R_H = \frac{\lambda_{l,\text{geom}}}{8(2\pi)^2} \left( \frac{T_p}{T_{\text{cmb}}} \right)^2\), the ratio \(R_H / \lambda_{l,\text{geom}}\) becomes independent of the electron mass and the speed of light. 
+where \(R_H\) is the Hubble radius and \(l_p\) is the Planck length. In the EWT framework, the geometric Planck length
+$\lambda_{l,\text{geom}}$ is independent of the electron mass and the
+speed of light: the electron mass cancels algebraically in
+$\lambda_{l,\text{geom}} = \sqrt{\hbar G/c^3}$. The ratio
+$R_H/\lambda_{l,\text{geom}}$ is not independent of them. Substituting
+the Hubble radius $R_H = \lambda_{l,\text{geom}} (T_p/T_{\text{cmb}})^2/H$
+and the Planck temperature of Eq.~\eqref{eq:Tp_geom},
+$T_p = (m_e c^2/k_B)\times(\text{geometric factor})$, gives
+\begin{equation}
+	\frac{R_H}{\lambda_{l,\text{geom}}}
+	= \frac{1}{H}
+	\left(\frac{T_p}{T_{\text{cmb}}}\right)^2
+	\propto \left(\frac{m_e c^2}{k_B T_{\text{cmb}}}\right)^2,
+\end{equation}
+and $S = \pi(R_H/\lambda_{l,\text{geom}})^2$ scales as
+$(m_e c^2/(k_B T_{\text{cmb}}))^4 = m_e^4 c^8/(k_B T_{\text{cmb}})^4$. The ratio
+$m_e c^2/(k_B T_{\text{cmb}}) \approx 2.18 \times 10^9$ is a physical
+dimensionless number (the electron rest energy in units of the CMB
+thermal energy); it is invariant under unit system changes, but it
+depends on the physical values of $m_e$ (a geometric prediction in EWT)
+and $T_{\text{cmb}}$ (the cosmological anchor). The value
+$S \approx 2.30 \times 10^{122}$ is a dimensionless number that carries
+this ratio; it is not a pure geometric quantity.
 
-The entropy is therefore a pure number determined by the BCC lattice geometry and the cosmological temperature ratio:
+Accordingly, $S$ is a dimensionless cosmological observable fixed jointly by the $m_e c^2/(k_B T_{\text{cmb}})$ ratio and the horizon scale rather than a pure geometric invariant:
 \begin{equation}
 	\boxed{
 		S = \pi \left( \frac{R_H}{\lambda_{l,\text{geom}}} \right)^2.
 	}
 	\label{eq:entropy_geom}
 \end{equation}
-Numerically, this yields the standard Bekenstein-Hawking entropy of the observable universe (\(S \approx 2.297588 \times 10^{122}\)), confirming that the thermodynamic properties of the horizon are a direct consequence of the EMC vacuum granularity.
+Numerically, this yields the standard Bekenstein-Hawking entropy of
+the observable universe ($S \approx 2.30 \times 10^{122}$). The EMC
+vacuum granularity fixes the geometric factor in
+Eq.~\eqref{eq:entropy_geom}; the remaining dependence enters through
+the horizon factor $H$ and the fourth power of the physical ratio
+$m_e c^2/(k_B T_{\text{cmb}})$.
 
 \subsection{Cosmological Radiation Density and $\Omega_\gamma$ Emergence}
 \label{sec:omega_gamma_emergence}
