@@ -1898,12 +1898,20 @@ The BCC lattice is anisotropic at the Planck scale, where the
 wavelength of a propagating mode is comparable to the lattice spacing
 $\lambda_l$; the dispersion relation is not exactly linear, and wave
 speeds depend on direction in the crystal frame. The effective Lorentz
-invariance and isotropic speed of light $c$ are infrared properties: at
+invariance and isotropic speed of light $c$ are infrared properties. At
 scales $\lambda \gg \lambda_l$, the dispersion relation becomes linear
-to leading order, and the elastic tensor averages over many unit cells
-to an isotropic effective continuum. The Planck-scale BCC crystal is
-the ultraviolet completion of the model; the observed isotropy of $c$
-is a long-wavelength property, not a Planck-scale symmetry.
+to leading order. In a cubic crystal the linear dispersion is in
+general direction-dependent (the longitudinal sound speed differs
+along different crystal axes), so a direction-independent $c$ requires
+the elastic tensor to be isotropic; for a cubic (BCC) lattice this
+holds only if the Zener condition $2C_{44} = C_{11} - C_{12}$ is
+satisfied by the microscopic pair potential, or if orientational or
+domain averaging is performed. The specific pair potential that would
+satisfy the Zener condition is not derived in this work; infrared
+isotropy is an assumption of the continuum limit, not a consequence of
+the octahedral point group $O_h$. The Planck-scale BCC crystal is the
+ultraviolet completion of the model; the observed isotropy of $c$ is
+a long-wavelength assumption, not a Planck-scale symmetry.
 
 This axiom is physically motivated: in any elastic medium with finite density and stiffness, there exists a speed of propagation (the speed of sound in the medium). The BCC lattice, as a discrete elastic medium, is no exception. The speed \(c\) is therefore not an empirical input but a derived property of the lattice, on the same footing as the speed of sound in a solid.
 
@@ -3293,8 +3301,7 @@ The far-field density profile, \(\eta(r)=1-r_s/r\), is derived from the
 static continuum equilibrium of the EMC lattice rather than selected as
 an ad hoc fitting ansatz.
 
-In the long-wavelength limit, \(r \gg \lambda_l\), the discrete BCC
-lattice is well approximated by an isotropic elastic continuum. Outside
+In the long-wavelength limit, \(r \gg \lambda_l\), the discrete BCC lattice is approximated by an isotropic elastic continuum in the long-wavelength limit; as in Section~\ref{sec:c_as_metric}, this isotropy requires either the Zener condition $2C_{44} = C_{11} - C_{12}$ on the microscopic pair potential or orientational averaging, and is an assumption of the continuum treatment rather than a consequence of cubic symmetry. Outside
 a bounded source region, where external volume forces vanish, the static
 response of such a medium is governed by the Laplace equation for the
 scalar strain field. Writing the normalized local EMC density as
@@ -7485,7 +7492,7 @@ The vacuum is modeled as a Body-Centered Cubic (BCC) lattice, where each lattice
 The arrangement of EMC centers forms a BCC lattice. In the Hermann-Mauguin notation, its full space group symmetry is $Im\bar{3}m$. This group encodes:
 \begin{itemize}
 	\item \textbf{Translations:} A three-dimensional translation group $\mathbb{Z}^3$. The fundamental translation length is the inter-EMC distance, identified with the Planck length $\lambda_l \approx 1.616 \times 10^{-35}$ m.
-	\item \textbf{Rotations and Reflections:} The full octahedral point group $O_h$, containing 48 symmetry operations. This ensures macroscopic isotropy and constant $c$.
+	\item \textbf{Rotations and Reflections:} The full octahedral point group $O_h$, containing 48 symmetry operations. Cubic symmetry alone does not imply elastic isotropy: a cubic crystal has three independent elastic constants ($C_{11}$, $C_{12}$, $C_{44}$) and is elastically isotropic only if the Zener condition $2 C_{44} = C_{11} - C_{12}$ holds (or if orientational averaging is performed). In the BCC lattice of the present work, the effective infrared isotropy of the long-wavelength elastic response is an assumption of the continuum limit, not a consequence of $O_h$ symmetry; the specific pair potential that would enforce the Zener condition is not derived here. See Section~\ref{sec:c_as_metric}.
 \end{itemize}
 
 \subsubsection{Local Symmetry: The Spherical Constituent $SO(3)_{\text{local}}$}
