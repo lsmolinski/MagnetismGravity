@@ -7748,8 +7748,17 @@ To bridge the gap between the discrete $Im\bar{3}m$ lattice and macroscopic grav
 In accordance with Sakharov's induced gravity, we define the gravitational constant $G$ as inversely proportional to the vacuum's structural resistance. We introduce the \textit{Vacuum Stiffness Tensor} $\mathcal{C}_{ijkl}$, where the effective stiffness is modulated by the geometric saturation $A_{\pi}$:
 
 \begin{equation}
-	\mathcal{C}_{ijkl} \cong \mathcal{Y}_{BCC} \cdot A_{\pi}^{4} \cdot \delta_{ij}\delta_{kl}
+	\mathcal{C}_{ijkl}
+	\cong \mathcal{Y}_{BCC} \cdot A_{\pi}^{4}
+	\left[
+	\delta_{ij}\delta_{kl}
+	+
+	\alpha\left(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}
+	- \tfrac{2}{3}\delta_{ij}\delta_{kl}\right)
+	\right]
+	\label{eq:vacuum_stiffness_tensor}
 \end{equation}
+where the first term is the hydrostatic (bulk) response and the second is the shear response, with $\alpha = \mu/K$ the dimensionless shear-to-bulk ratio. A purely hydrostatic tensor ($\alpha = 0$) would have identically zero shear modulus and would give $\sigma_{ij} \propto \delta_{ij}\operatorname{Tr}(\varepsilon)$; the shear term is required for the non-spherical deficits of Section~\ref{subsubsec:degraded_emc_wall} to induce a shear stress $\sigma_{\text{shear}}$ and for the shear-minimization argument that selects the spherical equilibrium shape. For the BCC lattice the shear coefficient is not derived independently here: in the cubic ($O_h$) case it corresponds to the standard three-constant form $C_{ijkl} = C_{12}\delta_{ij}\delta_{kl} + C_{44}(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}) + (C_{11}-C_{12}-2C_{44})\sum_a \delta_{ia}\delta_{ja}\delta_{ka}\delta_{la}$, and isotropy requires the Zener condition $2C_{44} = C_{11}-C_{12}$ (see Section~\ref{sec:c_as_metric}). The value of $\alpha$ is an input of the continuum treatment; only the presence of the shear term is required for the subsequent argument.
 
 Here, $\mathcal{Y}_{BCC}$ is the theoretical stiffness of the undisturbed BCC vacuum. The $A_{\pi}^{4}$ factor represents the energy density required to reach saturation. Crucially, the observed strength of gravity $G$ arises from the \textbf{inverse} of this volumetric stiffness, further diluted by the effective wave-center density:
 
