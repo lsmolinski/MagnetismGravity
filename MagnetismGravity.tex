@@ -1,5 +1,4 @@
 \documentclass[10pt,a4paper]{article}
-
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[english]{babel} % Używamy angielskiego dla stabilności kompilacji
@@ -23,6 +22,7 @@
 %\pagestyle{fancy}
 \usepackage{hyperref}
 \usepackage{pdflscape}
+\usepackage{pdfpages}
 \usepackage{longtable}
 \usepackage{float}
 \lstset{
@@ -10733,6 +10733,78 @@ literate={},
 caption={Console output from \texttt{ewt\_zero\_param\_trace.py}.},
 label={lst:ewt_zero_param_trace_output}
 ]{ewt_zero_param_trace.txt}
+
+\clearpage
+
+\section{Response to AI Review (DeepReview, 28.12.2026)}
+\label{sec:ai_review_response}
+
+The full DeepReview report is reproduced in Appendix~\ref{app:ai_review}
+for transparency. It is an AI-tool review bound to the frozen version
+5.5.3; line references apply to that version. The following summarizes
+the status of the reviewer's Major points and the priority list for the
+next iteration.
+
+
+\paragraph{Planned for next iterations (priority order).}
+\begin{enumerate}
+	\item \textbf{Trivial Tier-1 corrections} (reviewer points \S1.2, \S2,
+	\S3, \S4, \S6, \S7, \S14, \S16, \S27, \S28) --- 10 one-line fixes:
+	$m_e$-independence of $H_0$ and $\Lambda$, Sakharov $1/\Lambda^2$,
+	kg dimension convention, $\sigma$-tension for SM indirect $M_W$,
+	$G$ residual consistency, supernova wording, $\alpha_G$ classification,
+	duplicate labels, $S_{\text{tot}}$ formula, $10^{-6}$ ppm factor.
+	\item \textbf{Theoretical error budget} (reviewer \S28) --- quantify the
+	omitted corrections ($\zeta$, finite-lattice, $\sum\epsilon_G$);
+	reformulate falsification criteria at the $\sigma$ level.
+	\item \textbf{M4.8 circularity} (reviewer \S13.1) --- recompute monopole
+	amplitude with $\lambda_{l,\text{geom}}$; disclose CODATA $\lambda_l$
+	if not.
+	\item \textbf{Decadic anchor $r_e/r_\nu = 10^2$} (reviewer \S5.5, \S5.8) ---
+	attempt derivation or classify explicitly as postulate.
+	\item \textbf{248.8 ppm muon-shell reference} (reviewer \S16) --- provide
+	derivation in Section 19.
+	\item \textbf{Microscopic Hooke mechanics} (reviewer \S12) --- disclose
+	postulated attractive sign and postulated $n_\gamma = \eta^{-1}$ in
+	visible text (currently in \texttt{\% TODO} comments).
+	\item \textbf{Nonlinear soliton PDE} (reviewer \S26) --- discuss
+	stabilization mechanisms for Variant A/B/C.
+\end{enumerate}
+
+\paragraph{Acknowledged as open (long-term).}
+\begin{itemize}
+	\item Full microscopic derivation of $G_{\text{geom}}$ from BCC elastic
+	constants (reviewer \S13, \S14).
+	\item First-principles derivation of $n_\gamma = \eta^{-1}$ from 3D
+	lattice dynamics (reviewer \S12).
+	\item Complete derivations of $\alpha$, $a_l$, $G$ without any postulate
+	(reviewer \S2, \S4).
+\end{itemize}
+
+\paragraph{Reviewer points on which the manuscript already distinguishes
+	the relevant status.}
+\begin{itemize}
+	\item ``Both predictions are ansatz-based'' (reviewer \S7) --- the
+	methodological distinction between perturbative QFT and an
+	algebraic ansatz is stated in L0858--L0865; wording revised in v5.5.4.
+	\item ``Postulates presented as derivations'' (reviewer \S4) --- the
+	$v_{\max}=c$ saturation condition and the $S$-geometry are already
+	classified as postulates in \texttt{app:inventory\_status} and in
+	the revised Section~\ref{sec:quintic_origin} (v5.5.3).
+	\item ``$\alpha_G$ independence of anchors'' (reviewer \S11.9) ---
+	conditional on the decadic anchor; noted in \S5.5 and \S5.8.
+\end{itemize}
+
+The ~50 Minor points (typos, stale values, cross-references) are
+itemized in Appendix~\ref{app:ai_review} and are scheduled for the next
+iteration along with the Tier-1 corrections.
+
+\clearpage
+
+\section{AI Review Report (DeepReview, 28.12.2026)}
+\label{app:ai_review}
+
+\includepdf[pages=-, fitpaper=true, artifact=false]{DeepReview.pdf}
 
 \clearpage
 
