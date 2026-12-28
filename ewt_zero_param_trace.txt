@@ -149,15 +149,15 @@ SI04  DERIVED                        hbar_geom             1.054572014e-34 J s  
       formula       : (m_e * c0 * r_e) / alpha_geom
       intermediates : m_e * c0 * r_e [J*s]=7.69556901e-37, alpha_geom=7.29733855e-03
       note          : Derived using r_e from the anchor layer and alpha_geom from Layer I.
-SI05  DERIVED                        G_Base                1.669009711e+15 m^3 kg^-1 s^-2                -         -
+SI05  DERIVED                        G_Base_prefactor      1.669009711e+15 m^3 kg^-1 s^-2                -         -
       role          : si_derived_scale
-      formula       : (c0^2 * r_e / m_e) * (1 / A_pi) * (1 / (N_geom * A_pi))^3
-      intermediates : c0^2 * r_e / m_e [m^3 kg^-1 s^-2]=2.78024743e+32, 1 / A_pi=7.29733634e-03, (1 / (N_geom * A_pi))^3=8.22642326e-16
-      note          : Derived base geometric gravitational factor before K_WC and sqrt(N_nu,eff) decoupling.
+      formula       : (c0^2 * r_e / m_e) * (1 / A_pi) * (1 / (N_geom * A_pi))^3 = G_Base * Omega_Push
+      intermediates : c0^2 * r_e / m_e [m^3 kg^-1 s^-2] (= G_Base of engine)=2.78024743e+32, Omega_Push = 1/A_pi * (1/(N_geom A_pi))^3=6.00309775e-18, G_Base_prefactor [m^3 kg^-1 s^-2]=1.66900971e+15
+      note          : Geometry-prefactor part of the gravitational chain: G_Base * Omega_Push. G_Base itself (c^2 r_e / m_e = 2.780247e32 m^3 kg^-1 s^-2) is the base soliton identity of sec:geometric_identity; the trace uses G_Base_prefactor = G_Base * Omega_Push in the chain G_EWT = G_Base_prefactor / (K_WC sqrt(N_nu,eff)).
 SI06  DERIVED                        G_EWT                 6.677438860e-11 m^3 kg^-1 s^-2     6.674305e-11   0.04695
       role          : si_derived_scale
-      formula       : G_Base / (K_WC * sqrt_N_nu_eff)
-      intermediates : G_Base=1.66900971e+15, K_WC * sqrt_N_nu_eff=2.49947584e+25
+      formula       : G_Base_prefactor / (K_WC * sqrt_N_nu_eff)
+      intermediates : G_Base_prefactor=1.66900971e+15, K_WC * sqrt_N_nu_eff=2.49947584e+25
       note          : Derived composite gravitational constant from BCC lattice and SI conversions/anchors.
 SI07  DERIVED                        alpha_G_SI_check      1.752632928e-45 1                             -         -
       role          : si_derived_scale
@@ -186,9 +186,9 @@ SI11  DERIVED                        lambda_C_reduced      3.861593397e-13 m    
       note          : Derived reduced Compton wavelength of the electron in SI units (hbar / (m_e * c0)).
 SI12  DERIVED                        T_P                   1.416451261e+32 K                             -         -
       role          : si_derived_scale
-      formula       : (1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT)
-      intermediates : (m_e*c0^2)/k_B [K]=5.92989658e+09, geom_factor_eq13=2.69399180e+29, T_P_from_eq13 [K]=1.59750928e+39
-      note          : Derived Planck temperature from closed trinity and SI Boltzmann conversion k_B.
+      formula       : (1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT) = (m_e c^2 / k_B) / sqrt(alpha_G)
+      intermediates : (m_e*c0^2)/k_B [K]=5.92989658e+09, 1/sqrt(alpha_G)=2.38866099e+22, T_P_from_eq13 [K]=1.41645126e+32
+      note          : Derived Planck temperature from closed trinity and SI Boltzmann conversion k_B. The algebraic identity (m_e c^2/k_B)/sqrt(alpha_G) reproduces the value from the direct formula.
 SI12b PARTIAL_DERIVED                H_horizon_factor      3.158273408e+02 1                             -         -
       role          : identified
       formula       : 8 * (2 * pi)^2 = 32 * pi^2
@@ -217,7 +217,7 @@ SI15  DERIVED_WITH_IMPORT_INHERIT    S_horizon            2.297588356e+122 1    
 SI16  PARTIAL_DERIVED                Omega_gamma           5.526213302e-05 1                  5.402000e-05   2.29939
       role          : identified
       formula       : rho_gamma / rho_crit = 8*pi^3/(45*H^2) = 1/(5760*pi)
-      intermediates : rho_gamma [J/m^3]=4.17479859e-14, rho_crit [J/m^3]=7.55453755e-10, Omega_gamma_algebraic [1/(5760*pi)]=5.52621330e-05, relative_difference=4.90481508e-16
+      intermediates : rho_gamma [J/m^3]=4.17479859e-14, rho_crit [J/m^3]=7.55453755e-10, Omega_gamma_algebraic [1/(5760*pi)]=5.52621330e-05, relative_difference=3.67861131e-16
       note          : Algebraic consequence of the horizon factor H = 32*pi^2 (PARTIAL_DERIVED, phase-unit ansatz): all dimensional constants (hbar, G, c, k_B, T_cmb) cancel identically in the ratio, and the result 1/(5760*pi) depends only on H. The status is PARTIAL_DERIVED because H itself is an ansatz; the derivation from H is complete. Not a prediction of the trinity.
 SI17  PARTIAL_DERIVED                Omega_vac             6.897488579e-01 1                             -         -
       role          : identified

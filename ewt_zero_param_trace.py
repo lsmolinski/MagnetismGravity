@@ -676,31 +676,33 @@ def run_si_conversion_layer(
         ref=REF_HBAR,
         note="Derived using r_e from the anchor layer and alpha_geom from Layer I.",
     )
+    g_base_full = (c0**2) * r_e / m_e
+    omega_push = (1.0 / a_pi) * ((1.0 / (n_geom * a_pi)) ** 3)
     g_base = record(
         "SI05",
         "DERIVED",
         "si_derived_scale",
-        "G_Base",
-        "(c0^2 * r_e / m_e) * (1 / A_pi) * (1 / (N_geom * A_pi))^3",
-        ((c0**2) * r_e / m_e) * (1.0 / a_pi) * ((1.0 / (n_geom * a_pi)) ** 3),
+        "G_Base_prefactor",
+        "(c0^2 * r_e / m_e) * (1 / A_pi) * (1 / (N_geom * A_pi))^3 = G_Base * Omega_Push",
+        g_base_full * omega_push,
         "m^3 kg^-1 s^-2",
         intermediates={
-            "c0^2 * r_e / m_e [m^3 kg^-1 s^-2]": (c0**2) * r_e / m_e,
-            "1 / A_pi": 1.0 / a_pi,
-            "(1 / (N_geom * A_pi))^3": (1.0 / (n_geom * a_pi)) ** 3,
+            "c0^2 * r_e / m_e [m^3 kg^-1 s^-2] (= G_Base of engine)": g_base_full,
+            "Omega_Push = 1/A_pi * (1/(N_geom A_pi))^3": omega_push,
+            "G_Base_prefactor [m^3 kg^-1 s^-2]": g_base_full * omega_push,
         },
-        note="Derived base geometric gravitational factor before K_WC and sqrt(N_nu,eff) decoupling.",
+        note="Geometry-prefactor part of the gravitational chain: G_Base * Omega_Push. G_Base itself (c^2 r_e / m_e = 2.780247e32 m^3 kg^-1 s^-2) is the base soliton identity of sec:geometric_identity; the trace uses G_Base_prefactor = G_Base * Omega_Push in the chain G_EWT = G_Base_prefactor / (K_WC sqrt(N_nu,eff)).",
     )
     g_ewt = record(
         "SI06",
         "DERIVED",
         "si_derived_scale",
         "G_EWT",
-        "G_Base / (K_WC * sqrt_N_nu_eff)",
+        "G_Base_prefactor / (K_WC * sqrt_N_nu_eff)",
         g_base / (k_wc * sqrt_n_nu),
         "m^3 kg^-1 s^-2",
         intermediates={
-            "G_Base": g_base,
+            "G_Base_prefactor": g_base,
             "K_WC * sqrt_N_nu_eff": k_wc * sqrt_n_nu,
         },
         ref=REF_G,
@@ -783,21 +785,21 @@ def run_si_conversion_layer(
         note="Derived reduced Compton wavelength of the electron in SI units (hbar / (m_e * c0)).",
     )
     t_p_rest_k = (m_e * (c0**2)) / k_b
-    t_p_geom_factor = math.sqrt((alpha_geom / anchor["alpha_g_anchor"]) * (anchor["r_nu_over_lambda_l"] * r_nu_over_r_e))
+    t_p_geom_factor = 1.0 / math.sqrt(anchor["alpha_g_anchor"])
     t_p = record(
         "SI12",
         "DERIVED",
         "si_derived_scale",
         "T_P",
-        "(1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT)",
+        "(1 / k_B) * sqrt(hbar_geom * c0^5 / G_EWT) = (m_e c^2 / k_B) / sqrt(alpha_G)",
         (1.0 / k_b) * math.sqrt((hbar_geom * (c0**5)) / g_ewt),
         "K",
         intermediates={
             "(m_e*c0^2)/k_B [K]": t_p_rest_k,
-            "geom_factor_eq13": t_p_geom_factor,
+            "1/sqrt(alpha_G)": t_p_geom_factor,
             "T_P_from_eq13 [K]": t_p_rest_k * t_p_geom_factor,
         },
-        note="Derived Planck temperature from closed trinity and SI Boltzmann conversion k_B.",
+        note="Derived Planck temperature from closed trinity and SI Boltzmann conversion k_B. The algebraic identity (m_e c^2/k_B)/sqrt(alpha_G) reproduces the value from the direct formula.",
     )
 
     h_horizon = record(
