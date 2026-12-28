@@ -102,7 +102,7 @@ K_B           = 1.380649e-23    # exact SI 2019
 T_CMB_COBE_FIRAS = 2.7255       # COBE/FIRAS anchor (Fixsen 2009)
 LAMBDA_PLANCK = 1.089e-52       # 3*Omega_L*H_0^2/c^2 on the Planck 2018 base set, rounded [m^-2]
 OMEGA_L_BAO   = 0.6889          # Planck 2018 with BAO
-
+OMEGA_L_BASE  = 0.6847          # Planck 2018 base set (TT,TE,EE+lowE+lensing)
 
 # ----------------------------------------------------------------------
 # 1. Sector value functions
@@ -274,7 +274,7 @@ SECTOR_TARGETS = {
     "sin2_W": SIN2_THETA_W,
     "sin_C": SIN_THETA_C_PDG,
     "Lambda_vac": LAMBDA_PLANCK,
-    "Omega_vac": OMEGA_L_BAO,
+    "Omega_vac":  OMEGA_L_BASE,    
 }
 
 SECTOR_LABELS = {

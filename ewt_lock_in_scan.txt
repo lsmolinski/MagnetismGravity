@@ -56,7 +56,7 @@ a_tau                 2.203e-01 3.158906e-04   1.433929e-03       779.92
 sin^2(theta_W)       -4.548e-02 1.131546e-02   2.488032e-01      1031.78
 sin(theta_C)         -4.086e-04 1.999256e-05   4.893540e-02       742.47
 Lambda_vac           -1.201e+01 5.881942e-03   4.895955e-04       778.42
-Omega_vac            -1.388e-02 1.232193e-03   8.877118e-02       854.57
+Omega_vac            -1.388e-02 7.373825e-03   5.312342e-01      1647.72
 
 ==============================================================================
 SECTION 3: GROUPING
@@ -72,7 +72,7 @@ WEAK (consistent, 1-100%):
   a_mu               N_opt =   661.692453 resolution = 1.769919e-01
   sin^2(theta_W)     N_opt =  1031.775418 resolution = 2.488032e-01
   sin(theta_C)       N_opt =   742.468785 resolution = 4.893540e-02
-  Omega_vac          N_opt =   854.570378 resolution = 8.877118e-02
+  Omega_vac          N_opt =  1647.720985 resolution = 5.312342e-01
 
 NO CONSTRAINT (>100%):
   alpha^-1           N_opt =   105.849669 resolution = 6.352814e+00

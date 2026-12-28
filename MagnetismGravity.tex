@@ -9112,7 +9112,7 @@ from the resolution column.
 		\midrule
 		\multicolumn{4}{l}{\textit{WEAK (consistent, $1\%$--$100\%$)}} \\
 		$\sin\theta_C$       & $-4.086 \times 10^{-4}$   & $4.89 \times 10^{-2}$ & 742.47 \\
-		$\Omega_{\text{vac}}$  & $-1.388 \times 10^{-2}$   & $8.88 \times 10^{-2}$ & 854.57 \\
+		\(\Omega_{\text{vac}}\)  & \(-1.388 \times 10^{-2}\)   & \(5.31 \times 10^{-1}\) & 1647.72 \\
 		$\sin^2\theta_W$     & $-4.548 \times 10^{-2}$   & $2.49 \times 10^{-1}$ & 1031.78 \\
 		$a_e$                & $+1.285 \times 10^{-3}$   & $1.77 \times 10^{-1}$ & 661.63 \\
 		$a_\mu$              & $+1.415 \times 10^{-3}$   & $1.77 \times 10^{-1}$ & 661.69 \\
@@ -9173,9 +9173,17 @@ The independent primary agreement remains $G$ vs $a_\tau$:
 	N_{\text{opt}} = 778.8330 \text{ vs } 779.9210, \qquad
 	\Delta = 0.1396\% \text{ of } N_{\text{geom}}.
 \end{equation}
-This is the central quantitative result: $G$ and $a_\tau$ independently
-locate $N$ with resolutions of $3.91 \times 10^{-5}$ ($0.0039\%$) and $1.43 \times 10^{-3}$ ($0.14\%$), and they agree to
-$0.14\%$. The cosmological chain adds a third PRIMARY row
+This is the central quantitative result: $G$ and $a_\tau$ locate $N$
+with resolutions of $3.91 \times 10^{-5}$ ($0.0039\%$) and
+$1.43 \times 10^{-3}$ ($0.14\%$), and they agree to $0.14\%$. The two
+chains are constructed from different inputs: $G$ is anchored to
+CODATA, while $a_\tau$ is anchored to the Standard Model prediction
+($1177.21$~ppm, not an experimental measurement; see
+Table~\ref{tab:lock_in_targets}). The agreement is therefore a
+\emph{cross-chain consistency check} between the gravitational sector
+and the recursive lepton-shell sector, not two independent experimental
+constraints. $G$ is currently the sole experimental primary leg of the
+lock-in. The cosmological chain adds a third PRIMARY row
 ($\Lambda_{\text{vac}}$), but it is a consequence of $G$ rather than an
 independent signal. The independent cosmological signal is
 $\Omega_{\text{vac}}$ (WEAK, resolution $8.88 \times 10^{-2}$), which
@@ -9233,10 +9241,14 @@ can take.
 		$\beta = -12.01$ from $G$, so its resolution of
 		$4.90 \times 10^{-4}$ is not an independent constraint
 		on $N$. \\
-		$\Omega_{\text{vac}}$ & \texttt{OMEGA\_L\_BAO} $= 0.6889$
-		& Planck+BAO. Independent of $G$ (tests only
-		$\varepsilon_M(N)$ through $C_{\text{gap}}$); resolution
-		$8.88 \times 10^{-2}$. \\
+		\(\Omega_{\text{vac}}\) & \texttt{OMEGA\_L\_BASE} $= 0.6847$
+		& Planck 2018 base set (same dataset as $\Lambda_{\text{vac}}$).
+		Independent of $G$ (tests only $\varepsilon_M(N)$ through
+		$C_{\text{gap}}$); resolution $5.31 \times 10^{-1}$. The +BAO
+		set gives $+0.15\sigma$ (better agreement), while $\Lambda_{\text{vac}}$
+		at +BAO is $-2.08\%$ (stated as a tension in
+		Section~\ref{sec:summary_vacuum_fraction}); we use the base set
+		for both rows for dataset consistency. \\
 		$\alpha^{-1}$, $a_e$, $a_\mu$, $\sin\theta_C$
 		& CODATA and PDG values & Measured. \\
 		\bottomrule
