@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-From manuscript version: 5.5.1 or later
+From manuscript version: 5.5.3 or later
 M4/EWT - N as the internal lock-in point: drift, resolution, grouping.
 
 OpenWave criterion:
@@ -74,6 +74,7 @@ try:
         derive_lambda_l_geometric,
         gravity_sector,
         compute_lepton_amms,
+        compute_neutrino_electron_scale,
     )
 except ImportError:
     raise ImportError(
@@ -82,27 +83,16 @@ except ImportError:
 
 
 def _resolve_r_e_geometric(n_geom: float, r_nu: float, e_charge: float = E_CHARGE_CODATA) -> float:
-    fn = getattr(_ewt_engine, "derive_r_e_geometric", None)
-    if callable(fn):
-        for kwargs in (
-            {"N_geom": n_geom, "r_nu": r_nu, "e_charge": e_charge},
-            {"N_input": n_geom, "r_nu": r_nu, "e_charge": e_charge},
-            {"N_geom": n_geom, "r_nu": r_nu},
-            {"r_nu": r_nu},
-        ):
-            try:
-                res = fn(**kwargs)
-                return float(res["r_e_geom"] if isinstance(res, dict) else res)
-            except TypeError:
-                continue
-        try:
-            res = fn(n_geom)
-            return float(res["r_e_geom"] if isinstance(res, dict) else res)
-        except TypeError:
-            pass
-    scale_fn = getattr(_ewt_engine, "compute_neutrino_electron_scale", None)
-    scale = float(scale_fn()) if callable(scale_fn) else 100.0
-    return r_nu * scale
+    """Return r_e = scale * r_nu (decadic anchor) at the same N as r_nu.
+
+    Do NOT call derive_r_e_geometric(N) here: it internally calls
+    derive_eps_M_from_BCC(N), which treats its argument as the ideal
+    stiffness (before zeta) and applies (1-zeta) internally. Passing
+    N_geom would apply (1-zeta) twice and break the r_e = 100 * r_nu
+    relation. The r_nu passed in is already derived from alpha(N) at
+    the same N, so r_e = scale * r_nu is the correct decadic anchor.
+    """
+    return r_nu * compute_neutrino_electron_scale()
 
 
 # ----------------------------------------------------------------------

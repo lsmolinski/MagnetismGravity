@@ -230,7 +230,7 @@ has been transformed in the EWT framework:
 	\toprule
 	\textbf{Wheeler concept} & \textbf{Original meaning} & \textbf{EWT implementation / stance} \\
 	\midrule
-	Geometrodynamics & Continuous 3‑geometry, geons & Discrete BCC lattice, EMC units, $N_{\text{final}}=8\pi^4$ \\
+	Geometrodynamics & Continuous 3‑geometry, geons & Discrete BCC lattice, EMC units, $N_{\text{geom}} = 8\pi^4(1-\zeta)$ \\
 	Quantum foam & Chaotic Planck‑scale topology & Ordered BCC crystal, static packing deficit \\
 	Pregeometry & Abstract information substrate & Concrete BCC lattice with calculable elasticity \\
 	It from bit & Information ontological primacy & Superseded by Geometric Realism (Geometry precedes information) \\
@@ -7866,7 +7866,7 @@ void impedance, normalized to the occupied fraction:
 	= \frac{8 - \sqrt{3}\pi}{\sqrt{3}\pi \cdot 8\pi^4}
 	\approx 6.0 \times 10^{-4},
 \end{equation}
-within $3.4\%$ of the observed $\zeta \approx 5.8 \times 10^{-4}$.
+giving the zero-calibration value $\zeta = 6.034 \times 10^{-4}$ used throughout this work (Section~\ref{sec:alpha_geometric_deficit}).
 The normalization by $\eta$ reflects that geometric impedance 
 acts on the \emph{occupied} sublattice, not the total volume.
 
@@ -7983,9 +7983,9 @@ parameter derived in Section~\ref{sec:magnetic_deficit}:
 	= \frac{1}{8\pi^{7}(1-\zeta)} .
 \end{equation}
 In the ideal continuum limit \(\zeta\to 0\), this reduces to \(\epsilon_M = 1/(8\pi^7)\).
-The approximate equality reflects the $0.058\%$ lattice impedance $\delta$
-between the calibrated stiffness $N_{\text{final}}$ and the ideal geometric
-limit $8\pi^{4}$, as discussed in
+The approximate equality reflects the $0.0603\%$ lattice impedance $\zeta$
+between the geometric stiffness $N_{\text{geom}} = 8\pi^4(1-\zeta)$ and
+the ideal geometric limit $8\pi^{4}$, as discussed in
 Section~\ref{sec:eliminating_fine_tunig_paradigm}.  Physically, $\epsilon_{M}$
 measures the fractional loss of stiffness caused by the soliton's spin-induced
 magnetic torque. To eliminate any systemic ambiguity with the standard wave
@@ -8000,20 +8000,19 @@ number (8) and the dimensional budget of the charged weak scale ($\pi^{7}$).
 
 For numerical implementation, two values of $\gamma$ are available:
 \begin{itemize}
-	\item $\gamma_{\text{geo}} = 8\pi^{7} \approx 2.4162 \times 10^{4}$ --- the
-	pure geometric limit corresponding to ideal BCC packing ($N_{\text{geo}} =
+	\item $\gamma_{\text{ideal}} = 8\pi^{7} \approx 2.4162 \times 10^{4}$ --- the
+	pure geometric limit corresponding to ideal BCC packing ($N_{\text{ideal}} =
 	8\pi^{4}$);
-	\item $\gamma_{\text{final}} = N_{\text{final}}\pi^{3} \approx 2.4148 \times
-	10^{4}$ --- the value calibrated to the measured fine-structure constant,
-	differing from $\gamma_{\text{geo}}$ by the lattice impedance $\delta
-	\approx 0.058\%$ (see Section~\ref{sec:eliminating_fine_tunig_paradigm}).
+	\item $\gamma = N_{\text{geom}}\pi^{3} \approx 2.4141 \times 10^{4}$ --- the
+	zero-calibration value, differing from $\gamma_{\text{ideal}}$ by the lattice
+	impedance $\zeta \approx 0.0603\%$ (see
+	Section~\ref{sec:eliminating_fine_tunig_paradigm}).
 \end{itemize}
-The choice between them is not arbitrary: the $0.058\%$ difference encodes the
-non‑ideal spherical packing fraction of the physical BCC lattice, and it may
+The choice between them is not arbitrary: the $0.0603\%$ difference encodes the
+non-ideal spherical packing fraction of the physical BCC lattice, and it may
 prove decisive for discriminating $K=10$ from neighbouring configurations in
-a numerical simulation.  The OpenWave implementation should initially use
-$\gamma_{\text{final}}$ (anchored to the measured $\alpha$) and, if
-necessary, explore the geometric limit as a consistency check.
+a numerical simulation. The OpenWave implementation uses the zero-calibration
+$\gamma = N_{\text{geom}}\pi^{3}$.
 
 \subsection{Proposed Forms of the Nonlinear Term}
 
@@ -8026,7 +8025,7 @@ The simplest form compatible with NLS-type soliton equations is the cubic
 \begin{equation}\label{eq:F_cubic}
 	\boxed{\mathcal{F}(\Psi) = -\gamma\,\Psi^{3}
 		= -\frac{1}{\epsilon_{M}}\,\Psi^{3}
-		= -N_{\text{final}}\,\pi^{3}\,\Psi^{3}} .
+		= -N_{\text{geom}}\,\pi^{3}\,\Psi^{3}} .
 \end{equation}
 A term proportional to $-\Psi^{3}$ (for $\gamma > 0$) is the lowest-order
 odd nonlinearity that produces self-focusing; it corresponds to the
@@ -8170,7 +8169,7 @@ M4 implementation described in Section~\ref{sec:outlook}.
 	at exactly ten wave centres, pending numerical confirmation that $Q=10$ is
 	energetically preferred over neighbouring integers $Q=8,9,11$ within the
 	$Im\bar{3}m$ projection.
-	\item The \textbf{BCC stiffness constant} $N_{\text{final}}$ (or its geometric
+	\item The \textbf{BCC stiffness constant} $N_{\text{geom}}$ (or its geometric
 	limit $8\pi^{4}$) fixes the numerical value of the coupling without
 	adjustable parameters.
 \end{enumerate}
@@ -8181,7 +8180,7 @@ The Dimensional Weight Operator $\hat{W}(n)$ (Section~\ref{sec:dim_weight_operat
 assigns a distinct degree of freedom to each factor of $\pi$ in the coupling
 budget. The nonlinear coefficient \eqref{eq:gamma_coeff} can be written as
 \begin{equation}
-	\gamma = \frac{1}{\epsilon_{M}} = N_{\text{final}}\,\pi^{3}
+	\gamma = \frac{1}{\epsilon_{M}} = N_{\text{geom}}\,\pi^{3}
 	\;\approx\; 8\pi^{7}
 	= 8\;\cdot\;\pi^{(1)}\pi^{(2)}\pi^{(3)}\pi^{(4)}\pi^{(5)}\pi^{(6)}\pi^{(7)},
 \end{equation}
@@ -8299,9 +8298,8 @@ simulation.
 	\item The general soliton wave equation is
 	$(\partial_{t}^{2} - c^{2}\nabla^{2})\Psi + \mathcal{F}(\Psi) = 0$.
 	\item The coupling coefficient is fixed by BCC geometry:
-	$\gamma = 1/\epsilon_{M} = N_{\text{final}}\pi^{3} \approx 2.41\times 10^{4}$.
-	Two variants are available: $\gamma_{\text{final}}$ (anchored to $\alpha$) and
-	$\gamma_{\text{geo}} = 8\pi^{7}$ (ideal BCC limit); the $0.058\%$ difference
+	$\gamma = 1/\epsilon_{M} = N_{\text{geom}}\pi^{3} \approx 2.41\times 10^{4}$.
+	The ideal BCC limit is $\gamma_{\text{ideal}} = 8\pi^{7}$; the $0.0603\%$ difference
 	may be critical for K‑selectivity.
 	\item Three complementary forms for $\mathcal{F}$ are proposed:
 	\begin{enumerate}
@@ -8569,7 +8567,19 @@ The EWT model identifies the Higgs as a resonant state (\(K_{WC}=117\)) rather t
 The following outcomes represent critical tests that can either **falsify the core tenets of the EWT model** or place stringent constraints on specific parameters and hypotheses. These tests are focused on the **existence or non-existence** of predicted effects, independent of the sign of the dynamic coupling (Hypotheses 1 and 2).
 
 \begin{itemize}
-	\item \textbf{Falsification of Fundamental Constants ($G$):} Precise measurements of $G$ consistently rejecting $G_{\rm model}$ (Eq. \ref{sec:g_predictions_pp}) beyond the level of uncertainty while maintaining the assumed values of microscopic parameters.
+	\item \textbf{Falsification of Fundamental Constants ($G$):} Precise
+	measurements of $G$ consistently rejecting $G_{\rm model}$
+	(Section~\ref{sec:g_predictions_pp}) beyond the combined experimental
+	and theoretical error budget. The model's predictions currently carry
+	residuals of $0.047\%$ ($G$), $0.023\%$ ($a_e$), and $0.025\%$ ($a_\mu$)
+	against CODATA/PDG values; these residuals exceed the experimental
+	uncertainties and are attributed to unquantified geometric corrections
+	--- the residual lattice impedance $\zeta$, finite-lattice and
+	EMC-packing corrections, and the residual gravitational deficit
+	$\sum\epsilon_G$ --- whose magnitude is not fixed in the present
+	formulation. A measurement that rejects the prediction beyond this
+	unquantified theoretical budget would falsify the model; until the
+	budget is quantified, the residuals are a tension, not a falsification.
 	\item \textbf{Falsification of Dynamic Coupling ($G(B)$):} The observation of a null effect, i.e., the absence of any observed $G(B)$ dependence above the detection threshold, assuming the technical feasibility of such a test. This outcome would support \textbf{Hypothesis 3 (No Influence)} and refute the core idea of magneto-geometric coupling.
 	\item \textbf{Falsification of Correlations:} The absence of statistical correlations between fluctuations in $G$ and external factors (neutrino flux, magnetic fields) within the range predicted by the model (ref. Section \ref{sec:neutrino_correlations_pp}).
 \item \textbf{Falsification of Full Lepton AMM Predictions ($a_e$, $a_{\mu}$, $a_{\tau}$):} 
@@ -8593,6 +8603,21 @@ compact monotonic sequence of prediction errors---$0.022769\% \to 0.025044\%
 that breaks this monotonicity would also indicate a structural tension with 
 the BCC lattice framework.
 \end{itemize}
+
+\paragraph{Current status.} The EWT predictions currently carry residuals
+of $0.047\%$ for $G$, $0.023\%$ for $a_e$, and $0.025\%$ for $a_\mu$
+against CODATA/PDG values. These residuals exceed the experimental
+uncertainties by factors of $\sim 20$ to $\sim 10^{6}$ and are attributed
+to unquantified geometric corrections --- the residual lattice impedance
+$\zeta$, finite-lattice and EMC-packing corrections, and the residual
+gravitational deficit $\sum\epsilon_G$ --- whose magnitude is not fixed
+in the present formulation. The falsification criteria stated above
+therefore require a measurement that rejects the prediction beyond the
+combined experimental and theoretical error budget. The model is
+currently in tension with the data at the level of these residuals; it
+is not falsified until the theoretical error budget is quantified. The
+quantification of these corrections is an open objective of the present
+formulation.
 
 \subsection{Practical Considerations and Detection Limits}
 \label{sec:practical_considerations}
@@ -8735,7 +8760,20 @@ The structural integrity of the EWT framework is evaluated through the stability
 \end{equation}
 where \(\epsilon_G\) is the gravitational deficit associated with the reference soliton. This equivalence suggests that the statutory constituent count, derived from the ratio of the neutrino radius to the Planck scale, must inherently align with the geometric deficit required to scale gravity from its classical base \(G_{\text{Base}}\) to the observed value.
 
-To verify the absence of numerical fine-tuning, a sensitivity analysis was conducted by applying relative perturbations of \(\pm 20\%\) to the primary geometric inputs: the statutory neutrino radius \(r_\nu\) and the fundamental EMC spacing \(\lambda_l\). The resulting compliance curves are shown in Fig.~\ref{fig:robustness_analysis}. They demonstrate that even under significant variations in the input scales, the compliance ratios remain strictly within the \(\pm 30\%\) tolerance boundaries.
+To verify the absence of numerical fine-tuning, a sensitivity analysis was
+conducted by applying relative perturbations to the primary geometric
+inputs: the statutory neutrino radius $r_\nu$ and the fundamental EMC
+spacing $\lambda_l$. Because $N_{\nu,\text{stat}} \propto (r_\nu/\lambda_l)^3$,
+a $\pm 20\%$ perturbation gives $+72.8\%$ / $-48.8\%$ in $N_{\nu,\text{stat}}$
+for $r_\nu$ and $+95.3\%$ for $\lambda_l$; the compliance curves exit the
+$\pm 30\%$ band near $|\delta r/r| \approx 9$--$11\%$. The resulting curves
+are shown in Fig.~\ref{fig:robustness_analysis}. The sensitivity is the
+expected cube-law scaling: a $20\%$ change in the input gives a factor
+$\sim 2$--$3$ change in the output, which is a coarse (not fine-tuned)
+response. The model does not require fine-tuning of the input scales:
+the absence of fine-tuning is evidenced by the fact that the input scales
+can be varied by $\sim 10\%$ while the output remains within $\sim 30\%$,
+not by a claim that the output is invariant under larger perturbations.
 
 \begin{figure}[ht!]
 	\centering
@@ -8743,8 +8781,7 @@ To verify the absence of numerical fine-tuning, a sensitivity analysis was condu
 	\caption{\textbf{Structural Robustness Analysis of the Statutory Density \(N_{\nu,\text{stat}}\).}
 		The plot tracks the stability of the statutory background population
 		\(N_{\nu,\text{stat}}\) against relative fluctuations in the neutrino radius
-		\(r_\nu\) and the EMC spacing \(\lambda_l\). Both curves remain within the
-		established \(\pm 30\%\) compliance boundaries (0.7 to 1.3 ratio). This
+		\(r_\nu\) and the EMC spacing \(\lambda_l\). The curves exit the $\pm 30\%$ compliance band near $|\delta r/r| \approx 9$--$11\%$; at $\pm 20\%$ the cube-law scaling gives $+72.8\%$ / $-48.8\%$ ($r_\nu$) and $+95.3\%$ ($\lambda_l$). The sensitivity is the expected coarse response ($N_{\nu,\text{stat}} \propto (r_\nu/\lambda_l)^3$), not a fine-tuning of the input scales. This
 		stability ensures that the geometric vacuum parameters do not require
 		fine-tuning.}
 	\label{fig:robustness_analysis}
@@ -8853,7 +8890,16 @@ A fundamental consistency check is the interdependence between \(G\) and \(a_e\)
 	\label{fig:ewt_point_locked}
 \end{figure}
 
-At this point, \(G_{\text{geom}}\) and \(a_e^{\text{EWT}}\) are both determined from the same BCC lattice parameters, as illustrated in Fig.~\ref{fig:ewt_point_locked}. This is not a fit: the value of \(N_{\text{geom}}\) is fixed by the packing geometry and the impedance \(\zeta\).
+At this point, \(G_{\text{geom}}\) and \(a_e^{\text{EWT}}\) are both
+determined from the same BCC lattice parameters, as illustrated in
+Fig.~\ref{fig:ewt_point_locked}. The figure is a schematic illustration:
+the two curves are rescaled to intersect at \(N_{\text{geom}}\) for display
+purposes (the vertical normalization is arbitrary). It is not an
+independent test of \(N_{\text{geom}}\). The value of \(N_{\text{geom}}\)
+is fixed by the packing geometry and the impedance \(\zeta\); the
+independent constraint from \(G\) and \(a_\tau\) is in
+Section~\ref{sec:lock_in_test} (where \(N_{\text{opt}}\) values agree to
+\(0.14\%\) without rescaling).
 
 \subsection{Robustness Analysis: Geometric Stability and Vacuum Elasticity}
 \label{sec:robustness_equilibrium}
@@ -8893,19 +8939,26 @@ The same geometric stiffness \(N_{\text{geom}}\) anchors the recursive lepton hi
 \subsection{Electroweak and CKM Coincidence: Geometric Robustness of \(\sin^2\theta_W\) and \(\sin\theta_C\)}
 \label{subsec:weinberg_cabibbo_robustness}
 
-The electroweak and Cabibbo mixing sectors converge at the same
-geometric anchor \(N_{\text{geom}}\), as shown in
-Fig.~\ref{fig:weinberg_cabibbo_robustness}. The figure uses the
+The electroweak and Cabibbo mixing sectors are compared at the same
+geometric anchor \(N_{\text{geom}}\) in
+Fig.~\ref{fig:weinberg_cabibbo_robustness}. The figure is a schematic
+comparison: the Cabibbo curve is shifted additively so that the two
+curves intersect at \(N_{\text{geom}}\) (the shift is
+\(\Delta = \sin^2\theta_W(N_{\text{geom}}) - \sin\theta_C(N_{\text{geom}})\));
+the shift is a display device, not a prediction. The figure uses the
 EWT-derived spherical-mode quark masses (Variant~A of
-Section~\ref{sec:ewt_higgs_observable_tests}); the corresponding
-Cabibbo trajectory is therefore slightly offset from the Weinberg
-one. The \(\pi^6\) bosonic coupling is steeper than the \(\pi^5\)
+Section~\ref{sec:ewt_higgs_observable_tests}) and the pure \(\pi^6\)
+operator \(C_{\text{gap}}\) for \(M_W^{\text{ideal}}\); the
+mixed operator \(C_{\text{gap}}^{\text{mixed}}\)
+(Section~\ref{sec:mixed_wz_vertex}) is the one used for the
+\(W\)--\(Z\) prediction and is not the operator in this schematic
+plot. The \(\pi^6\) bosonic coupling is steeper than the \(\pi^5\)
 fermionic coupling, reflecting the difference between volumetric and
 surface resonances.
 \begin{figure}[ht]
 	\centering
 	\includegraphics[width=0.85\textwidth]{EWT_Weinberg_Cabibbo_Robustness.pdf}
-	\caption{Shift-Normalized Robustness Analysis: The intersection of the \(\sin^2\theta_W\) and \(\sin\theta_C\) trajectories at the geometric lock-in point \(N_{\text{geom}}\).}
+	\caption{Schematic comparison of the \(\sin^2\theta_W\) and \(\sin\theta_C\) curves at \(N_{\text{geom}}\). The Cabibbo curve is shifted additively to intersect the Weinberg curve at \(N_{\text{geom}}\) for display purposes; the shift is a display device, not a prediction. The mixed operator \(C_{\text{gap}}^{\text{mixed}}\) is the one used for the \(W\)--\(Z\) prediction.}
 	\label{fig:weinberg_cabibbo_robustness}
 \end{figure}
 
@@ -8983,13 +9036,13 @@ $N_{\text{geom}} = 778.8025$.
 		\textbf{Quantity} & \textbf{Value} \\
 		\midrule
 		$\alpha^{-1}$                & $137.0362623642$ \\
-		$G$                          & $6.677438848475 \times 10^{-11}$ \\
+		$G$                          & $6.677438859923 \times 10^{-11}$ \\
 		$a_e$                        & $1.159916228104 \times 10^{-3}$ \\
 		$a_\mu$                      & $1.166212608460 \times 10^{-3}$ \\
 		$a_\tau$                     & $1.176838130442 \times 10^{-3}$ \\
 		$\sin^2\theta_W$             & $0.2338363612028$ \\
 		$\sin\theta_C$               & $0.2242955156684$ \\
-		$\Lambda_{\text{vac}}$       & $1.082594564456 \times 10^{-52}$ \\
+		$\Lambda_{\text{vac}}$       & $1.082594565516 \times 10^{-52}$ \\
 		$\Omega_{\text{vac}}$        & $6.897488578712 \times 10^{-1}$ \\
 		\bottomrule
 	\end{tabular}
@@ -9596,7 +9649,7 @@ Consequently, the following implementation roadmap has been adopted:
 \begin{enumerate}
 	\item \textbf{Nonlinear term $\mathcal{F}(\Psi)$:} A cubic self-trapping
 	term $\gamma\,\Psi^{3}$ will be added to the M4 wave kernel, with the
-	coupling coefficient $\gamma = 1/\epsilon_{M} = N_{\text{final}}\pi^{3}
+	coupling coefficient $\gamma = 1/\epsilon_{M} = N_{\text{geom}}\pi^{3}
 	\approx 2.41\times 10^{4}$ derived from the BCC geometry.
 	\item \textbf{Degraded EMC Wall:} A radial density gradient will be
 	introduced to suppress shear instabilities and to provide a natural

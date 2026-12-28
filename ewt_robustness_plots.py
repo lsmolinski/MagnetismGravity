@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-From manuscript version: 5.5.1 or later
+From manuscript version: 5.5.3 or later
 
 Enhanced EWT -- Robustness & Stability Plot Suite
 ==================================================
@@ -384,7 +384,7 @@ def module7_statutory_robustness():
     plt.plot(dr_ratio, compliance_r_emc, 'r-', linewidth=2)
 
     plt.xlim(-0.3, 0.3)
-    plt.ylim(0.6, 1.5)
+    plt.ylim(0.6, 2.2)
     plt.xticks([-0.3, -0.15, 0, 0.15, 0.3],
                ['-30%', '-15%', '0%', '15%', '30%'])
     plt.xlabel("Relative Lattice Fluctuation (dr/r)")
