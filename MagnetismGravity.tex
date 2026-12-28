@@ -9518,8 +9518,27 @@ In this scenario, the matter "does not notice" the wave because its internal str
 
 \subsubsection*{Hypothesis: Stellar Stability and Local EMC Saturation}In the context of stellar evolution, the EWT framework suggests that the equilibrium of a star is not solely a result of thermodynamic radiation pressure, but rather a consequence of the \textbf{structural impedance of the vacuum}. As stellar mass accumulates, the central region approaches a state of extreme vacuum exhaustion, while the surrounding layers may experience a density surge toward the \textbf{EMC Wall threshold} ($N_{\nu, \text{tmp}} \to N_{\nu, \text{stat}}$).This creates a "mechanical cushion" of high nodal density that effectively supports the matter against gravitational collapse. In this scenario, the stellar plasma "floats" on a layer of saturated lattice, where the push-out mechanism of the core solitons meets the resistance of a localized EMC Wall. This hypothesis could provide a more robust mechanical explanation for the stability of stars and the anomalous heating of the solar corona, interpreted here as a region of non-linear lattice relaxation and high-frequency nodal friction.
 
-\subsubsection*{Hypothesis: Variable Vacuum Impedance in Stellar Media}
-It has been hypothesized that stars possess an EMC precursor wall. This local increase in $N_{\nu, \text{tmp}}$ would manifest itself as a measurable change in vacuum impedance, potentially altering the local speed of light. Unlike general relativity (GR), which attributes such delays to metric curvature, EWT theory proposes a mechanical slowdown caused by increased BCC lattice stiffness near the saturation point. It remains an open question how far from the stellar core such a precursor could exist and what magnitude of deflection it assumes.
+\subsubsection*{Hypothesis: Long Tail After the EMC Peak}
+It has been hypothesized that the EMC density peak at the boundary of a
+stellar soliton (the $N_{\nu,\text{max}}$ region of
+Section~\ref{sec:gbh_neutrinos}) may have a \emph{long tail} in some
+scenarios, extending far from the stellar core rather than being a sharp
+wall. The EMC profile in this transition region is not fixed by any
+independent anchor, as noted in Section~\ref{sec:cosmo_dynamics_open}:
+the wall could be sharp (thickness of order a few $\lambda_l$), or could
+have a long tail extending far into the surrounding space; both
+possibilities are compatible with the integral deficit. If a long tail
+is present, the local EMC density in the tail is \emph{elevated}
+($\eta > 1$) relative to the statutory value, and the vacuum impedance
+in this region would differ from the far-field $\eta < 1$ case. The
+sign of the resulting speed change is not determined by the far-field
+formula of Section~\ref{sec:local_metric_emc} (which assumes
+$\eta < 1$); it depends on the ratio of the lattice stiffness to the
+density at the local operating point. This is a \emph{speculative
+	extension}, not a consequence of the far-field model, and it is not
+used in any quantitative prediction of this work. It remains an open
+question how far such a tail could extend and what magnitude of
+deflection it would produce.
 
 \subsubsection*{Hypothesis: Residual EMC Walls and the Geometry of Weak Interactions}
 It is hypothesized that every matter soliton is bounded by a \textbf{residual or "degraded" EMC wall}, defined by a local density gradient $N_{\nu, \text{stat}} > x > N_{\nu, \text{eff}}$. While the soliton core represents a zone of vacuum exhaustion, its boundary serves as a high-impedance interface where the push-out mechanism meets the statutory background of the BCC lattice. This boundary layer can provides a physical site for weak interactions.
@@ -9592,7 +9611,34 @@ where $C_{\text{E}}$ is a constant of proportionality related to the electromagn
 \end{itemize}
 This framework suggests that the fundamental mechanism for the \textbf{slowing of EM waves in matter} (refraction) is the interaction with the combined, non-uniform $\mathbf{\rho_{\text{E}}(r)}$ profiles of the atomic constituents. The geometric parameter that governs gravitational weakness ($\mathbf{N_{\nu,\text{effective}}}$, which is derived from the \textbf{integral of $\mathbf{\rho(r)}$}) is thus linked to a core electromagnetic phenomenon (refraction) controlled by a \textbf{separate density component ($\mathbf{\rho_{\text{E}}}$)}.
 
-\textbf{Refractive index and Nodal Delay.} The slowing of EM waves inside the Soliton is not a function of the number of nodes (geometric density $\rho(r)$), but the "workload" of each node (energy density $\rho_E$). While the massive deficit of EMC components (the gap between statutory and effective $N_{\nu}$) drives the gravitational push-force, the nodes are subject to extreme oscillatory stress. This increases the \textbf{nodal response time}, effectively lowering the propagation velocity $v(r) = c/n(r)$ as a function of $\rho_E(r)$.
+\textbf{Refractive index and Nodal Delay.} Two distinct physical
+domains contribute to the refractive index of light in the EWT
+framework, and they are complementary rather than alternative.
+
+\emph{Far-field (gravitational) domain.} Outside a soliton, the
+refractive index is governed by the EMC node density $\eta(r) = N_\nu(r)/N_{\text{stat}}$,
+as derived in Section~\ref{sec:local_metric_emc}:
+$n_\gamma(r) = \eta(r)^{-1} = (1-r_s/r)^{-1}$. Here a \emph{reduced} node
+density ($\eta < 1$) slows light. This is the mechanism used for solar
+light bending and the Shapiro delay.
+
+\emph{Local (soliton-interior) domain.} Inside a soliton, the nodes are
+subject to extreme oscillatory stress from the energy density
+$\rho_E(r)$, and this ``workload'' of each node increases the
+\textbf{nodal response time}. This is a separate contribution, governed
+by $\rho_E(r)$ rather than by the node count $\rho(r)$: the amplitude
+of the local energy density, not the number of nodes, determines the
+additional delay. The far-field gravitational push-force is driven by
+the massive EMC deficit (the gap between statutory and effective
+$N_\nu$), while the local refractive delay is driven by the energy
+density $\rho_E(r)$.
+
+In a complete model the two contributions would combine; the far-field
+term dominates at large $r$, and the local $\rho_E$ term dominates
+inside a soliton. The $\rho_E$ contribution is a qualitative proposal
+of this section and is not used in any quantitative prediction of this
+work; the quantitative refractive index is the far-field
+$n_\gamma(r) = \eta(r)^{-1}$ of Section~\ref{sec:local_metric_emc}.
 
 \subsubsection*{Cosmological Implications and the Geometric Origin of Redshift}
 \label{sec:cosmology_implications}
@@ -9601,8 +9647,18 @@ The geometric derivation of $\mathbf{G}$ and the structural formalization of the
 
 The concept of gravity as a \textbf{push force} resulting from the volume deficit ($\mathbf{N_{\nu}}$) suggests an alternative framework for the accelerating expansion of the universe. This expansion, typically attributed to Dark Energy, can be re-interpreted as the \textbf{external pressure of the EMC background} acting on regions of matter deficit.
 
-Furthermore, the dual role of the Soliton's energy density ($\mathbf{\rho_{\text{E}}(r)}$) in governing both mass and local EM wave slowing (refraction) opens the possibility that \textbf{cosmological redshift} ($\mathbf{z}$) may be partially or entirely a consequence of \textbf{"tired light" effects}—minimal energy loss of EM waves due to interaction with the bulk properties or temporal evolution of the EMC background over vast distances. 
-
+\textbf{Cosmological redshift: speculative tired-light interpretation.}
+The dual role of the Soliton's energy density ($\rho_E(r)$) in governing
+both mass and local EM wave slowing (refraction) opens, as a purely
+speculative hypothesis, the possibility that cosmological redshift $z$
+might be partially or entirely a consequence of ``tired light''
+effects --- minimal energy loss of EM waves due to interaction with
+the bulk properties or temporal evolution of the EMC background over
+vast distances. This is \emph{not} the framework used in the
+quantitative cosmological sector of Section~\ref{sec:cosmo_summary},
+which uses Friedmann/de Sitter expansion; the tired-light hypothesis is
+not developed here, and no quantitative prediction of this work relies
+on it. It is noted only as a possible direction for future work.
 
 
 \textbf{Synthesis of Geometric and Temporal Properties:}
