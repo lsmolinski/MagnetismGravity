@@ -72,7 +72,7 @@
 
 \begin{center}
 \today \\
-Version: 5.5.3	
+Version: 5.5.4	
 \end{center}
 
 % For convenience during refereeing: line numbers
@@ -787,10 +787,7 @@ parameters alone and is not adjusted. The choice of
 $\overline{\text{MS}}$ input is also deliberate: an on-shell angle
 would be circular by construction, whereas $\overline{\text{MS}}$ is a
 running QFT parameter external to $M_W$ and provides an independent
-anchor. The residual difference between the two quantities lies well
-below the $\pm 10$--$15$~MeV theoretical uncertainty on the SM indirect
-fit, so the present data cannot distinguish readings~(i) and~(ii) at
-the current precision. The same qualification is stated in
+anchor. The same qualification is stated in
 Section~\ref{sec:lock_in_test}, where the $\sin^2\theta_W$ sector is
 classified as WEAK for this reason.
 
@@ -837,8 +834,8 @@ derived in this work.
 		\midrule
 		\multicolumn{4}{l}{\textit{Standard Model reference}} \\
 		\midrule
-		SM tree (MS-bar, no rad.\ corr.) & $79.9535$ & $-415.7$ & --- \\
-		SM full (radiative-corrected) & $80.3600$ & $-9.2$ & --- \\
+		SM full (radiative-corrected, direct) & $80.3600$ & $-9.2$ & --- \\
+		SM indirect fit (PDG 2024) & $80.353 \pm 0.006$ & $-16.2$ & --- \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -848,21 +845,21 @@ SM indirect electroweak fit predicts $M_W^{\text{SM}} = 80.353 \pm
 0.006$~GeV (PDG 2024). The two predictions differ by $26$~MeV.
 
 This difference should be interpreted with care. The $\pm 6$~MeV
-uncertainty on the SM indirect fit is not purely parametric: it already
-includes an estimated $\sim 4$~MeV intrinsic theory uncertainty from
-missing higher-order corrections, combined with the parametric
-propagation. The residual difference between EWT and the SM central
-value is therefore $\approx 2\sigma$ at the current precision, not
-$4.3\sigma$. This is a quantitative statement about the present data,
-not a claim that the EWT operator is theoretically equivalent to the SM
-calculation. The SM prediction is a systematic perturbative expansion in
-the electroweak coupling, truncated at a known order; the EWT operator
-$O_{\text{mixed}}$ is a methodologically motivated algebraic ansatz
-whose decoupling limits are exact but whose derivation from BCC lattice
-dynamics is open (Section~\ref{sec:mixed_wz_vertex}). The two
-constructions sit at different levels of theoretical maturity. The
-numerical proximity of the central values is therefore a consistency
-observation, not a derivation of one from the other.
+uncertainty on the SM indirect fit already includes an estimated
+$\sim 4$~MeV intrinsic theory uncertainty from missing higher-order
+corrections, combined with the parametric propagation. The residual
+difference between EWT and the SM central value is therefore
+$26/6 \approx 4.3\sigma$ at the current precision. This is a quantitative
+statement about the present data, not a claim that the EWT operator is
+theoretically equivalent to the SM calculation. The SM prediction is a
+systematic perturbative expansion in the electroweak coupling, truncated
+at a known order; the EWT operator $O_{\text{mixed}}$ is a
+methodologically motivated algebraic ansatz whose decoupling limits are
+exact but whose derivation from BCC lattice dynamics is open
+(Section~\ref{sec:mixed_wz_vertex}). The two constructions sit at
+different levels of theoretical maturity. The numerical proximity of the
+central values is therefore a consistency observation, not a derivation
+of one from the other.
 
 Both predictions are ansatz-based. The SM calculation uses a
 truncated perturbative expansion in a chosen renormalization scheme,
@@ -2654,11 +2651,15 @@ explicit. The SI conversion factor is
 The factor \(c^2\) appears because the natural-unit mass is
 \(m_{e,\text{nat}} = c^2 m_e\), where \(m_e\) is the SI mass in
 kilograms. In pure SI one has
-\(x_{\text{SI}} = 10^{-7}\ \text{kg/m}\) and
-\(m_e = 9.10938 \times 10^{-31}\ \text{kg}\); the natural-unit form is
-obtained by the substitutions \([\text{s}] = c\,[\text{m}]\) and
-\([\text{kg}] = c^{-2}[\text{m}^{5}]\), which are the inverse of
-\([m_e] = [\text{m}^{3}\text{s}^{2}]\) and \([\text{s}]=[\text{m}]\).
+$x_{\text{SI}} = 10^{-7}\ \text{kg/m}$ and
+$m_e = 9.10938 \times 10^{-31}\ \text{kg}$; the natural-unit form is
+obtained by the substitutions
+$[\text{s}] = c_{\text{num}}\,[\text{m}]$ and
+$[\text{kg}] = c_{\text{num}}^{+2}[\text{m}^{5}]$, where
+$c_{\text{num}} = 299\,792\,458$ is the numerical SI value of $c$
+(consistent with $m_{e,\text{nat}} = c^2 m_e$), which are the inverse of
+$[m_e] = [\text{m}^{3}\text{s}^{2}]$ and $[\text{s}] = [\text{m}]$
+written in the natural-unit convention.
 
 The identity~\eqref{eq:e2_geometric} is dimensionally consistent in
 natural units, all quantities being pure lengths:
@@ -3412,7 +3413,16 @@ from which the gravitational radius naturally emerges as a derived effective qua
 	r_s \equiv 2\,G_{\text{EWT, geo}}\,M .
 \end{equation}
 
-No empirical value of \(G\) is injected into this derivation. The minor numerical discrepancy between \(G_{\text{EWT, geo}}\) and the CODATA value lies within the experimental uncertainty of Newton's constant and is fully accounted for by the non-ideal spherical packing impedance \(\zeta\) (Sec.~\ref{subsub:packing_fraction}). This completes the logical closure: the far-field profile and metric artifacts are generated strictly from microscopic lattice parameters and the enclosed mass.
+No empirical value of $G$ is injected into this derivation. The residual
+between $G_{\text{EWT, geo}}$ and the CODATA value is $0.046954\%$
+($469.54$~ppm), i.e.\ $21.3\times$ the CODATA 2022 relative uncertainty
+on $G$ ($22$~ppm); it does not agree with the measured value within
+experimental uncertainty. The non-ideal spherical packing impedance
+$\zeta$ is already included in $N_{\text{geom}} = 8\pi^4(1-\zeta)$;
+the remaining residual is attributed to unquantified higher-order
+corrections (finite-lattice effects, residual gravitational deficit
+$\sum\epsilon_G$). See Section~\ref{sec:newtonian_force_validation}
+for the strength-clause statement. This completes the logical closure: the far-field profile and metric artifacts are generated strictly from microscopic lattice parameters and the enclosed mass.
 
 
 \subsection{Emergent Metric Encodings from Lattice Dynamics}
@@ -3941,7 +3951,7 @@ $\Lambda^4$ term governs the vacuum energy density, while the
 Einstein--Hilbert coefficient $1/(16\pi G)$ scales as $\Lambda^2$,
 giving $G \propto 1/\Lambda^2$ (consistent with $[G]=M^{-2}$).
 
-In the EWT model, this "cutoff" is replaced by the geometric coupling constant $\mathbf{A}_{\pi}$. The total suppression factor $\mathbf{\Omega_G}$ incorporates the term $\mathbf{A}_{\pi}^{-4}$ (derived from the linear and volumetric saturation: $\mathbf{A}_{\pi}^{-1} \cdot \mathbf{A}_{\pi}^{-3}$), providing a \textbf{purely geometric derivation} for the quartic attenuation observed in emergent gravity theories. 
+In the EWT model, this ``cutoff'' is replaced by the geometric coupling constant $\mathbf{A}_{\pi}$. The total suppression factor $\mathbf{\Omega_G}$ incorporates the term $\mathbf{A}_{\pi}^{-4}$ (derived from the linear and volumetric saturation: $\mathbf{A}_{\pi}^{-1} \cdot \mathbf{A}_{\pi}^{-3}$), which is EWT's own attenuation factor, not a literal cutoff scaling; in 4D QFT the Sakharov cutoff enters quadratically ($G \propto 1/\Lambda^2$), whereas the EWT factor $A_\pi^{-4}$ is quartic. The correspondence is structural, not a quantitative isomorphism.
 
 
 
@@ -8484,7 +8494,7 @@ derivation. The \emph{mechanism} $\Omega_{\rm vac} = \eta_{\rm
 conditional on the composition rule, which is stated as a model
 assumption in Section~\ref{sec:summary_vacuum_fraction}.
 
-As with the lepton AMM predictions, these results do not depend on the numerical value of the electron mass \(m_e\) separately: the mass metric \(m_e\) cancels identically in the algebraic derivation of the Planck length \(\lambda_{l,\text{geom}}\), as demonstrated in Section~\ref{sec:planck_mass_cancellation}. 
+The mass metric $m_e$ cancels identically in the algebraic derivation of the Planck length $\lambda_{l,\text{geom}}$ (Section~\ref{sec:planck_mass_cancellation}), but it does not cancel in the Planck temperature. From Eq.~\eqref{eq:Tp_geom}, $T_p = (1/k_B)\sqrt{\hbar_{\text{geom}} c^5 / G_{\text{geom}}} \propto m_e$. Consequently $R_H = (\lambda_{l,\text{geom}}/H)(T_p/T_{\text{cmb},0})^2 \propto m_e^2$, $H_0^{\text{EWT}} = c/R_H \propto m_e^{-2}$, and $\Lambda_{\rm dS}, \Lambda_{\rm vac} \propto H_0^2 \propto m_e^{-4}$. Only $\Omega_{\rm vac}$ (and the algebraic ratio $\Omega_\gamma$) is independent of $m_e$. This is consistent with the scaling derived in Section~\ref{sec:hubble_entropy}.
 
 However, the gravitational constant \(G_{\rm geom}\) does not cancel in the cosmological combinations. Because \(\lambda_{l,\text{geom}} \propto G_{\rm geom}^{1/2}\) and \(T_p \propto G_{\rm geom}^{-1/2}\), the horizon radius scales as \(R_H \propto G_{\rm geom}^{-1/2}\). Consequently, the Hubble constant scales as \(H_0 \propto G_{\rm geom}^{1/2}\) and the de Sitter cosmological constant scales linearly as \(\Lambda_{\rm dS} \propto G_{\rm geom}\). The \(0.048\%\) residual of \(G_{\rm geom}\) against CODATA therefore propagates to \(H_0\) at \(0.024\%\) and to \(\Lambda\) at \(0.048\%\).
 
@@ -10092,7 +10102,7 @@ unit-conversion constant, the Boltzmann constant \(k_B\), which, like
 additions, the same BCC geometry recovers the thermodynamic horizon
 relation of Haug and yields predictions for the Hubble constant and the de
 Sitter value of the cosmological constant. The horizon factor
-\(H = 8(2\pi)^2\) closing the recovered relation is a model construct
+\(H = 8(2\pi)^2\) closing the identified relation is a model construct
 rather than a first-principles derivation, while the observed
 cosmological constant follows by combining the de Sitter value with a
 geometric mechanism for the effective vacuum fraction,
@@ -10212,7 +10222,7 @@ enters and what role it plays.
 		$\zeta$ & \ref{sec:alpha_geometric_deficit} & \texttt{DERIVED} & Lattice impedance $(1-\eta)/(\eta N_{\text{ideal}})$ from BCC packing fraction \\
 		$C_{\text{unif}}$ & \ref{sec:unified_coupling} & \texttt{DERIVED} & Unified coupling $1/K_{WC} + 1 + \alpha/(\pi L_p)$ \\
 		$X_{\text{eff}}$ & \ref{sec:unified_coupling} & \texttt{DERIVED} & Dilution factor $A_\pi \cdot 3 K_{WC} \sqrt{2}/C_{\text{unif}}$ \\
-		$S_{\text{tot}}$ & \ref{sec:S_decomposition} & \texttt{DERIVED} & $\alpha/(8+\pi) + e + (1-g_v)(\sqrt{2}-1)$; validated by $g_v$ agreement and $r_e/r_\nu = 100$ \\
+		$S_{\text{tot}}$ & \ref{sec:S_decomposition} & \texttt{DERIVED} & $\alpha_{\text{geom}}^{-1}/(8+\pi) + e + (1-g_v)(\sqrt{2}-1)$; validated by $g_v$ agreement and $r_e/r_\nu = 100$ \\
 		$g_v$ & \ref{sec:gv_fixed_point} & \texttt{DERIVED} & Unique root of the $S_{\text{tot}}$ quadratic equation; $g_v \approx 0.983594$; determines $r_\nu = q_P S_{\text{tot}}$; no independent parameter \\
 		$r_\nu$ & \ref{sec:r_nu_result} & \texttt{DERIVED} & Neutrino radius $r_\nu = q_P S_{\text{tot}} \approx 2.8179 \times 10^{-17}$~m; derived from $q_P$ (class~I anchor $e_{\text{charge}}$ and $\alpha_{\text{geom}}$) and $S_{\text{tot}}$ (class~IV, depends on $g_v$); enters $N_{\nu,\text{stat}}$, $N_{\nu,\text{eff}}$, $X_{\text{eff}}$, and the Planck-length derivation (Section~\ref{sec:lambda_l_geom}); no independent parameter \\
 		$r_e$ & \ref{sec:geometric_identity}, \ref{sec:decadic_test}, \ref{subsubsec:re_geom_scale_hierarchy} & \texttt{PARTIAL\_DERIVED} & Geometric electron radius scale $r_{e,\mathrm{geom}} = 10^2\,r_\nu$ conditioned on the decadic lattice scale hierarchy (Section~\ref{sec:discrete_resonance_labels}) and the $r_\nu$ chain; tied to the $e_{\text{charge}}$ chain rather than an independent empirical anchor, with full energetic/resonance derivation open \\
@@ -10485,8 +10495,8 @@ $T_p$, $R_H$, $H_0$, $\Lambda_{\rm dS}$, $\Omega_{\rm vac}$, and
 $\Lambda_{\rm vac}$, performs the lattice discrimination test
 ($N = 4, 6, 8, 12, 16$; only BCC is compatible with the Planck
 $H_0$), and reports the tension analysis against Planck 2018,
-DESI 2024, and SH0ES 2022. The Haug relation is obtained as a
-\emph{recovered} result (Section~\ref{sec:cosmo_H0_derivation}),
+DESI 2024, and SH0ES 2022. The Haug relation is obtained as an
+\emph{identified} result (Section~\ref{sec:cosmo_H0_derivation}),
 conditional on the phase-unit ansatz for the horizon factor; the
 $\Omega_{\rm vac}$ composition rule is stated explicitly as a model
 assumption (Section~\ref{sec:summary_vacuum_fraction}).
